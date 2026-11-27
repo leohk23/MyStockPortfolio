@@ -1,5 +1,15 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 27 November 2026, 15:38 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-11-27 | Section 301 "excess capacity" annex exemptions per economy, mapped to the products of held names. | Sweep 2026-11-27-1538. The [USTR release](https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural) gives rates (Japan 15%, Vietnam up to 35%) but the product exemptions are in the Federal Register annexes; only law-firm summaries were read. Whether Nintendo's Vietnam-assembled consoles or Toto's Japanese exports are exempt is unknown. Wanted once now and again at final action after the 25 Jan 2027 hearings. |
+| 2026-11-27 | Credit-rating actions (S&P, Moody's) on held names. | Sweep 2026-11-27-1538. S&P put NVDA's AA on CreditWatch negative on 25 Nov over governance; known only from press reports. A 90-day CreditWatch is a dated observable for the Review lane. Wanted on event. |
+| 2026-11-27 | Vesta share count after its 2026 equity offering, and the NOI-to-FFO bridge. | Sweep 2026-11-27-1538. The [Q3 release](https://ir.vesta.com.mx/news-events/press-releases/detail/157/corporacin-inmobiliaria-vesta-reports-third-quarter-2026-earnings-results) has NOI +10.4% against FFO per share −9.2%; the call blames interest expense. The 6-K was not read. Wanted at results while VESTA.MX is tracked. |
+| 2026-11-27 | Mexico industrial vacancy and net absorption, market-wide. | Sweep 2026-11-27-1538. Not fetched; Vesta's own occupancy (93.9%) cannot show whether the market is tightening or Vesta is taking share. Wanted quarterly while VESTA.MX is tracked. |
+| 2026-11-27 | Label the gold contract in `macro` (front-month future against spot). | Sweep 2026-11-27-1538. `GC=F` read +4.38% on the day; press reported spot +2.7% in thin post-Thanksgiving trade. Probably timing and contract, unreconciled. Wanted once, as a label. |
+
 ## TOMRA ad hoc deep dive, 25 November 2026, 21:30 UTC
 
 | Date | Data wanted | Why and cadence |
