@@ -1,5 +1,14 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 28 November 2026, 14:37 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-11-28 | The lane's working copy should carry origin's latest `prices.json`. | Sweep 2026-11-28-1437. The local file was from 27 Nov 08:21 UTC, while origin had a 28 Nov 01:38 fetch carrying Friday's US session (S&P −5.5% over a month there, against −7.3% locally). Read via `git show origin/main:prices.json`. Wanted on every run. |
+| 2026-11-28 | 3-month compounded SORA from MAS, and its gap to fed funds. | Sweep 2026-11-28-1437. About 1.38% on 24 Nov from an aggregator ([liddat.com](https://liddat.com/sora/3m/)), against fed funds at 3.88%. This is the variable for DBS's NIM. Wanted weekly while D05.SI is tracked. |
+| 2026-11-28 | DBS share count and book value per share. | Sweep 2026-11-28-1437. Not in the [3Q26 release](https://www.dbs.com/newsroom/DBS_third_quarter_net_profit_at_SGD_2_81_billion) text, and the CFO presentation PDF could not be read, so no P/E or P/B was computed. Wanted at results; the pipeline should cover it once the name is fetched. |
+| 2026-11-28 | PDF text extraction available to the lane. | Sweep 2026-11-28-1437. DBS's trading-update PDF came back binary through the fetch tool. Python needs approval, and `fetch-hk-board.js` `pdfText` is not exported. Wanted once, as a tool. |
+
 ## Sweep additions, 27 November 2026, 15:38 UTC
 
 | Date | Data wanted | Why and cadence |
