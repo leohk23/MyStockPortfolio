@@ -410,6 +410,8 @@
             list-style-position: inside; }
         #pot-list details.pot-fold > summary:hover { background: var(--surface-2); }
         #pot-list details.pot-fold > button { padding-left: 20px; }
+        /* A run inside its month: indented, so the month reads as the parent. */
+        #pot-list details.pot-fold > details.pot-fold { margin-left: 14px; }
         #pot-list .tag { font-size: 10px; }
         /* After the rules above on purpose: same specificity, so the later one wins. */
         @media (max-width: 899px) {
@@ -4560,8 +4562,15 @@ function buildPotNav(nav, docs) {
     const open = [...of('proposal'), ...of('proposalpast').filter(awaiting)]
         .filter(d => !/-none$/.test(d.title) && !['rejected', 'withdrawn'].includes(stateOf(d)?.state))
         .sort((a, b) => (awaiting(b) - awaiting(a)) || b.id.localeCompare(a.id));
-    if (open.length) parts.push(section('Current proposals',
-        open.map(d => potButton(d, `${escapeHTML(potTicker(d.id))} <span class="muted">${escapeHTML(d.title.slice(0, 15))}</span>${potStateTag(d)}`, potTicker(d.id))).join('')));
+    // What the pot bought folds away under the awaiting ones (Leo, 28 Nov): it is the longer list,
+    // and the shorter one is what needs him. Inside the fold the "bought" tag would say the same
+    // thing on every row, so it is left off.
+    const bought = d => stateOf(d)?.state === 'accepted';
+    const current = (d, tag) => potButton(d, `${escapeHTML(potTicker(d.id))} <span class="muted">${escapeHTML(d.title.slice(0, 15))}</span>${tag ? potStateTag(d) : ''}`, potTicker(d.id));
+    const held = open.filter(bought);
+    if (open.length) parts.push(section('Current proposals', open.filter(d => !bought(d)).map(d => current(d, true)).join('')
+        + (held.length ? fold(`Bought <span class="muted">(${held.length})</span>`, held.map(d => current(d, false)).join(''),
+            `bought ${held.map(d => d.id).join(' ')}`, false) : '')));
 
     // By run: every lane document, clustered by time, newest run first and open.
     const lane = docs.filter(d => ['runreport', 'proposal', 'proposalpast', 'review', 'sweep'].includes(d.kind) && potTime(d))
@@ -4574,15 +4583,29 @@ function buildPotNav(nav, docs) {
     const order = { review: 0, sweep: 1, runreport: 2, proposal: 3, proposalpast: 3 };
     const laneLabel = d => d.kind === 'review' ? 'Review' : d.kind === 'sweep' ? 'Sweep'
         : d.kind === 'runreport' ? 'Run report' : `${escapeHTML(potTicker(d.id))} proposal${potStateTag(d)}`;
-    parts.push(section('By run', runs.reverse().map((run, i) => {
+    const runFold = (run, open) => {
         const docsIn = [...run].sort((a, b) => order[a.kind] - order[b.kind] || a.id.localeCompare(b.id));
         const tickers = docsIn.filter(isProposal).map(d => potTicker(d.id)).join(' ');
         // The timestamp alone: the contents are one click away, and a summary line of facts joined
         // by interpuncts is exactly what AGENTS.md's writing rules forbid.
         return fold(escapeHTML(stamp(run[0].updated)),
             docsIn.map(d => potButton(d, laneLabel(d), `${isProposal(d) ? potTicker(d.id) : ''} ${run[0].updated}`)).join(''),
-            `${tickers} ${run[0].updated} ${docsIn.map(d => d.id).join(' ')}`, i === 0);
-    }).join('')));
+            `${tickers} ${run[0].updated} ${docsIn.map(d => d.id).join(' ')}`, open);
+    };
+    // Runs fold by month (Leo, 28 Nov): forty to sixty a month, so a flat list of runs had become
+    // the longest thing on the page. The month a run started in, on your own clock like its stamp;
+    // the newest month open with its newest run open, the rest closed.
+    const months = [];
+    for (const run of runs.reverse()) {
+        const t = new Date(potTime(run[0]));
+        const key = `${t.getFullYear()}-${t.getMonth()}`;
+        const last = months[months.length - 1];
+        if (last && last.key === key) last.runs.push(run);
+        else months.push({ key, name: t.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }), runs: [run] });
+    }
+    parts.push(section('By run', months.map((m, i) => fold(
+        `${escapeHTML(m.name)} <span class="muted">(${m.runs.length} run${m.runs.length === 1 ? '' : 's'})</span>`,
+        m.runs.map((run, j) => runFold(run, i === 0 && j === 0)).join(''), m.name, i === 0)).join('')));
 
     // By ticker: every proposal ever written, grouped by name, the most recently proposed first.
     const byTicker = new Map();
@@ -4665,8 +4688,9 @@ function renderPot() {
     nav.querySelectorAll('button[data-id]').forEach(b => {
         const current = b.dataset.id === doc.id;
         b.setAttribute('aria-current', String(current));
-        // Unfold whatever holds the document on screen, so the list shows where you are.
-        if (current) { const f = b.closest('details'); if (f) f.open = true; }
+        // Unfold whatever holds the document on screen, so the list shows where you are: every
+        // fold around it, since a run now sits inside its month.
+        if (current) for (let f = b.closest('details'); f; f = f.parentElement.closest('details')) f.open = true;
     });
     // Shown in your own timezone, because that is how you read a clock — but the document's NAME
     // is UTC, which is an hour behind this in BST and looks like a mismatch. Say both.
