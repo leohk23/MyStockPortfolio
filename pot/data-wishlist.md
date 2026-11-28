@@ -161,7 +161,7 @@ it is approximate and deliberately conservative — a near-miss phrasing is unde
 | same-store / comparable sales | 11 | **earns a feed** |
 | pricing / realisation | 2 | – |
 
-591 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
+596 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
 <!-- tally:end -->
 
 ## Entries
@@ -720,11 +720,3 @@ every report run. Do not hand-edit between the markers.
 | 2026-08-29 | US inflation, payroll revisions and the goods/services spending split. | Fetched from the Federal Reserve, Bureau of Labor Statistics and Bureau of Economic Analysis. Wanted monthly; this was the second sweep to need the labour and spending set, and the inflation context determined whether weak employment could safely be read as imminent rate relief. |
 | 2026-08-29 | US payrolls, real earnings and real consumer spending. | Fetched from the Bureau of Labor Statistics and the Bureau of Economic Analysis. Wanted monthly, with the latest release carried into each weekly Sweep. Drove the value-retail read. |
 <!-- entries:end -->
-
-## Deep dive, 27 November 2026, 16:03 UTC
-
-Finalised 28 November against unchanged local files. **Prudential's SEC booking alias:** PRU.L is the covered candidate, but [SEC identifies PUK](https://www.sec.gov/edgar/browse/?CIK=0001116578&owner=include) as the US ticker required for a 6-K trigger. PUK has no local quote/decile in this snapshot. The ranking records the FY-results booking under PUK; confirm that the runner can map its eligibility to PRU.L before relying on an automatic run. Do not call a March search window a confirmed results date.
-
-- **Alternative listings need their own local quote, units and valuation coverage before an order.** Trading 212 lists [Wärtsilä MTA.DE](https://www.trading212.com/de/trading-instruments/invest/MTA.DE), [Metso M6Q.DE](https://www.trading212.com/de/trading-instruments/invest/M6Q.DE), [Tomra TMRA.DE](https://www.trading212.com/sk/trading-instruments/invest/TMRA.DE) and [Tomra TMRAY.US](https://www.trading212.com/trading-instruments/invest/TMRAY.US). None has a local quote/ceiling in this snapshot. Do not reject the company solely on its home venue's minimum commission, or transfer the home ceiling without validating receipt ratio, quote currency and units. TMRAY also needs the depositary's actual first-year fee schedule. Wanted before the next executable proposal, not an extra recurring fetch yet.
-- **Reported versus adjusted operating profit needs an explicit basis.** STVN local Q2 2026 opinc EUR51.282m exceeds the issuer's reported approximately EUR39.1m by the disposal charge; use filed nine-month EUR138.1m for this proposal. Wärtsilä local Q3 opinc EUR212m is comparable profit against reported EUR222m, and FY2025 revenue EUR6,914m differs from the continuing-operation comparative EUR6,219m after discontinued-operation reclassification. Metso's FY2025 comparative operating profit EUR735m and EPS EUR0.58 differ from local EUR725m and EUR0.51. Sources: [STVN Q2](https://ir.stevanatogroup.com/news-events/press-releases/detail/183/stevanato-group-delivers-8-revenue-growth-for-the-second), [Wärtsilä Q3](https://www.wartsila.com/ind/media/news/27-10-2026-wartsila-s-interim-report-january-september-2026-3806530), [Metso Q3](https://www.metso.com/corporate/investors/financials/interim-review/). Preserve both bases with attribution; do not silently overwrite a historical series. Wanted at the next fundamentals reconciliation.
-- **Dated release calendars for publication-dependent WAITs.** The report carries forward provisional review windows where no exact issuer date was verified. Refresh the company calendar before treating a backstop as a publication date; in particular AAK, KWS, R&S, CTP and Wärtsilä. A missing calendar date must not be invented to make a booking precise.
