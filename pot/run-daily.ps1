@@ -898,6 +898,11 @@ try {
     # The comment above used to be a lie: only report.js ran, so pot.json never got rebuilt and
     # the Pot tab served whatever the last manual run left behind.
     Sync-CloudTranscripts
+    # D129: the book again, now the lanes have written. Step 0b's copy predates this cycle's Deep
+    # dive, so its proposal had no state and the one it replaces still read open until the NEXT
+    # cycle: hours normally, two and a half days on 26-28 Nov when that cycle's push was stuck.
+    # Before the report and the bundle, which both read it; archive.js derives its own.
+    node pot/positions.js 2>&1 | Select-Object -Last 2 | ForEach-Object { Note "  $_" }
     node pot/report.js 2>&1 | ForEach-Object { Note "  $_" }
     # D99: file what is no longer current into pot/proposals/archive/, here because no lane is
     # running (a file moved under a lane is put back by D91), and before the bundle that lists them.
@@ -914,7 +919,9 @@ try {
     # And the wishlist the report re-sorts every run (D111). Left out, it stayed modified after every
     # cycle, which only cost something once a second machine wrote to it: the cloud Sweep's appends
     # then made the next cycle's fast-forward pull refuse, and the cycle ran on stale data.
-    git add pot.json pot/proposals pot/sweeps pot/reviews pot/data-wishlist.md 2>&1 | Out-Null
+    # And the book rewritten above (D129): until then it reached git only inside a lane's commit,
+    # so a cycle that ran no lane left its own copy uncommitted for the next cycle to throw away.
+    git add pot.json pot/positions.json pot/proposals pot/sweeps pot/reviews pot/data-wishlist.md 2>&1 | Out-Null
     # What landed and which Deep dive read it (D127), written by deepdive-due.js. Its own add: a path
     # that does not exist yet would fail the whole add above, and with it this commit.
     if (Test-Path (Join-Path $Repo 'pot/reopened.json')) { git add pot/reopened.json 2>&1 | Out-Null }

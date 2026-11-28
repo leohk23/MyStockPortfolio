@@ -123,7 +123,7 @@ new, and the Deep dive reads both (pot-design §2):
 when the pot runs, and holds every Claude lane setting in one table. Go there before changing any
 timing or lane setting.** In short: Task Scheduler runs [`pot/run-daily.ps1`](pot/run-daily.ps1) on
 weekdays at 06:30, 12:45 and 21:15 and at weekends at 09:00, UK local. A cycle does the book, the
-Scan, then whichever lanes are due, in order, then the report. A Deep dive's WAIT can book the run
+Scan, then whichever lanes are due, in order, then the book again and the report (D129). A Deep dive's WAIT can book the run
 that reads what it waits for (`## Reopen when`, Leo's in `pot/reopen.md`), and the cycle runs it as
 an extra Deep dive when that filing or date lands (D127). The Review also runs on GitHub on the
 nights `pot/review-due.js` finds it due (D114), and the Mon/Wed/Fri second-run Sweep runs there too
