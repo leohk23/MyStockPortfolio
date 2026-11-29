@@ -151,17 +151,22 @@ top of the day's own. Nobody has to watch for the filing. Add the table to the r
 | ticker | event | from | by | why |
 |---|---|---|---|---|
 | NVDA | 10-Q | 2026-11-17 | 2026-12-01 | Q3 10-Q: the legal-proceedings note, and China and Singapore billing against Q2 |
+| HLN.L | 6-K (HLN) | 2027-02-25 | 2027-03-11 | FY2026 results: the tests the ranking names for HLN.L |
 ```
 
-- **event:** `10-Q`, `10-K`, `20-F`, `40-F`, `6-K` or `8-K`, for a company that files with the SEC,
-  under its US ticker. For any other company, `date`, set to the day its results are due.
+- **ticker:** the listing the pot would buy, as the watchlist has it. Its ceiling and price are what
+  decide whether the run happens, so a ticker the watchlist does not carry can never run.
+- **event:** `10-Q`, `10-K`, `20-F`, `40-F`, `6-K` or `8-K`, for a company that files with the SEC.
+  Where it files under another ticker than the row's, that one follows in brackets: `6-K (HLN)` for
+  Haleon watched as HLN.L (D131). For any other company, `date`, set to the day its results are due.
 - **from:** the first day a filing counts. **by:** the day to give up, a few weeks past the
   expected date and at most six weeks after `from`. **why:** what that run must read; it goes into
   its prompt word for word.
 - One row, for one publication. Only for a WAIT that a publication would settle, never for a name
   the pot holds (the Review owns those).
-- What runs is limited, so book only what would change the verdict. A name gets one booking, and a
-  newer one replaces yours. It runs only if the name is still in its cheapest 10% when the
+- What runs is limited, so book only what would change the verdict. A company gets one booking,
+  whichever of its listings it names, and a newer one replaces yours. So book one publication per
+  company: its SEC filing or its results day, not both. It runs only if the name is still in its cheapest 10% when the
   publication lands. A name read twice in a row this way without a proposal is not run a third time.
 
 A run started by a booking says so in its prompt. Read the case and tests behind the booking first,

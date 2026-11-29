@@ -1238,7 +1238,8 @@ does not look exactly like a healthy one.
             let state = {};
             try { state = JSON.parse(fs.readFileSync(d.STATE, 'utf8')); } catch { /* nothing has landed yet */ }
             const ctx = d.context(), now = Date.now(), week = 7 * 864e5;
-            const c = d.classify(d.allBookings().rows, state, { held: ctx.held, now, inReach: ctx.inReach });
+            const rows = d.allBookings().rows, co = d.companies(rows);   // one company, one name (D131)
+            const c = d.classify(rows, state, { held: ctx.held, now, inReach: t => ctx.inReach(co.listing(t)), same: co.same });
             return { ...c,
                 lapsed: c.lapsed.filter(r => Date.parse(r.by + 'T00:00:00Z') + 8 * 864e5 > now),
                 dropped: [...c.closed.filter(r => r.closedAs && now - Date.parse(r.closedOn) < week), ...c.close] };

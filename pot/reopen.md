@@ -5,8 +5,10 @@ An extra Deep dive on a name, run by the cycle on top of the day's own when a pu
 Leo asks for, in the same table. `node pot/deepdive-due.js` reads both and shows what is due,
 waiting, lapsed or closed. No lane may edit this file.
 
+- **ticker:** the listing you would buy, as the watchlist has it: its ceiling decides whether the run happens.
 - **event:** `10-Q`, `10-K`, `20-F`, `40-F`, `6-K` or `8-K` for a company that files with the SEC,
-  under its US ticker; `date` for anything else, set to the day its results are due.
+  with its US ticker in brackets where that is not the row's (`6-K (HLN)` for HLN.L, D131); `date`
+  for anything else, set to the day its results are due.
 - **from:** the first day a filing counts. **by:** the day to give up, at most six weeks after `from`.
 - **why:** what to read, and where the case is. It goes into the Deep dive's prompt word for word.
 

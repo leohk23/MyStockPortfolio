@@ -302,10 +302,12 @@ function calendar(now = Date.now()) {
     };
     const { rows } = reopen.allBookings(ROOT);
     const ctx = reopen.context(ROOT);
-    const c = reopen.classify(rows, read(reopen.STATE, {}), { held: ctx.held, now, inReach: ctx.inReach });
+    // One company, one name, exactly as the cycle's check sees it (D131).
+    const co = reopen.companies(rows, ROOT);
+    const c = reopen.classify(rows, read(reopen.STATE, {}), { held: ctx.held, now, inReach: t => ctx.inReach(co.listing(t)), same: co.same });
     const doc = file => (file === reopen.HAND ? null : proposalId(file));
     const as = (list, status, extra = () => ({})) => list.map(r => ({
-        ticker: r.ticker, event: r.event, from: r.from, by: r.by, why: r.why, status,
+        ticker: r.ticker, event: r.event, ...(r.sec ? { sec: r.sec } : {}), from: r.from, by: r.by, why: r.why, status,
         doc: doc(r.file), leo: r.file === reopen.HAND, ...extra(r) }));
     const bookings = [
         ...as(c.due, 'landed', r => ({ landed: r.landed.filed })),

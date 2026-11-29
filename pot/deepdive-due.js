@@ -9,8 +9,10 @@
 //
 //   | ticker | event | from | by | why |
 //
+//   ticker the listing the pot would buy, where its ceiling and price are (D131).
 //   event  10-Q, 10-K, 20-F, 40-F, 6-K or 8-K: a form filed with the SEC on or after `from`,
 //          read from EDGAR's list of the company's filings. Amendments (10-Q/A) do not count.
+//          Where the company files under another ticker, it follows in brackets: `6-K (HLN)`.
 //          `date`: the whole UTC day of `from` is over, for a market with no filings feed here.
 //   from   the first day that counts.  by   the day to give up, at most six weeks after `from`.
 //
@@ -67,14 +69,21 @@ function parseBookings(md, file) {
         const c = l.replace(/^\||\|$/g, '').split('|').map(s => s.trim().replace(/^`|`$/g, ''));
         if (/^ticker$/i.test(c[0])) continue;
         const [ticker, ev, from, by, ...why] = c;
-        const event = FORMS.find(f => f.toLowerCase() === String(ev || '').toLowerCase()) || (/^date$/i.test(ev || '') ? 'date' : null);
+        // `6-K (HLN)`: the form, and the US ticker the company files under when the row's ticker is
+        // another listing of it (D131). The row's ticker stays the listing the pot would buy.
+        const [, form = ev, us] = String(ev || '').match(/^\s*(\S+?)\s*(?:\(\s*([A-Za-z0-9.-]+)\s*\))?\s*$/) || [];
+        const event = FORMS.find(f => f.toLowerCase() === String(form || '').toLowerCase()) || (/^date$/i.test(form || '') ? 'date' : null);
+        const sec = us ? us.toUpperCase() : null;
         const reason = !ticker ? 'no ticker' : !event ? `event "${ev}" is not one of ${FORMS.join(', ')} or date`
+            : event === 'date' && sec ? 'a date row takes no US ticker'
             : !ISO.test(from || '') ? `from "${from}" is not YYYY-MM-DD`
             : !ISO.test(by || '') ? `by "${by}" is not YYYY-MM-DD`
             : by < from ? 'by is before from'
             : (Date.parse(by) - Date.parse(from)) / DAY > MAX_WINDOW_DAYS ? `by is more than six weeks after from` : null;
         if (reason) { bad.push({ file, line: l, reason }); continue; }
-        rows.push({ id: `${file}|${ticker.toUpperCase()}|${event}|${from}`, file, ticker: ticker.toUpperCase(), event, from, by, why: why.join('|').trim() });
+        // The id leaves `sec` out on purpose: pot/reopened.json is keyed by it.
+        rows.push({ id: `${file}|${ticker.toUpperCase()}|${event}|${from}`, file, ticker: ticker.toUpperCase(), event,
+            ...(sec && sec !== ticker.toUpperCase() ? { sec } : {}), from, by, why: why.join('|').trim() });
     }
     return { rows, bad };
 }
@@ -120,30 +129,50 @@ function context(root = ROOT) {
     return { held, inReach, ceiling, price };
 }
 
+// One company, one name (D131, Leo 29 Nov). A filing row had to name the US ticker EDGAR files it
+// under, so Haleon was booked as HLN for its 6-K and HLN.L for its results day: two names to the
+// guards, and HLN, not on the watchlist, had no ceiling and could never pass guard 1. Now a row names
+// the listing the pot would buy and gives the US ticker in brackets (`6-K (HLN)`), and this is how
+// the guards see one company: `listing` sends a US ticker some row has bracketed to that row's
+// listing, which is where the ceiling and price are; `same` then sends a receipt to its home listing
+// (`primary` in meta.json and watchlist.json). Derived, nothing to maintain.
+function companies(rows, root = ROOT) {
+    const rd = f => { try { return JSON.parse(fs.readFileSync(path.join(root, f), 'utf8')); } catch { return null; } };
+    const alias = new Map(rows.filter(r => r.sec).map(r => [r.sec, r.ticker]));
+    const primary = new Map();
+    for (const list of [Object.values(rd('meta.json') || {}), rd('watchlist.json') || []]) {
+        for (const e of Array.isArray(list) ? list : []) if (e?.yahoo && e.primary) primary.set(String(e.yahoo).toUpperCase(), String(e.primary).toUpperCase());
+    }
+    const listing = t => alias.get(t) || t;
+    return { listing, same: t => primary.get(listing(t)) || listing(t) };
+}
+
 // Sorts every row. Pure: `landed` maps a row id to what this check found, `state` is
-// pot/reopened.json, `checked` is false for a filing row EDGAR could not answer. Returns the rows by
-// status, and `close`: closings this check decided, for check() to write down.
-function classify(rows, state, { landed = {}, held = new Set(), now = Date.now(), checked = () => true, inReach = () => null } = {}) {
+// pot/reopened.json, `checked` is false for a filing row EDGAR could not answer, `same` maps a ticker
+// to its company (companies()). Returns the rows by status, and `close`: closings this check decided,
+// for check() to write down.
+function classify(rows, state, { landed = {}, held = new Set(), now = Date.now(), checked = () => true, inReach = () => null, same = t => t } = {}) {
     const out = { due: [], waiting: [], lapsed: [], unchecked: [], closed: [], superseded: [], refused: [], close: [] };
     const open = [];
+    const heldCo = new Set([...held].map(same));
     for (const r of rows) {
         const s = state[r.id];
         if (s?.ran || s?.closed) out.closed.push({ ...r, ...(s.ran ? { read: s.ran, proposed: !!s.proposed } : { closedAs: s.closed, closedOn: s.closedOn }) });
-        else if (!held.has(r.ticker)) open.push(r);
+        else if (!heldCo.has(same(r.ticker))) open.push(r);
     }
-    // Guard 2: one booking per name. Leo's, the last row of his file; else the newest ranking's.
+    // Guard 2: one booking per company. Leo's, the last row of his file; else the newest ranking's.
     const winner = new Map();
     for (const r of open) {
-        const w = winner.get(r.ticker);
+        const w = winner.get(same(r.ticker));
         const better = !w || r.file === HAND || (w.file !== HAND && stampOf(r.file) > stampOf(w.file));
-        if (better) winner.set(r.ticker, r);
+        if (better) winner.set(same(r.ticker), r);
     }
     for (const r of open) {
-        if (winner.get(r.ticker) !== r) { out.superseded.push(r); continue; }
-        // Guard 3: the lane's bookings of this name read since its last proposal. Leo's own count
+        if (winner.get(same(r.ticker)) !== r) { out.superseded.push(r); continue; }
+        // Guard 3: the lane's bookings of this company read since its last proposal. Leo's own count
         // only as a reset, when the run they started proposed it.
         if (r.file !== HAND) {
-            const reads = rows.filter(x => x.ticker === r.ticker && state[x.id]?.ran)
+            const reads = rows.filter(x => same(x.ticker) === same(r.ticker) && state[x.id]?.ran)
                 .sort((a, b) => String(state[b.id].ranOn).localeCompare(String(state[a.id].ranOn)));
             let unproposed = 0;
             for (const x of reads) { if (state[x.id].proposed) break; if (x.file !== HAND) unproposed++; }
@@ -169,7 +198,9 @@ async function check(now = Date.now(), getJson = null) {
     const { rows, bad } = allBookings();
     const state = read(STATE, {});
     const ctx = context();
-    const open = r => !state[r.id]?.landed && !state[r.id]?.ran && !state[r.id]?.closed && !ctx.held.has(r.ticker);
+    const co = companies(rows);
+    const heldCo = new Set([...ctx.held].map(co.same));
+    const open = r => !state[r.id]?.landed && !state[r.id]?.ran && !state[r.id]?.closed && !heldCo.has(co.same(r.ticker));
     const landed = {}, failed = new Set(), notFiler = [];
     const today = new Date(now).toISOString().slice(0, 10);
     for (const r of rows) if (open(r) && r.event === 'date' && now >= endOfDay(r.from)) landed[r.id] = { form: 'date', filed: r.from };
@@ -184,8 +215,8 @@ async function check(now = Date.now(), getJson = null) {
         const subs = new Map();
         for (const r of filingRows) {
             if (!cik) break;
-            const id = cik.get(r.ticker);
-            if (!id) { notFiler.push({ ...r, reason: 'not an SEC filer under this ticker: book a date instead' }); failed.add(r.id); continue; }
+            const id = cik.get(r.sec || r.ticker);   // D131: a bracketed US ticker is the one EDGAR knows
+            if (!id) { notFiler.push({ ...r, reason: 'not an SEC filer under this ticker: give its US ticker in brackets after the form, or book a date' }); failed.add(r.id); continue; }
             try {
                 if (!subs.has(id)) { subs.set(id, await getJson(`https://data.sec.gov/submissions/CIK${id}.json`)); await new Promise(res => setTimeout(res, 250)); }
                 const f = firstFiling(subs.get(id), r.event, r.from, id);
@@ -199,7 +230,7 @@ async function check(now = Date.now(), getJson = null) {
     for (const [id, f] of Object.entries(landed)) {
         if (!state[id]) { state[id] = { landed: f, seen: new Date(now).toISOString() }; wrote = true; }
     }
-    const out = classify(rows, state, { landed, held: ctx.held, now, checked: r => !failed.has(r.id), inReach: ctx.inReach });
+    const out = classify(rows, state, { landed, held: ctx.held, now, checked: r => !failed.has(r.id), inReach: t => ctx.inReach(co.listing(t)), same: co.same });
     for (const c of out.close) {
         state[c.id] = { ...state[c.id], closed: c.closedAs, closedOn: new Date(now).toISOString() };
         out.closed.push(c); wrote = true;
@@ -299,10 +330,33 @@ function selftest() {
     assert.deepStrictEqual(c.waiting.map(r => r.file), [HAND], "Leo's booking is not refused");
     c = classify([tc], {}, { landed: { [tc.id]: { form: 'date', filed: tc.from } }, now, inReach: () => true });
     assert.deepStrictEqual(c.due.map(r => r.ticker), ['0700.HK']);
+
+    // D131: one company, one name. `6-K (HLN)` books Haleon's US filing under the listing the pot
+    // would buy; an old row under the US ticker is the same company, and so is a receipt's home line.
+    const hl = parseBookings(['## Reopen when', '| HLN.L | 6-K (hln) | 2027-02-25 | 2027-03-11 | FY results |',
+        '| HLN.L | date (HLN) | 2027-02-25 | 2027-03-11 | no |'].join('\n'), 'pot/proposals/2026-11-27-1603-ranking.md');
+    assert.deepStrictEqual([hl.rows[0].ticker, hl.rows[0].event, hl.rows[0].sec, hl.bad[0].reason], ['HLN.L', '6-K', 'HLN', 'a date row takes no US ticker']);
+    assert.strictEqual(hl.rows[0].id, 'pot/proposals/2026-11-27-1603-ranking.md|HLN.L|6-K|2027-02-25', 'the id keying pot/reopened.json leaves the bracket out');
+    assert.ok(!('sec' in rows[0]), 'a row with no bracket has none');
+    const old = parseBookings('## Reopen when\n| HLN | 6-K | 2027-02-25 | 2027-03-11 | old form |', 'pot/proposals/2026-11-18-0702-ranking.md').rows[0];
+    const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'deepdive-due-'));
+    fs.writeFileSync(path.join(tmp, 'meta.json'), JSON.stringify({ XIACY: { yahoo: 'XIACY', primary: '1810.HK' } }));
+    fs.writeFileSync(path.join(tmp, 'watchlist.json'), '[]');
+    const ids = companies([old, hl.rows[0]], tmp);
+    fs.rmSync(tmp, { recursive: true, force: true });
+    assert.deepStrictEqual([ids.listing('HLN'), ids.same('HLN'), ids.same('XIACY'), ids.same('NVDA')], ['HLN.L', 'HLN.L', '1810.HK', 'NVDA']);
+    const dec1 = Date.parse('2026-12-01T00:00:00Z');
+    c = classify([old, hl.rows[0]], {}, { now: dec1, same: ids.same });
+    assert.deepStrictEqual([c.waiting.map(r => r.ticker), c.superseded.map(r => r.ticker)], [['HLN.L'], ['HLN']], 'one booking for the company, the newer');
+    c = classify([hl.rows[0]], {}, { now: dec1, held: new Set(['HLN']), same: ids.same });
+    assert.strictEqual(c.waiting.length, 0, 'the pot holding another listing of it: the Review owns it');
+    c = classify([old], { [old.id]: { landed: land, seen: '2026-11-30T06:30:00Z' } },
+        { now: dec1, inReach: t => ({ 'HLN.L': true })[ids.listing(t)] ?? false, same: ids.same });
+    assert.deepStrictEqual(c.due.map(r => r.ticker), ['HLN'], 'guard 1 reads an old row\'s ceiling on its watched listing');
     console.log('deepdive-due.js selftest ok');
 }
 
-module.exports = { parseBookings, allBookings, firstFiling, classify, context, check, STATE, HAND };
+module.exports = { parseBookings, allBookings, firstFiling, classify, companies, context, check, STATE, HAND };
 
 if (require.main === module) {
     const args = process.argv.slice(2);

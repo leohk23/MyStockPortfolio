@@ -4557,7 +4557,7 @@
                 ? `<li class="muted">Cycles at ${cycles.join(', ')} run the Scan, and any lane still due or reopening that has landed.</li>` : '';
             const checkItems = chk.map(c => c.lane === 'Review'
                 ? `<li>${escapeHTML(c.ticker)}, for the ${potLink(c.doc, 'Review')}: ${escapeHTML(c.what)}</li>`
-                : `<li>${escapeHTML(c.ticker)} ${escapeHTML(c.event === 'date' ? '' : c.event + ' ')}reopening, for the ${c.doc ? potLink(c.doc, 'Deep dive') : 'Deep dive'}`
+                : `<li>${escapeHTML(c.ticker)} ${escapeHTML(c.event === 'date' ? '' : `${c.event}${c.sec ? ` (${c.sec})` : ''} `)}reopening, for the ${c.doc ? potLink(c.doc, 'Deep dive') : 'Deep dive'}`
                     + `${c.leo ? ' (your booking)' : ''}: <span class="muted">${escapeHTML(BOOKING[c.status] ? BOOKING[c.status](c) : c.status)}.</span> ${escapeHTML(c.why)}</li>`);
             document.getElementById('cal-pot').innerHTML = !POT?.calendar ? ''
                 : `<h4>Pot lanes</h4><ul>${laneItems.join('') || `<li class="muted">${sel < today ? 'No lane ran.' : 'Nothing due.'}</li>`}${later}</ul>`
