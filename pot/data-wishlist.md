@@ -1,5 +1,13 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 29 November 2026, 14:05 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-11-29 | US 10-year real yield (TIPS), FRED `DFII10`. | Sweep 2026-11-29-1405. 2.88% on 19 Nov, 2.73% on 25 Nov ([FRED](https://fred.stlouisfed.org/series/DFII10)). It is the variable now moving gold, bitcoin and the long-duration tech multiple together, and the book's own exposure to it. We hold only the nominal 10-year. Wanted weekly; FRED is free. |
+| 2026-11-29 | Book value per share, and price to book, for banks and insurers. | Sweep 2026-11-29-1405. Fairfax's 1.40 times book was divided by hand from its [Q3 release](https://www.fairfax.ca/press-releases/fairfax-financial-holdings-limited-financial-results-for-the-third-quarter/) at our CAD rate; DBS yesterday had none at all. P/E is the wrong filter for a balance-sheet business. Wanted at results. |
+| 2026-11-29 | Whether any free source covers Abu Dhabi (ADX) listings. | Sweep 2026-11-29-1405. Yahoo's symbol search returned nothing for ADNOC Drilling, so a Gulf name cannot be tracked by the pipeline. Wanted once. |
+
 ## Sweep additions, 28 November 2026, 14:37 UTC
 
 | Date | Data wanted | Why and cadence |
