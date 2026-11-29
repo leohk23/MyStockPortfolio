@@ -1,5 +1,15 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Deep-dive additions, 29 November 2026, 14:26 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-11-29 | Issuer-confirmed next EL.PA result date. | The [issuer calendar](https://www.essilorluxottica.com/en/investors/financial-calendar/) exposed no date in accessible text; local Yahoo says 11 February 2027, provisional. Check at announcement and before placing the order; the next result ends the proposal. |
+| 2026-11-29 | Reconcile EL.PA operating profit and retain gross cash investment components. | FY2025 local operating profit is EUR3,377m against EUR3,379m in the [issuer accounts](https://www.essilorluxottica.com/api/getCapContent/?download=false&id=284350). The [H1 report](https://media.essilorluxottica.com/cms/caas/v1/media/305772/data/7a106da42fdc16216ff46355a0b2429a/2026-h1-essilorluxottica-en-interim-financial-report-final.pdf) distinguishes gross capex EUR647m from EUR56m disposal proceeds, and records EUR42m disposal gains separately. Needed each results period for the proposed cash/ROIC falsifier. The gain is stored as non-arithmetic evidence, not an after-tax EPS subtraction. |
+| 2026-11-29 | Covered alternative listings and actual venue costs for Wärtsilä and Tencent. | T212 lists [MTA.DE](https://www.trading212.com/trading-instruments/invest/MTA.DE), ISIN FI0009003727, and [TCEHY.US](https://www.trading212.com/trading-instruments/invest/TCEHY.US); neither has a usable local quote/ceiling here. Verify mapping and listing-specific price/earnings before proposing; source TCEHY depositary charges, Tencent's board lot if the HK line is reconsidered, and IBKR's Helsinki schedule rather than assuming single shares or US fees. The HKD18 minimum already fails the broker-fee gate at current cash, independently of lot size. No watchlist or pipeline change made by this lane. |
+| 2026-11-29 | Comparable September and October Netflix Nielsen shares. | [Nielsen's August report](https://www.nielsen.com/news-center/2026/tv-viewing-cools-off-in-nielsens-august-gauge-reports-as-sports-take-a-breather-and-school-resumes/) announces September methodology changes. The Calls need comparable September/October measures by 31 December; raw shares on changed bases cannot score the tests. Monthly until resolved. |
+
+
 ## Sweep additions, 29 November 2026, 14:05 UTC
 
 | Date | Data wanted | Why and cadence |

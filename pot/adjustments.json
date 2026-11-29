@@ -1,6 +1,6 @@
 {
   "_README": "Source-backed earnings research. `normalizedEps` stores direct company-reported adjusted EPS by period, which is preferred when twelve contiguous months exist: quarters, half-years (\"months\": 6) or a mix, with \"derived\" naming the subtraction for a quarter the issuer never states alone; \"ccy\" is the issuer currency and is converted to the quote's (D70). Under `adjustments`, a directly stated `amountPerShare` may drive arithmetic. An absolute `amount` may do so only with `basis: after-tax attributable`; gross or pre-tax amounts stay as evidence with `arithmetic:false`.",
-  "updated": "2026-11-25",
+  "updated": "2026-11-29",
   "normalizedEps": {
     "CWK.L": {
       "basis": "company-adjusted diluted EPS",
@@ -883,6 +883,17 @@
     }
   },
   "adjustments": {
+    "EL.PA": [
+      {
+        "fy": "2026-12-31",
+        "amount": 42000000,
+        "ccy": "EUR",
+        "arithmetic": false,
+        "what": "H1 2026 gains on disposal of assets, shown as a EUR42m deduction in the operating cash-flow reconciliation (H1 2025: EUR2m). Pre-tax consolidated evidence only; no separately stated after-tax amount attributable to parent shareholders, so no EPS subtraction. Do not confuse this gain with EUR56m proceeds from disposal of property, plant, equipment and intangibles, or assume the company-adjusted operating result removes it.",
+        "source": "https://media.essilorluxottica.com/cms/caas/v1/media/305772/data/7a106da42fdc16216ff46355a0b2429a/2026-h1-essilorluxottica-en-interim-financial-report-final.pdf",
+        "found": "2026-11-29"
+      }
+    ],
     "CWK.L": [
       {
         "fy": "2026-03-31",
