@@ -263,11 +263,61 @@ const splitProposals = () => {
     // Shipped here rather than in watchlist.json because it is DERIVED from git, and a field an
     // agent writes about its own work is exactly what A20 refuses to trust.
     out.origins = Object.fromEntries([...discoveries(ROOT)].map(([t, v]) => [t, v]));
+    out.calendar = calendar();
     fs.writeFileSync(path.join(ROOT, 'pot.json'), JSON.stringify(out));
     const kb = (fs.statSync(path.join(ROOT, 'pot.json')).size / 1024).toFixed(0);
     console.log(`wrote pot.json: ${docs.length} documents, ${kb}KB`);
     return out;
 }
 
+// The lanes' timetable for the Calendar tab, as pot-design §4.2 states it. Task Scheduler and
+// cron-job.org are the copies that fire, so a change there is a change here. Laptop cycles in UK
+// local time by weekday (0 = Sunday); GitHub's runs in UTC.
+const SCHEDULE = {
+    cycles: [['09:00'], ['06:30', '12:45', '21:15'], ['06:30', '12:45', '21:15'], ['06:30', '12:45', '21:15'],
+        ['06:30', '12:45', '21:15'], ['06:30', '12:45', '21:15'], ['09:00']],
+    secondSweep: { days: [1, 3, 5], cloudUtc: '11:17', laptop: '12:45' },   // D88, D111, D118
+    reviewUtc: '00:31',                                                       // D114, D118
+};
+
+// What the Calendar tab shows of the pot (D130): the timetable, the Review's booked checks and the
+// night it is next due, and the Deep dive's reopenings with where each stands. Read with the same
+// parsers the lanes' gates use (review-due.js, deepdive-due.js), so the calendar cannot read a
+// booking differently from the script that acts on it. Nothing here touches the network: a filing
+// row not yet seen to land reads as waiting until the cycle's own check finds it. Past runs need
+// nothing extra, being the documents' own stamps.
+function calendar(now = Date.now()) {
+    const read = (f, d = null) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')); } catch { return d; } };
+    const reviewDue = require('./review-due');
+    const reopen = require('./deepdive-due');
+    let names = [];
+    try { names = fs.readdirSync(path.join(ROOT, 'pot/reviews')); } catch { /* none yet */ }
+    const newest = names.filter(f => /^\d{4}-\d{2}-\d{2}-\d{4}\.md$/.test(f)).sort().pop();
+    const md = newest ? fs.readFileSync(path.join(ROOT, 'pot/reviews', newest), 'utf8') : '';
+    const holdings = Object.keys(read('pot/positions.json', {}).holdings || {});
+    const review = {
+        doc: newest ? proposalId(`pot/reviews/${newest}`) : null,
+        checks: reviewDue.booked(md).rows,
+        next: reviewDue.nextDue({ names, md, signals: read('signals.json'), holdings, now }),
+    };
+    const { rows } = reopen.allBookings(ROOT);
+    const ctx = reopen.context(ROOT);
+    const c = reopen.classify(rows, read(reopen.STATE, {}), { held: ctx.held, now, inReach: ctx.inReach });
+    const doc = file => (file === reopen.HAND ? null : proposalId(file));
+    const as = (list, status, extra = () => ({})) => list.map(r => ({
+        ticker: r.ticker, event: r.event, from: r.from, by: r.by, why: r.why, status,
+        doc: doc(r.file), leo: r.file === reopen.HAND, ...extra(r) }));
+    const bookings = [
+        ...as(c.due, 'landed', r => ({ landed: r.landed.filed })),
+        ...as(c.waiting, 'waiting'), ...as(c.unchecked, 'waiting'),
+        ...as(c.lapsed, 'lapsed'),
+        ...as(c.closed, 'closed', r => (r.read ? { read: proposalId(r.read), proposed: r.proposed } : { closedAs: r.closedAs })),
+        ...as(c.close, 'closed', r => ({ closedAs: r.closedAs })),
+        // A booking a later ranking made again (c.superseded) is left out: the newer one is here.
+        ...as(c.refused, 'refused'),
+    ];
+    return { generated: new Date(now).toISOString(), schedule: SCHEDULE, review, bookings };
+}
+
 if (require.main === module) build();
-module.exports = { build, toHtml };
+module.exports = { build, toHtml, calendar };

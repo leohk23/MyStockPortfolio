@@ -453,12 +453,12 @@ dropped rather than shown as upcoming. A date is `estimate: true` unless it *is*
 and Yahoo hasn't flagged it — `isEarningsDateEstimate` describes only that field and reads false on
 plenty of obvious guesses (BLK, TSLA and IBKR all return exactly +91 days from the last report).
 
-The Calendar view (`renderCalendar`) lists one row per **company**, held and watched together: an ADR
+The Calendar view (`renderCalendar`) is a month grid, with a list for the day clicked (28 Nov; a table before). It holds one results entry per **company**, held and watched together: an ADR
 and its local line report the same results, so the legs are collapsed and the earliest date any listing
 carries wins. Where the date came from a home listing (see `primary` above) the row shows
 `XIACY → 1810.HK` rather than implying the receipt filed it. Funds and indices are excluded via `quotes[t].type` (written only for non-equities —
 Yahoo hands ETFs an `eps`, so nothing else on the quote separates them). Companies with no published
-date are named in a line under the table rather than dropped.
+date are named in a line under the grid rather than dropped. The grid also carries the pot: each lane run on its day, what is due, and the dates the Review and the Deep dive booked to look at, from `pot.json`'s `calendar` (D130).
 
 Coverage is ~45 of 58 companies: Yahoo projects a next-results date for US and Japanese filers but
 rarely for Hong Kong, Paris or London listings. Dates refresh with the prices — every 15 minutes on

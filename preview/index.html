@@ -519,6 +519,47 @@
            1280 rather than of the screen — a Date column half the viewport wide. Sized to its
            own content, nothing scrolls sideways and the pin never comes into play. */
         #calendar, #sold-table { min-width: 0; }
+        /* The Calendar: a month grid, Monday first, and the clicked day's events underneath. */
+        .cal-head { display: flex; align-items: center; gap: 8px; margin: 4px 0 6px; }
+        .cal-head h3 { margin: 0; min-width: 9.5em; text-align: center; font-size: 15px; }
+        .cal-head button { background: var(--surface-2); color: var(--text-primary); border: 1px solid var(--line);
+            border-radius: 6px; padding: 3px 10px; font: inherit; cursor: pointer; }
+        .cal-key { font-size: 11px; color: var(--text-muted); margin: 0 0 8px; line-height: 1.9; }
+        .cal-key .cal-chip { margin-left: 8px; }
+        .cal-key .cal-chip:first-child { margin-left: 0; }
+        #cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+        #cal-grid .cal-wd { font-size: 10px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted);
+            padding: 2px 4px; }
+        #cal-grid button.cal-day { display: block; min-height: 78px; padding: 3px 4px; text-align: left; vertical-align: top;
+            background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--line); border-radius: 4px;
+            font: inherit; font-size: 11px; cursor: pointer; overflow: hidden; }
+        #cal-grid button.cal-day:hover { background: var(--surface-2); }
+        #cal-grid button.cal-day.out { opacity: .45; }
+        #cal-grid button.cal-day.today .cal-num { color: var(--surface-1); background: var(--series-port); border-radius: 9px; padding: 0 5px; }
+        #cal-grid button.cal-day[aria-pressed="true"] { border-color: var(--series-port); box-shadow: inset 0 0 0 1px var(--series-port); }
+        .cal-num { display: inline-block; font-size: 11px; font-weight: 600; margin-bottom: 2px; }
+        .cal-chip { display: inline-block; max-width: 100%; box-sizing: border-box; font-size: 10px; line-height: 1.35;
+            padding: 0 4px; margin: 0 2px 2px 0; border-radius: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            vertical-align: middle; border: 1px solid transparent; }
+        .cal-chip.held { background: var(--series-port); color: #fff; }
+        .cal-chip.watch { border-color: var(--series-port); color: var(--text-secondary); }
+        .cal-chip.ran { background: var(--series-spx); color: #fff; }
+        .cal-chip.plan { border: 1px dashed var(--series-spx); color: var(--text-secondary); }
+        .cal-chip.check { border-color: var(--series-hsi); color: var(--text-secondary); }
+        #cal-day { margin-top: 12px; }
+        #cal-day h3 { font-size: 14px; margin: 0 0 6px; }
+        #cal-day table { margin-bottom: 10px; }
+        #cal-pot h4 { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted);
+            margin: 10px 0 4px; font-weight: 600; }
+        #cal-pot ul { margin: 0; padding-left: 18px; font-size: 12.5px; }
+        #cal-pot li { margin: 0 0 4px; }
+        #cal-pot a { color: var(--series-port); cursor: pointer; }
+        /* A phone's day cell is about 48px: the chips become dots, and the day's list says what they were. */
+        @media (max-width: 600px) {
+            #cal-grid button.cal-day { min-height: 48px; padding: 2px; }
+            #cal-grid button.cal-day .cal-chip { width: 7px; height: 7px; padding: 0; margin: 0 1px 0 0; font-size: 0; border-radius: 50%; }
+            #cal-grid button.cal-day .cal-chip.check, #cal-grid button.cal-day .cal-chip.watch { border-width: 2px; }
+        }
         #sold-table .tag { font-size: 10px; text-transform: uppercase; letter-spacing: .03em; }
         #sold-table tfoot td { font-weight: 600; border-top: 1px solid var(--line); }
         th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: right; white-space: nowrap; }
@@ -916,24 +957,42 @@
         </table>
     </div>
 
-    <!-- When everything you follow next reports, held and watched together, nearest first. One row
-         per company rather than per listing: an ADR and its local line report the same results, so
-         Xiaomi is one entry, not two. Names Yahoo has no date for are listed underneath rather
-         than dropped — "we don't know" is a fact about the calendar, not an empty space. -->
-    <div class="table-responsive" id="cal" hidden>
-        <!-- Not .pinned: five columns fit any screen, so there is nothing to scroll past. -->
-        <table id="calendar">
-            <!-- No sortable headers here on purpose: nearest-first IS the question this view
-                 answers, and a results calendar sorted by P/E is not a calendar. -->
-            <thead><tr>
-                <th>Date</th>
-                <th>In</th>
-                <th>Company</th>
-                <th title="Position value, so a big holding reporting this week stands out from a small one. Watched names have no position and say so.">Position</th>
-                <th title="Trailing P/E — what the results are about to land against">P/E</th>
-            </tr></thead>
-            <tbody></tbody>
-        </table>
+    <!-- A month at a time (Leo, 28 Nov): when everything you follow reports, held and watched
+         together, and when the pot's lanes ran, are due to run, and what they booked to look at.
+         Click a day for its events. Results are one per company rather than per listing: an ADR and
+         its local line report the same results, so Xiaomi is one entry, not two. Names with no date
+         are listed underneath rather than dropped: "we don't know" is a fact, not an empty space. -->
+    <div id="cal" hidden>
+        <div class="cal-head">
+            <button type="button" id="cal-prev" aria-label="Previous month">‹</button>
+            <h3 id="cal-month"></h3>
+            <button type="button" id="cal-next" aria-label="Next month">›</button>
+            <button type="button" id="cal-today">Today</button>
+        </div>
+        <p class="cal-key">
+            <span class="cal-chip held">held</span> results of a holding
+            <span class="cal-chip watch">watched</span> results of a watched name
+            <span class="cal-chip ran">lane</span> a pot lane ran
+            <span class="cal-chip plan">lane</span> due to run
+            <span class="cal-chip check">check</span> a date a lane booked to look at
+        </p>
+        <div id="cal-grid"></div>
+        <section id="cal-day" aria-live="polite">
+            <h3 id="cal-day-title"></h3>
+            <div class="table-responsive">
+                <!-- Not .pinned: four columns fit any screen, so there is nothing to scroll past. -->
+                <table id="calendar">
+                    <thead><tr>
+                        <th>Results</th>
+                        <th>In</th>
+                        <th title="Position value, so a big holding reporting this week stands out from a small one. Watched names have no position and say so.">Position</th>
+                        <th title="Trailing P/E — what the results are about to land against">P/E</th>
+                    </tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div id="cal-pot"></div>
+        </section>
         <p id="cal-none" class="deep-note"></p>
     </div>
 
@@ -4333,52 +4392,196 @@
         const daysBetween = (from, to) =>
             Math.round((Date.parse(to + 'T00:00:00Z') - Date.parse(from + 'T00:00:00Z')) / 864e5);
 
+        // ---------------- the Calendar: a month grid (Leo, 28 Nov) ----------------
+        // Results, the pot's lanes (run, and due to run) and the dates a lane booked to look at, on
+        // one month; click a day for its list. Days are YOUR calendar days: a lane's stamp is UTC and
+        // a run at 00:32 UTC in summer is 01:32 here, so it belongs to that local day.
+        let calMonth = null;   // 'YYYY-MM' on screen; null = this month
+        let calSel = null;     // 'YYYY-MM-DD' clicked; null = today
+        const localISO = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+        const hhmm = d => `${p2(d.getHours())}:${p2(d.getMinutes())}`;
+        // A UTC time of day on a calendar date, on your clock: GitHub's runs are booked in UTC.
+        const utcOn = (iso, t) => new Date(`${iso}T${t}:00Z`);
+        const LANE_ORDER = { Review: 0, Sweep: 1, 'Deep dive': 2 };
+
+        // What ran, from the documents' own stamps (bundle.js names each by its run's start). A Deep
+        // dive is its run report; its proposals are the files carrying the same stamp.
+        function potRuns() {
+            const out = new Map();
+            const docs = POT?.docs || [];
+            const stampKey = id => (id.match(/(\d{4}-\d{2}-\d{2}-\d{4})/) || [])[1];
+            const proposals = new Map();
+            for (const d of docs) {
+                if ((d.kind !== 'proposal' && d.kind !== 'proposalpast') || /-(none|ranking)$/.test(d.title)) continue;
+                const k = stampKey(d.id);
+                if (k) (proposals.get(k) || proposals.set(k, []).get(k)).push(d);
+            }
+            for (const d of docs) {
+                const lane = { sweep: 'Sweep', review: 'Review', runreport: 'Deep dive' }[d.kind];
+                if (!lane || !d.updated) continue;
+                const time = new Date(d.updated), iso = localISO(time);
+                (out.get(iso) || out.set(iso, []).get(iso)).push({ lane, time, doc: d.id,
+                    proposed: lane === 'Deep dive' ? proposals.get(stampKey(d.id)) || [] : [] });
+            }
+            for (const list of out.values()) list.sort((a, b) => a.time - b.time);
+            return out;
+        }
+
+        // What is due to run on a day from today on: the timetable bundle.js ships (pot-design §4.2),
+        // and the night the Review is next due. Expected, not promised: a sleeping laptop or a spent
+        // allowance skips a run, and a Review booked further out than the next one is not known yet.
+        function potPlan(iso, ran, now = new Date()) {
+            const cal = POT?.calendar, today = localISO(now);
+            if (!cal || iso < today) return [];
+            const sch = cal.schedule, wd = new Date(iso + 'T12:00:00').getDay();
+            const cycles = sch.cycles[wd] || [];
+            const done = new Set(ran.map(r => r.lane));
+            const plan = [];
+            const next = cal.review.next;
+            // A due date already past with no Review since is still owed, so it shows on today.
+            const reviewOn = next && (next.date < today ? today : next.date);
+            if (reviewOn === iso && !done.has('Review')) {
+                const t = utcOn(next.date, sch.reviewUtc);
+                plan.push({ lane: 'Review', time: t < now ? null : t, note: `on GitHub, due: ${next.why.join('; ')}` });
+            }
+            // Once a day each, in the day's first cycle. Today, after that, only a later cycle can
+            // catch up; with none left the lane simply runs tomorrow, as tomorrow's.
+            const missing = ['Sweep', 'Deep dive'].filter(l => !done.has(l));
+            const left = iso === today ? cycles.filter(t => t > hhmm(now)) : cycles;
+            if (missing.length && left.length) {
+                const late = left[0] !== cycles[0];
+                plan.push({ lane: missing.join(' and '), at: left[0], note: late ? 'catching up at the next cycle' : "the day's first cycle" });
+            }
+            if (sch.secondSweep.days.includes(wd)) {
+                const t = utcOn(iso, sch.secondSweep.cloudUtc);
+                if (t > now) plan.push({ lane: 'Second Sweep', time: t, note: `on GitHub; the laptop's ${sch.secondSweep.laptop} run if that one does not` });
+            }
+            return plan;
+        }
+
+        // The dates a lane booked: the newest Review's `## Next checks`, and the Deep dive's reopenings
+        // (D127) on the day each one's window opens.
+        function potChecks(terms) {
+            const out = new Map();
+            const cal = POT?.calendar;
+            if (!cal) return out;
+            const add = (iso, x) => (out.get(iso) || out.set(iso, []).get(iso)).push(x);
+            const keep = t => !terms.length || matches(String(t).toLowerCase(), terms);
+            for (const c of cal.review.checks) if (keep(c.ticker)) add(c.date, { lane: 'Review', ticker: c.ticker, what: c.what, doc: cal.review.doc });
+            for (const b of cal.bookings) if (keep(b.ticker)) add(b.from, { lane: 'Deep dive', ...b });
+            return out;
+        }
+
+        const potLink = (id, text) => `<a data-pot="${escapeHTML(id)}">${escapeHTML(text)}</a>`;
+        const BOOKING = {
+            waiting: b => b.event === 'date' ? 'waiting for the day' : `waiting for the ${b.event}, until ${calDate(b.by)}`,
+            landed: b => `landed ${calDate(b.landed)}: the next cycle runs it`,
+            lapsed: b => `lapsed: nothing filed by ${calDate(b.by)}`,
+            closed: b => b.read ? `read by ${b.read.replace(/^proposals\//, '').replace(/\.md$/, '')}${b.proposed ? ', which proposed it' : ''}` : `closed: ${b.closedAs}`,
+            refused: () => 'not run: read twice in a row without a proposal (D127)',
+        };
+
         function renderCalendar() {
             const tbody = document.querySelector('#calendar tbody');
-            const today = todayISO();
+            const now = new Date(), today = localISO(now);
             tbody.textContent = '';
             const terms = searchTerms();
             const all = calendarRows().filter(e => !terms.length
                 || matches([e.name, e.yahoo].join(' ').toLowerCase(), terms));
-            // A date that has passed is not upcoming. It happens between a company reporting and
-            // Yahoo posting the next date, so those names join the unscheduled list rather than
-            // sitting at the top of the calendar claiming a day that has already been and gone.
-            const due = all.filter(e => e.date && e.date >= today)
-                .sort((a, b) => a.date.localeCompare(b.date) || (b.value || 0) - (a.value || 0));
+            const results = new Map();
+            for (const e of all) if (e.date) (results.get(e.date) || results.set(e.date, []).get(e.date)).push(e);
+            for (const list of results.values()) list.sort((a, b) => (b.value || 0) - (a.value || 0));
+            const runs = potRuns(), checks = potChecks(terms);
+
+            // The month, Monday first, padded with the days either side.
+            const sel = calSel || today;
+            const [y, m] = (calMonth || today.slice(0, 7)).split('-').map(Number);
+            const first = new Date(y, m - 1, 1);
+            const start = new Date(y, m - 1, 1 - ((first.getDay() + 6) % 7));
+            document.getElementById('cal-month').textContent = first.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+            const chip = (cls, text, title = '') => `<span class="cal-chip ${cls}"${title ? ` title="${escapeHTML(title)}"` : ''}>${escapeHTML(text)}</span>`;
+            const cells = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(w => `<div class="cal-wd">${w}</div>`);
+            for (let d = new Date(start); d < first || d.getMonth() === m - 1 || d.getDay() !== 1; d.setDate(d.getDate() + 1)) {
+                const iso = localISO(d);
+                const res = results.get(iso) || [], ran = runs.get(iso) || [], chk = checks.get(iso) || [];
+                const plan = potPlan(iso, ran, now).filter(p => p.lane === 'Review');   // the daily ones would sit in every cell
+                const held = res.filter(e => e.value != null), watched = res.filter(e => e.value == null);
+                const resChips = [...held.map(e => chip('held', e.yahoo, e.name)), ...watched.map(e => chip('watch', e.yahoo, e.name))];
+                const lanes = [...new Set(ran.map(r => r.lane))].sort((a, b) => LANE_ORDER[a] - LANE_ORDER[b]).map(l => {
+                    const n = ran.filter(r => r.lane === l).length;
+                    return chip('ran', n > 1 ? `${l} ${n}` : l, `${l} ran${n > 1 ? ` ${n} times` : ''}`);
+                });
+                cells.push(`<button type="button" class="cal-day${d.getMonth() !== m - 1 ? ' out' : ''}${iso === today ? ' today' : ''}" data-date="${iso}" aria-pressed="${iso === sel}"`
+                    + ` aria-label="${escapeHTML(d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }))}">`
+                    + `<span class="cal-num">${d.getDate()}</span><br>`
+                    + (resChips.length > 3 ? [...resChips.slice(0, 2), chip(held.length ? 'held' : 'watch', `+${resChips.length - 2}`)] : resChips).join('')
+                    + lanes.join('') + plan.map(p => chip('plan', p.lane, `Due: ${p.note}`)).join('')
+                    + (chk.length ? chip('check', chk.length === 1 ? `${chk[0].ticker} check` : `${chk.length} checks`, chk.map(c => `${c.ticker} (${c.lane})`).join(', ')) : '')
+                    + `</button>`);
+            }
+            document.getElementById('cal-grid').innerHTML = cells.join('');
+
+            // The clicked day: its results in the table, then the pot.
+            const selDate = new Date(sel + 'T12:00:00'), n = daysBetween(today, sel);
+            document.getElementById('cal-day-title').textContent = selDate.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+                + (n === 0 ? ', today' : n > 0 ? `, in ${inDays(n)}` : `, ${-n === 1 ? 'yesterday' : `${inDays(-n)} ago`}`);
+            const due = results.get(sel) || [];
+            document.querySelector('#cal-day .table-responsive').hidden = !due.length;
             for (const e of due) {
-                const n = daysBetween(today, e.date);
                 const tr = document.createElement('tr');
                 tr.dataset.yahoo = e.yahoo;
                 tr.innerHTML = `
-                    <td>${calDate(e.date)} <span class="muted">${WDAY[new Date(e.date + 'T00:00:00Z').getUTCDay()]}</span>`
+                    <td>${escapeHTML(e.name)} <span class="muted" title="${escapeHTML(e.via
+                        ? `Listed here as ${e.yahoo}; the date is read from ${e.via}, this company's home listing.`
+                        : 'The listing this date is read from.')}">${escapeHTML(e.yahoo)}`
+                    + `${e.via ? ` → ${escapeHTML(e.via)}` : ''}</span>`
                     + `${e.estimate ? ' <span class="tag" title="Yahoo’s projection, not a date the company has announced — typically the same weekday one quarter on from the last report. Treat it as roughly-when, not when.">est.</span>' : ''}`
                     + `${e.notice ? ` <a class="tag" href="${escapeHTML(e.notice)}" target="_blank" rel="noopener"`
                         + ` title="The company filed this date with the exchange under Listing Rule 13.43, which requires at least 7 clear business days' notice. Click to read the announcement itself." `
                         + `onclick="event.stopPropagation()">filed</a>` : ''}</td>
-                    <td class="${n <= 7 ? '' : 'muted'}">${inDays(n)}</td>
-                    <td>${escapeHTML(e.name)} <span class="muted" title="${escapeHTML(e.via
-                        ? `Listed here as ${e.yahoo}; the date is read from ${e.via}, this company's home listing.`
-                        : 'The listing this date is read from.')}">${escapeHTML(e.yahoo)}`
-                    + `${e.via ? ` → ${escapeHTML(e.via)}` : ''}</span></td>
+                    <td class="${n >= 0 && n <= 7 ? '' : 'muted'}">${n >= 0 ? inDays(n) : 'past'}</td>
                     <td>${e.value == null ? '<span class="muted">watched</span>' : money(e.value)}</td>
                     <td>${peCell(e.pe)}</td>`;
                 tr.addEventListener('click', () => { const fix = pinRow(tr); selectChart(e.yahoo); fix(); });
                 tbody.appendChild(tr);
             }
-            // ponytail: no month separators or grouping — 44 rows in date order read fine.
+            const ran = runs.get(sel) || [], plan = potPlan(sel, ran, now), chk = checks.get(sel) || [];
+            const laneItems = [
+                ...ran.map(r => `<li>${hhmm(r.time)} ${potLink(r.doc, r.lane)}`
+                    + (r.proposed.length ? `, proposed ${r.proposed.map(p => potLink(p.id, potTicker(p.id))).join(', ')}` : '') + '</li>'),
+                ...plan.map(p => `<li><span class="muted">${p.time ? `about ${hhmm(p.time)}` : p.at || 'later today'}</span> ${escapeHTML(p.lane)} <span class="muted">due, ${escapeHTML(p.note)}</span></li>`),
+            ];
+            const sch = POT?.calendar?.schedule;
+            const cycles = sch ? sch.cycles[selDate.getDay()] : [];
+            const later = sel >= today && cycles.length > 1
+                ? `<li class="muted">Cycles at ${cycles.join(', ')} run the Scan, and any lane still due or reopening that has landed.</li>` : '';
+            const checkItems = chk.map(c => c.lane === 'Review'
+                ? `<li>${escapeHTML(c.ticker)}, for the ${potLink(c.doc, 'Review')}: ${escapeHTML(c.what)}</li>`
+                : `<li>${escapeHTML(c.ticker)} ${escapeHTML(c.event === 'date' ? '' : c.event + ' ')}reopening, for the ${c.doc ? potLink(c.doc, 'Deep dive') : 'Deep dive'}`
+                    + `${c.leo ? ' (your booking)' : ''}: <span class="muted">${escapeHTML(BOOKING[c.status] ? BOOKING[c.status](c) : c.status)}.</span> ${escapeHTML(c.why)}</li>`);
+            document.getElementById('cal-pot').innerHTML = !POT?.calendar ? ''
+                : `<h4>Pot lanes</h4><ul>${laneItems.join('') || `<li class="muted">${sel < today ? 'No lane ran.' : 'Nothing due.'}</li>`}${later}</ul>`
+                + (checkItems.length ? `<h4>Booked to look at</h4><ul>${checkItems.join('')}</ul>` : '');
             // Say who is missing and why, rather than quietly showing a shorter list. These are all
             // real companies — Yahoo simply publishes no forward date for most of Hong Kong, Paris
-            // and London, and there is no second source in this repo to fill it from.
+            // and London, and there is no second source in this repo to fill it from. A date that
+            // has passed is the last report, kept on its day; the company is also named here, as it
+            // has no next date yet.
+            const upcoming = all.filter(e => e.date && e.date >= today);
             const unknown = all.filter(e => !e.date || e.date < today)
                 .map(e => `${e.name} (${e.yahoo})`).sort();
-            const filed = due.filter(e => e.notice).length;
-            const conf = due.filter(e => !e.estimate && !e.notice).length;
+            const filed = upcoming.filter(e => e.notice).length;
+            const conf = upcoming.filter(e => !e.estimate && !e.notice).length;
+            const cal = POT?.calendar;
             document.getElementById('cal-none').innerHTML =
-                `${filed} of these ${due.length} are <b>filed</b> — the company's own announcement to `
+                (cal ? `Pot lanes: what ran is each run's own stamp; what is due is the timetable in pot-design §4.2 and the night `
+                    + `the Review is next due, expected rather than promised, since a sleeping laptop or a spent allowance skips a run. `
+                    + `Booked dates are the newest Review's next checks and the Deep dive's reopenings, as of ${escapeHTML(stamp(cal.generated))}; each laptop cycle rebuilds them. ` : '')
+                + `Results: ${filed} of these ${upcoming.length} are <b>filed</b> — the company's own announcement to `
                 + `the Hong Kong exchange under Listing Rule 13.43, which requires at least 7 clear `
                 + `business days' notice; click the tag to read it. Those are checked once a day. `
                 + `Another ${conf} are dates Yahoo reports as confirmed and the remaining `
-                + `${due.length - filed - conf} are its projection, usually the same weekday one `
+                + `${upcoming.length - filed - conf} are its projection, usually the same weekday one `
                 + `quarter on from the last report; both refresh with the prices, every 15 minutes `
                 + `on weekdays.`
                 + (unknown.length
@@ -4388,6 +4591,24 @@
                     : '');
             markSelectedRow();
         }
+        // Wired once on the container: the grid and the day's list are rebuilt on every render.
+        document.getElementById('cal').addEventListener('click', e => {
+            const day = e.target.closest('button.cal-day');
+            if (day) { calSel = day.dataset.date; calMonth = calSel.slice(0, 7); renderCalendar(); return; }
+            const doc = e.target.closest('a[data-pot]');
+            if (doc) { document.querySelector('#groupby button[data-dim="pot"]').click(); showPotDoc(doc.dataset.pot); return; }
+            const nav = e.target.closest('#cal-prev, #cal-next, #cal-today');
+            if (!nav) return;
+            const thisMonth = localISO(new Date()).slice(0, 7);
+            if (nav.id === 'cal-today') { calMonth = null; calSel = null; }
+            else {
+                const [y, m] = (calMonth || thisMonth).split('-').map(Number);
+                const t = new Date(y, m - 1 + (nav.id === 'cal-next' ? 1 : -1), 1);
+                calMonth = localISO(t).slice(0, 7);
+                calSel = calMonth === thisMonth ? null : localISO(t);
+            }
+            renderCalendar();
+        });
 
         // ---------------- Sold: every finished round trip (sealed, extract-portfolio.js roundTrips) ----------------
         // Its own table, never a row in the holdings one: a sold stock has no value, weight or

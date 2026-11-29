@@ -75,6 +75,26 @@ function decide({ names, md = '', signals = null, holdings = [], now = Date.now(
     return { due: false, why: `not due: last Review ${last}` + (next ? `, next booked ${next.date} ${next.ticker}` : ', nothing booked') + unread };
 }
 
+// The day the Review is next due, for the Calendar tab (D130): the earliest of the things decide()
+// tests, as the UTC day the cloud Review would run on (it starts at 00:31 UTC). The two-day floor,
+// the day after a booked check, the day after a pot holding's results. Today when it is due already.
+// A 6.3 signal has no date to project; it shows up as due today once the Scan has raised it.
+function nextDue({ names, md = '', signals = null, holdings = [], now = Date.now() }) {
+    const today = new Date(now).toISOString().slice(0, 10);
+    const d = decide({ names, md, signals, holdings, now });
+    if (d.due) return { date: today, why: [d.why.replace(/^due: /, '')] };
+    const last = stamps(names)[0], lastAt = stampTime(last);
+    const plus = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') + n * DAY).toISOString().slice(0, 10);
+    const cands = [{ date: plus(new Date(lastAt).toISOString().slice(0, 10), FLOOR_DAYS), why: `two days after the last Review (${last})` }];
+    for (const r of booked(md).rows) if (endOfDay(r.date) > lastAt) cands.push({ date: plus(r.date, 1), why: `${r.ticker} ${r.date}, booked` });
+    const held = new Set(holdings);
+    for (const [t, dd] of Object.entries(signals?.resultsDue || {})) {
+        if (held.has(t) && ISO.test(dd) && endOfDay(dd) > lastAt) cands.push({ date: plus(dd, 1), why: `${t} results ${dd}` });
+    }
+    const date = cands.map(c => c.date).sort()[0];
+    return { date, why: cands.filter(c => c.date === date).map(c => c.why) };
+}
+
 function run() {
     let names = [];
     try { names = fs.readdirSync(path.join(ROOT, 'pot/reviews')); } catch { /* none yet */ }
@@ -131,8 +151,16 @@ function selftest() {
     const s63 = { generated: '2026-11-12T06:30:05Z', resultsDue: {}, fired: [{ rule: '6.3 results', ticker: 'AZN.L', reported: '2026-11-12' }] };
     assert.strictEqual(decide({ names: fresh, signals: s63, holdings: ['AZN.L'], now: at('2026-11-12T06:31:00Z') }).due, true);
     assert.strictEqual(decide({ names: ['2026-11-12-0700.md'], signals: s63, holdings: ['AZN.L'], now: at('2026-11-12T08:00:00Z') }).due, false);
+    // nextDue: the earliest of the floor, the night after a booked check, the night after results.
+    let n = nextDue({ names: fresh, md, now: at('2026-11-11T08:00:00Z') });
+    assert.deepStrictEqual([n.date, n.why], ['2026-11-13', ['two days after the last Review (2026-11-11-0031)', 'EUZ.DE 2026-11-12, booked']]);
+    n = nextDue({ names: fresh, md, signals: { resultsDue: { MWA: '2026-11-11' } }, holdings: ['MWA'], now: at('2026-11-11T08:00:00Z') });
+    assert.deepStrictEqual([n.date, n.why], ['2026-11-12', ['MWA results 2026-11-11']], 'the night after a holding reports');
+    n = nextDue({ names: fresh, md, now: at('2026-11-13T00:31:00Z') });
+    assert.strictEqual(n.date, '2026-11-13', 'due already: today');
+    assert.strictEqual(nextDue({ names: ['README.md'], now: at('2026-11-13T09:00:00Z') }).date, '2026-11-13', 'no Review yet: today');
     console.log('selftest ok');
 }
 
 if (require.main === module) process.argv.includes('--selftest') ? selftest() : run();
-module.exports = { decide, booked };
+module.exports = { decide, booked, nextDue };
