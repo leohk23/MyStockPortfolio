@@ -1,5 +1,13 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Deep-dive additions, 30 November 2026, 11:36 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-11-30 | Intuit quarterly reported operating profit, including restructuring. | The [Q1 FY2027 issuer filing](https://www.sec.gov/Archives/edgar/data/896878/000089687826000043/fy27q1earningspressrelease.htm) gives USD868m GAAP operating profit versus local USD879m; the USD11m restructuring charge bridges the difference. Revenue USD4354m, net income USD695m and EPS USD2.59 reconcile. Needed each quarter so a margin falsifier is scored on reported charges rather than the vendor's expense-excluding field. Direct company-adjusted EPS USD2.91 and investment-gain evidence are already stored; no duplicate adjustment added. |
+| 2026-11-30 | Wärtsilä restated continuing perimeter and reported/comparable operating-profit labels. | The [Q3 interim report](https://attachment.news.eu.nasdaq.com/a51aa0621bf5f3744d65c291720392f94) gives Q3 reported/comparable profit EUR222m/EUR212m; local opinc is EUR212m. Restated FY2025 continuing sales/profit are EUR6219m/EUR810m versus local EUR6914m/EUR816m. Track advances separately: EUR2014m versus EUR1347m at year-end alongside nine-month CFO EUR1087m. Needed on each result; a cash-decile signal must not conceal advance-funded future delivery costs or splice the Energy Storage perimeter. |
+| 2026-11-30 | Tomra issuer YTD EBIT alongside the sum of rounded local quarters. | [Q3 statements, page 13](https://mb.cision.com/Public/4659/4414197/b4b00b5c4776540f.pdf) report nine-month EBIT EUR94m; local quarterly opinc sums to EUR93m. Use issuer EUR94m when testing the pending FY2026 EBIT call against EUR148m, hence Q4 above EUR54m. Preserve rather than overwrite the local values; reconcile each result before scoring the call. |
+
 ## Sweep additions, 30 November 2026, 11:06 UTC
 
 | Date | Data wanted | Why and cadence |
