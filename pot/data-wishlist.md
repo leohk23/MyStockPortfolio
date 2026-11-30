@@ -1,5 +1,13 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 30 November 2026, 11:06 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-11-30 | US core PCE inflation, BEA. | Sweep 2026-11-30-1106. 3.3% year on year in October ([BEA](https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026), 25 Nov). It is the number driving the December hike the `fed` block prices, and we carry the futures but not the cause. Wanted monthly. |
+| 2026-11-30 | Status of a named bill or tax measure through parliament (here France's PLF 2027, article 22). | Sweep 2026-11-30-1106. Pieced together from Légifiscal, NosParlementaires and the Senate site; the Senate's final text on article 22 was not found. No feed exists and none is wanted; this is the second sweep in a row where a dated political event decides the case (Spain's election today). Wanted per candidate, not as a series. |
+| 2026-11-30 | Usable PDF text extraction for the lane, second reach. | Sweep 2026-11-30-1106. Vinci's results PDF came back binary through the fetch tool. `pdfText` from `fetch-hk-board.js` worked when lifted out by hand with a stub for `stripLangTags`. Exporting both would make it one line. Wanted once, as a tool. |
+
 ## Deep-dive additions, 29 November 2026, 14:26 UTC
 
 | Date | Data wanted | Why and cadence |
