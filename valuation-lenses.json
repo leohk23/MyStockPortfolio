@@ -1,0 +1,207 @@
+{
+  "_note": "Which valuation lens asks 'what is the market pricing in?' for each name (Leo, 30 Nov 2026). Look a name up in bySymbol, then byType (Yahoo's quote type, set only for non-equities), then byIndustry (Yahoo's industry label). `lens` sets the question; `check` is the second lens to cross it with. A default is a starting point: a Deep dive may use another lens, saying why. Nothing reads this file yet: the arithmetic waits on three decisions (the discount rate, long-run growth, and fetching book value). Lens defaults are judgement, not data; change them here.",
+  "updated": "2026-11-30",
+  "lenses": {
+    "reverse_dcf": {
+      "name": "Reverse DCF",
+      "question": "What growth over the next ten years does today's price imply?",
+      "inputs": ["normalized earnings or free cash flow per share", "discount rate", "long-run growth"],
+      "deepDive": "whether the base year is normal, not a peak or a trough"
+    },
+    "pe_growth": {
+      "name": "P/E against growth",
+      "question": "Is the multiple high or low for the growth expected?",
+      "inputs": ["P/E", "growth: past (filed), consensus (Yahoo forward EPS) or the Deep dive's own forecast"],
+      "deepDive": "its own growth forecast, from filings and guidance"
+    },
+    "epv_midcycle": {
+      "name": "Earnings power value on mid-cycle earnings",
+      "question": "How much of the price pays for growth, valuing mid-cycle earnings with none?",
+      "inputs": ["normalized (mid-cycle) earnings per share", "discount rate", "net cash per share"],
+      "deepDive": "whether no growth is the right floor, and what mid-cycle earnings are"
+    },
+    "pb_roe": {
+      "name": "Price to book against return on equity",
+      "question": "What return on equity does the price assume?",
+      "inputs": ["book value per share", "return on equity", "discount rate", "long-run growth"],
+      "deepDive": "whether the book is honest: reserves, loan losses, marks",
+      "missing": "book value is not fetched yet"
+    },
+    "yield_growth": {
+      "name": "Dividend or FFO yield plus growth",
+      "question": "What payout growth does the yield assume?",
+      "inputs": ["dividend, or FFO/EPRA earnings, per share", "discount rate"],
+      "deepDive": "the recurring payout where the reported one misleads (FFO, EPRA), and NAV for a trust"
+    },
+    "sum_of_parts": {
+      "name": "Sum of the parts",
+      "question": "What does the market assign to each division?",
+      "inputs": ["each segment's earnings", "a multiple for each"],
+      "deepDive": "all of it: the segments and their multiples",
+      "missing": "no segment data"
+    },
+    "peers": {
+      "name": "Against peers",
+      "question": "Premium or discount to similar companies?",
+      "inputs": ["the same-industry median in held and watched names, with how many it covers"],
+      "deepDive": "the real peer set: Yahoo's industry labels are coarse"
+    },
+    "index_lookthrough": {
+      "name": "The index's own valuation",
+      "question": "What growth does the index's P/E imply, by the reverse-DCF arithmetic?",
+      "inputs": ["the index's P/E"],
+      "missing": "index P/Es are not fetched"
+    },
+    "bond_yield": {
+      "name": "Yield to maturity",
+      "question": "What real return does the yield lock in, against inflation?",
+      "inputs": ["yield to maturity", "inflation"]
+    },
+    "none": {
+      "name": "No lens",
+      "question": "No cash flows to value, or no figures to trust"
+    }
+  },
+  "byType": {
+    "ETF": { "lens": "index_lookthrough" },
+    "BOND": { "lens": "bond_yield" },
+    "INDEX": { "lens": "none", "why": "a market measure, not something to own" }
+  },
+  "byIndustry": {
+    "Agricultural Inputs": { "lens": "epv_midcycle", "check": "peers" },
+    "Aluminum": { "lens": "epv_midcycle", "check": "peers" },
+    "Chemicals": { "lens": "epv_midcycle", "check": "peers" },
+    "Copper": { "lens": "epv_midcycle", "check": "peers" },
+    "Other Industrial Metals & Mining": { "lens": "epv_midcycle", "check": "peers" },
+    "Specialty Chemicals": { "lens": "reverse_dcf", "check": "epv_midcycle" },
+
+    "Electronic Gaming & Multimedia": { "lens": "pe_growth", "check": "epv_midcycle" },
+    "Entertainment": { "lens": "pe_growth", "check": "reverse_dcf" },
+    "Internet Content & Information": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Publishing": { "lens": "reverse_dcf", "check": "epv_midcycle" },
+
+    "Apparel Retail": { "lens": "pe_growth", "check": "reverse_dcf" },
+    "Auto Manufacturers": { "lens": "epv_midcycle", "check": "peers" },
+    "Auto Parts": { "lens": "epv_midcycle", "check": "peers" },
+    "Department Stores": { "lens": "epv_midcycle", "check": "peers" },
+    "Footwear & Accessories": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Furnishings, Fixtures & Appliances": { "lens": "epv_midcycle", "check": "peers" },
+    "Internet Retail": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Luxury Goods": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Resorts & Casinos": { "lens": "epv_midcycle", "check": "peers" },
+    "Restaurants": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Specialty Retail": { "lens": "epv_midcycle", "check": "peers" },
+    "Travel Services": { "lens": "reverse_dcf", "check": "pe_growth" },
+
+    "Beverages - Wineries & Distilleries": { "lens": "reverse_dcf", "check": "epv_midcycle" },
+    "Discount Stores": { "lens": "pe_growth", "check": "reverse_dcf" },
+    "Food Distribution": { "lens": "reverse_dcf", "check": "epv_midcycle" },
+    "Grocery Stores": { "lens": "epv_midcycle", "check": "yield_growth" },
+    "Household & Personal Products": { "lens": "reverse_dcf", "check": "epv_midcycle" },
+    "Packaged Foods": { "lens": "reverse_dcf", "check": "yield_growth" },
+    "Tobacco": { "lens": "yield_growth", "check": "epv_midcycle" },
+
+    "Oil & Gas E&P": { "lens": "epv_midcycle", "check": "peers" },
+    "Oil & Gas Equipment & Services": { "lens": "epv_midcycle", "check": "peers" },
+    "Oil & Gas Integrated": { "lens": "epv_midcycle", "check": "yield_growth" },
+    "Oil & Gas Midstream": { "lens": "yield_growth", "check": "epv_midcycle" },
+    "Oil & Gas Refining & Marketing": { "lens": "epv_midcycle", "check": "peers" },
+
+    "Asset Management": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Banks - Diversified": { "lens": "pb_roe", "check": "yield_growth" },
+    "Banks - Regional": { "lens": "pb_roe", "check": "yield_growth" },
+    "Capital Markets": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Credit Services": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Financial Data & Stock Exchanges": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Insurance - Diversified": { "lens": "pb_roe", "check": "yield_growth" },
+    "Insurance - Life": { "lens": "pb_roe", "check": "yield_growth" },
+    "Insurance - Property & Casualty": { "lens": "pb_roe", "check": "yield_growth" },
+    "Insurance - Reinsurance": { "lens": "pb_roe", "check": "yield_growth" },
+    "Insurance - Specialty": { "lens": "pb_roe", "check": "yield_growth" },
+    "Shell Companies": { "lens": "none", "why": "no operating business to value" },
+
+    "Biotechnology": { "lens": "reverse_dcf", "check": "peers" },
+    "Drug Manufacturers - General": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Drug Manufacturers - Specialty & Generic": { "lens": "reverse_dcf", "check": "epv_midcycle" },
+    "Healthcare Plans": { "lens": "pe_growth", "check": "reverse_dcf" },
+    "Medical Care Facilities": { "lens": "reverse_dcf", "check": "epv_midcycle" },
+    "Medical Devices": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Medical Distribution": { "lens": "reverse_dcf", "check": "epv_midcycle" },
+    "Medical Instruments & Supplies": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Pharmaceutical Retailers": { "lens": "reverse_dcf", "check": "peers" },
+
+    "Aerospace & Defense": { "lens": "pe_growth", "check": "reverse_dcf" },
+    "Airlines": { "lens": "epv_midcycle", "check": "peers" },
+    "Airports & Air Services": { "lens": "reverse_dcf", "check": "yield_growth" },
+    "Building Products & Equipment": { "lens": "epv_midcycle", "check": "peers" },
+    "Conglomerates": { "lens": "sum_of_parts", "check": "epv_midcycle" },
+    "Consulting Services": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Electrical Equipment & Parts": { "lens": "reverse_dcf", "check": "epv_midcycle" },
+    "Engineering & Construction": { "lens": "epv_midcycle", "check": "peers" },
+    "Farm & Heavy Construction Machinery": { "lens": "epv_midcycle", "check": "peers" },
+    "Industrial Distribution": { "lens": "epv_midcycle", "check": "peers" },
+    "Integrated Freight & Logistics": { "lens": "epv_midcycle", "check": "reverse_dcf" },
+    "Pollution & Treatment Controls": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Railroads": { "lens": "reverse_dcf", "check": "yield_growth" },
+    "Rental & Leasing Services": { "lens": "pb_roe", "check": "epv_midcycle" },
+    "Security & Protection Services": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Specialty Business Services": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Specialty Industrial Machinery": { "lens": "epv_midcycle", "check": "peers" },
+    "Waste Management": { "lens": "reverse_dcf", "check": "yield_growth" },
+
+    "REIT - Retail": { "lens": "yield_growth", "check": "pb_roe" },
+    "Real Estate - Development": { "lens": "pb_roe", "check": "sum_of_parts" },
+    "Real Estate - Diversified": { "lens": "pb_roe", "check": "yield_growth" },
+
+    "Communication Equipment": { "lens": "epv_midcycle", "check": "peers" },
+    "Computer Hardware": { "lens": "epv_midcycle", "check": "peers" },
+    "Consumer Electronics": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Electronic Components": { "lens": "epv_midcycle", "check": "peers" },
+    "Information Technology Services": { "lens": "reverse_dcf", "check": "epv_midcycle" },
+    "Scientific & Technical Instruments": { "lens": "reverse_dcf", "check": "pe_growth" },
+    "Semiconductor Equipment & Materials": { "lens": "reverse_dcf", "check": "pe_growth", "why": "grows through a chip cycle: on mid-cycle earnings, not peak ones" },
+    "Semiconductors": { "lens": "pe_growth", "check": "reverse_dcf" },
+    "Software - Application": { "lens": "pe_growth", "check": "reverse_dcf" },
+    "Software - Infrastructure": { "lens": "pe_growth", "check": "reverse_dcf" },
+
+    "Utilities - Independent Power Producers": { "lens": "yield_growth", "check": "pb_roe" },
+    "Utilities - Regulated Electric": { "lens": "yield_growth", "check": "pb_roe" },
+    "Utilities - Regulated Gas": { "lens": "yield_growth", "check": "pb_roe" },
+    "Utilities - Regulated Water": { "lens": "yield_growth", "check": "pb_roe" },
+    "Utilities - Renewable": { "lens": "yield_growth", "check": "pb_roe" }
+  },
+  "bySymbol": {
+    "TSM": { "lens": "reverse_dcf", "check": "pe_growth", "why": "grows through a chip cycle: on mid-cycle earnings, which P/E against growth would flatter at a peak" },
+    "QCOM": { "lens": "reverse_dcf", "check": "pe_growth", "why": "a mature licensing and handset-chip business, not a fast grower" },
+    "000660.KS": { "lens": "epv_midcycle", "check": "pb_roe", "why": "memory is a commodity cycle; memory makers are usually judged on book across it" },
+    "005930.KS": { "lens": "epv_midcycle", "check": "pb_roe", "why": "memory dominates the earnings cycle" },
+    "MSFT": { "lens": "reverse_dcf", "check": "pe_growth", "why": "a mature compounder, unlike the faster growers under the same label" },
+    "TSLA": { "lens": "pe_growth", "check": "reverse_dcf", "why": "valued as a growth company, not on a carmaker's cycle" },
+    "XIACY": { "lens": "pe_growth", "check": "sum_of_parts", "why": "phones plus a car business growing at a different rate" },
+    "1810.HK": { "lens": "pe_growth", "check": "sum_of_parts", "why": "phones plus a car business growing at a different rate" },
+    "NTDOY": { "lens": "epv_midcycle", "check": "pe_growth", "why": "earnings follow the console cycle; add back the large net cash" },
+    "NTO.F": { "lens": "epv_midcycle", "check": "pe_growth", "why": "earnings follow the console cycle; add back the large net cash" },
+    "COIN": { "lens": "epv_midcycle", "check": "peers", "why": "labelled an exchange, but earnings move with crypto trading volumes" },
+    "8001.T": { "lens": "pb_roe", "check": "sum_of_parts", "why": "a trading house: the market prices it on book and the return it earns" },
+    "BABA": { "lens": "sum_of_parts", "check": "reverse_dcf", "why": "commerce, cloud and listed stakes valued differently" },
+    "DIS": { "lens": "sum_of_parts", "check": "epv_midcycle", "why": "parks, studios and streaming valued differently" },
+    "5332.T": { "lens": "epv_midcycle", "check": "sum_of_parts", "why": "the semiconductor ceramics division may be worth a different multiple" },
+    "HLMA.L": { "lens": "reverse_dcf", "check": "pe_growth", "why": "a steady compounder, not a conglomerate of unrelated parts" },
+    "DG.PA": { "lens": "sum_of_parts", "check": "yield_growth", "why": "concessions and contracting valued differently" },
+    "0066.HK": { "lens": "sum_of_parts", "check": "yield_growth", "why": "railway operations and property development valued differently" },
+    "ALO.PA": { "lens": "epv_midcycle", "check": "peers", "why": "builds rolling stock on orders, not a rail network" },
+    "LYB": { "lens": "epv_midcycle", "check": "peers", "why": "commodity chemicals, not specialty" },
+    "KWS.DE": { "lens": "reverse_dcf", "check": "epv_midcycle", "why": "a seed breeder with steady demand, not a fertiliser cycle" },
+    "STNG": { "lens": "epv_midcycle", "check": "pb_roe", "why": "tanker shipping follows the freight cycle" },
+    "BWLP": { "lens": "epv_midcycle", "check": "pb_roe", "why": "gas shipping follows the freight cycle" },
+    "LGEN.L": { "lens": "yield_growth", "check": "pb_roe", "why": "an insurer and asset manager owned for its dividend" },
+    "HICL.L": { "lens": "yield_growth", "check": "pb_roe", "why": "an infrastructure investment trust: its discount to NAV belongs beside the yield" },
+    "GRID.L": { "lens": "yield_growth", "check": "pb_roe", "why": "an energy-storage investment trust: its discount to NAV belongs beside the yield" },
+    "ML.PA": { "lens": "epv_midcycle", "check": "peers", "why": "Michelin: Yahoo gives no industry; tyres follow the auto cycle" },
+    "NW0.DE": { "lens": "none", "why": "Yahoo's fundamentals for CSG are fabricated (DASHBOARD.md); no lens can be computed honestly" },
+    "IGLT.L": { "lens": "bond_yield", "why": "a gilt fund, not an equity index" },
+    "IAU": { "lens": "none", "why": "gold has no cash flows; at most judged against real yields" },
+    "IBIT": { "lens": "none", "why": "Bitcoin has no cash flows" },
+    "GBTC": { "lens": "none", "why": "Bitcoin has no cash flows" }
+  }
+}

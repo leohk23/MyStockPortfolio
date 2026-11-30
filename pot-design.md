@@ -213,6 +213,7 @@ checked against it.
 | O5      | Whether the Deep dive drafts automatically or waits to be asked. See §4.4 — the recommendation is auto-draft, human-read.                                  | Scheduling.                                        |
 | ~~O6~~ | ~~The VIX standing order's five parameters~~ — **closed 28 Aug 2026**, see D11.                                                                      | —                                                 |
 | O7      | Whether the Sweep can reach the web under`--sandbox workspace-write`. Untested — the smoke run needed no network.                                         | The Sweep lane. It may decide which agent runs it. |
+| O8      | **What the price implies, by a lens that fits the business** (Leo, 29-30 Nov). §6.1 asks only whether a name is cheap against its own history, never what today's price assumes about the future. Agreed shape: code does the arithmetic of each lens for every name, a Deep dive picks the lens and records its forecast with sources, and the examiner challenges the choice. `valuation-lenses.json` (30 Nov) holds the lenses and a default for every Yahoo industry, with per-stock exceptions and reasons; all 285 held and watched names resolve. Nothing reads it yet. | Three decisions of Leo's: the discount rate (one fixed rate, or each currency's 10-year yield plus a premium, which needs non-US yields fetched), one long-run growth rate, and whether to fetch book value for the price-to-book lens. Then strategy.md first, code second. |
 
 ### REJECTED
 
