@@ -345,6 +345,20 @@ function cashFrom(paidIn, trades, rates) {
     return { cash: unconverted.length ? null : Math.round((paidIn - spent) * 100) / 100, unconverted };
 }
 
+// The newest proposal for a ticker is its live decision, and each earlier one is superseded by it
+// (D132). A bought proposal is never superseded, but it still supersedes the older ones it was
+// chosen over. Leaving accepted proposals out of the newest-per-ticker pick did more than protect
+// them: on 1 Dec 2026 CWK.L's 26 Nov proposal was bought, and its 25 Nov predecessor, superseded
+// the day before, became the newest unbought file and was listed as open again.
+function supersededBy(proposals) {
+    const newest = new Map();
+    for (const p of proposals) {
+        const seen = newest.get(p.ticker);
+        if (!seen || p.id > seen) newest.set(p.ticker, p.id);
+    }
+    return p => p.state !== 'accepted' && newest.get(p.ticker) !== p.id ? newest.get(p.ticker) : null;
+}
+
 function build({ today = new Date().toISOString().slice(0, 10) } = {}) {
     // Pot trades live in the sealed half (vault.js, D67). Unopenable means no trades, and the book
     // would silently read as unfunded — so refuse instead.
@@ -408,19 +422,13 @@ function build({ today = new Date().toISOString().slice(0, 10) } = {}) {
     //
     // Deleting them would be worse than double-counting. Choosing which proposals to keep after
     // their outcomes are visible is how a track record gets faked, however honest the intent.
-    const newestFor = new Map();
-    for (const p of proposals) {
-        if (p.state === 'accepted') continue;              // an executed thesis is never superseded
-        const seen = newestFor.get(p.ticker);
-        if (!seen || p.id > seen) newestFor.set(p.ticker, p.id);
-    }
+    const supersederOf = supersededBy(proposals);
     // Everything written before the pot had money is a test-phase artefact: the rules were still
     // moving under it (no two-tier falsifier, no P3-answers-P6, RSGN's percentile still carrying
     // the SPAC it listed through). Judging the experiment on those would judge the scaffolding.
     const funded = (prev.contributions || []).map(c => c.date).sort()[0] || null;
     for (const p of proposals) {
-        const live = newestFor.get(p.ticker);
-        p.supersededBy = p.state !== 'accepted' && live && live !== p.id ? live : null;
+        p.supersededBy = supersederOf(p);
         p.phase = !funded || p.written < funded ? 'pre-live' : 'live';
         // One entry per decision, and only from the phase that is being judged.
         p.counts = !p.supersededBy && p.phase === 'live' && p.state !== 'withdrawn';
@@ -506,7 +514,7 @@ if (require.main === module && !process.argv.includes('--selftest')) {   // npm 
         + noFalsifier.map(x => x.id).join(', '));
 }
 
-module.exports = { build, parseProposal, potTrades, potHoldings, WITHDRAWN };
+module.exports = { build, parseProposal, potTrades, potHoldings, supersededBy, WITHDRAWN };
 
 // ---------------------------------------------------------------- selftest
 // Only when run itself: proposal-alert.js requires this file, and its own --selftest must not run this one.
@@ -627,13 +635,16 @@ if (require.main === module && process.argv.includes('--selftest')) {
         const mk = (id, ticker, state) => ({ id, ticker, state });
         const rows = [mk("2026-08-30-2257-NVDA","NVDA","open"), mk("2026-08-28-NVDA","NVDA","open"),
                       mk("2026-08-29-GME","GME","accepted"), mk("2026-08-30-GME","GME","open")];
-        const newest = new Map();
-        for (const r of rows) { if (r.state === "accepted") continue;
-            const seen = newest.get(r.ticker); if (!seen || r.id > seen) newest.set(r.ticker, r.id); }
-        const supersededBy = r => r.state !== "accepted" && newest.get(r.ticker) !== r.id ? newest.get(r.ticker) : null;
-        assert.strictEqual(supersededBy(rows[0]), null, "newest proposal was superseded");
-        assert.strictEqual(supersededBy(rows[1]), "2026-08-30-2257-NVDA", "older one not superseded");
-        assert.strictEqual(supersededBy(rows[2]), null, "an EXECUTED thesis must never be superseded");
+        const of = supersededBy(rows);
+        assert.strictEqual(of(rows[0]), null, "newest proposal was superseded");
+        assert.strictEqual(of(rows[1]), "2026-08-30-2257-NVDA", "older one not superseded");
+        assert.strictEqual(of(rows[2]), null, "an EXECUTED thesis must never be superseded");
+        assert.strictEqual(of(rows[3]), null, "a proposal newer than a bought one is live");
+        // CWK.L, 1 Dec 2026: the 26 Nov proposal bought, the 25 Nov one it replaced must stay replaced.
+        const cwk = [mk("2026-11-25-0705-CWK.L", "CWK.L", "open"), mk("2026-11-26-1102-CWK.L", "CWK.L", "accepted")];
+        const ofCwk = supersededBy(cwk);
+        assert.strictEqual(ofCwk(cwk[0]), "2026-11-26-1102-CWK.L", "buying the newer proposal reopened the one it superseded");
+        assert.strictEqual(ofCwk(cwk[1]), null, "the bought proposal was superseded");
     }
 
     // D93: two weeks, 5% below the last limit, or a stated reason.
