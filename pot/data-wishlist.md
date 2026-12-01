@@ -195,16 +195,16 @@ it is approximate and deliberately conservative — a near-miss phrasing is unde
 |---|---:|---|
 | volume / units | 75 | **earns a feed** |
 | margin | 72 | **earns a feed** |
-| cash conversion | 50 | **earns a feed** |
+| cash conversion | 51 | **earns a feed** |
 | return on capital | 35 | **earns a feed** |
 | leverage / net debt | 30 | **earns a feed** |
 | inventory | 25 | **earns a feed** |
 | backlog / order intake | 23 | **earns a feed** |
-| capital returns | 21 | **earns a feed** |
+| capital returns | 22 | **earns a feed** |
 | same-store / comparable sales | 11 | **earns a feed** |
 | pricing / realisation | 2 | – |
 
-618 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
+623 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
 <!-- tally:end -->
 
 ## Entries
@@ -215,6 +215,11 @@ every report run. Do not hand-edit between the markers.
 <!-- entries:start -->
 | date | wanted | detail |
 |---|---|---|
+| 2026-12-01 | 6370.T price and comparable valuation history. | Yahoo confirmed the symbol but exposed an older quote snapshot, while chart/history requests failed. No current price, drawdown or multiple was asserted. The watchlist addition delegates this to the normal independent pipeline; use its existing cadence once populated. |
+| 2026-12-01 | Global goods-trade composition and suppliers' delivery times. | Sweep 2026-12-01-0458 used the [World Bank November–December Global Monthly](https://thedocs.worldbank.org/en/doc/399f7262c01cf21e4918b6b22627ac19-0050012026/related/Global-Monthly-Nov-Dec-2026.pdf). AI-related trade strength alongside slower deliveries distinguishes demand growth from supplier execution risk. Wanted monthly, carried into weekly sweeps; no new weekly scrape is needed. |
+| 2026-12-01 | Kurita project cost-to-complete, service retention, capital returns, cash conversion and analytical-service remediation. | The [29 October forecast notice](https://www.kurita-water.com/content/uploads/en/ir/docs/KWI20261029_Disclosure_en.pdf) and [5 November filing](https://www.kurita-water.com/content/uploads/en/ir/docs/KWI20261105_FinancialResults_en.pdf) establish the project loss and segment performance. The [issuer news register](https://www.kurita-water.com/en/news/) lists a separate analytical-service investigation; its full text and the November briefing Q&A were not retrieved. Needed at results and material notices, not every week. Keep project provisions, impairments and parent-only losses distinct; a gross charge is not an after-tax EPS adjustment. |
+| 2026-12-01 | SEC 8-K Item 5.02 (officer and director departures) and late-filing notices (NT 10-Q, NT 10-K) for every held and watched SEC filer, plus "periodic report overdue" for any filer past its 10-Q deadline. | Deep dive 2026-12-01-0521 learned only by opening EDGAR that NVIDIA's CEO resigned on 11 Nov ([8-K](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvidiaannouncesceotransiti.htm)) and was reinstated on 22 Nov ([8-K](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm)), and that its Q3 FY2027 10-Q was still unfiled two weeks after results. Nvidia is 5.14% of Leo's book, and nothing local flagged any of it. EDGAR's submissions JSON carries form type and date per filer, so this is a free daily check the Scan could run. Wanted daily. |
+| 2026-12-01 | Second-reader qualification to the preceding deadline/feed request. | NVIDIA's [July 10-Q cover](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm) identifies a large accelerated filer. The [Form 10-Q instructions](https://www.sec.gov/about/forms/form10-q.pdf) give 40 days from quarter-end: 25 October makes 4 December 2026 the ordinary deadline, so “late” on 1 December is incorrect. The examiner could read the individual filings but not obtain a usable current filing list; an inaccessible feed must mean unchecked, never no filing. Needed daily: verified filing status, filer classification, fiscal period-end and calculated deadline, independently of last year's publication date or the pot booking window. The [23 November release](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nov23pressrelease.htm) also discloses cooperation with government inquiries without scope or target; preserve that distinction from the board investigation and the existing regulatory call. |
 | 2026-11-27 | China industrial profit by industry, receivables and finished-goods inventory, repeat reach. | Sweep 2026-11-27-1125. [NBS Jan-Oct release](https://www.stats.gov.cn/sj/zxfb/202611/t20261127_1965949.html), Chinese page by hand: autos -26.0% against the total's +16.0%. Second reach after 30 August, and both times it changed the read of BYD, a held position. Wanted monthly, released about the 27th. |
 | 2026-11-27 | Copper price, and ideally aluminium, in the macro block. | Sweep 2026-11-27-1125. Fetched by hand from the Yahoo chart API (`HG=F`, provisional). The block holds no base metal, and two miners were added today. Wanted weekly: it is one more symbol on the chart call the bot already makes. |
 | 2026-11-27 | Copper-miner unit costs, production guidance and project milestones. | Sweep 2026-11-27-1125. From Freeport's Q3 Exhibit 99.1 on EDGAR and Antofagasta's Q3 production report PDF, whose text needed local extraction. Wanted at results only, while FCX and ANTO.L are watched. |
@@ -763,18 +768,3 @@ every report run. Do not hand-edit between the markers.
 | 2026-08-29 | US inflation, payroll revisions and the goods/services spending split. | Fetched from the Federal Reserve, Bureau of Labor Statistics and Bureau of Economic Analysis. Wanted monthly; this was the second sweep to need the labour and spending set, and the inflation context determined whether weak employment could safely be read as imminent rate relief. |
 | 2026-08-29 | US payrolls, real earnings and real consumer spending. | Fetched from the Bureau of Labor Statistics and the Bureau of Economic Analysis. Wanted monthly, with the latest release carried into each weekly Sweep. Drove the value-retail read. |
 <!-- entries:end -->
-
-## Sweep additions, 1 December 2026, 04:58 UTC
-
-| Date | Data wanted | Why and cadence |
-|---|---|---|
-| 2026-12-01 | Global goods-trade composition and suppliers' delivery times. | Sweep 2026-12-01-0458 used the [World Bank November–December Global Monthly](https://thedocs.worldbank.org/en/doc/399f7262c01cf21e4918b6b22627ac19-0050012026/related/Global-Monthly-Nov-Dec-2026.pdf). AI-related trade strength alongside slower deliveries distinguishes demand growth from supplier execution risk. Wanted monthly, carried into weekly sweeps; no new weekly scrape is needed. |
-| 2026-12-01 | Kurita project cost-to-complete, service retention, capital returns, cash conversion and analytical-service remediation. | The [29 October forecast notice](https://www.kurita-water.com/content/uploads/en/ir/docs/KWI20261029_Disclosure_en.pdf) and [5 November filing](https://www.kurita-water.com/content/uploads/en/ir/docs/KWI20261105_FinancialResults_en.pdf) establish the project loss and segment performance. The [issuer news register](https://www.kurita-water.com/en/news/) lists a separate analytical-service investigation; its full text and the November briefing Q&A were not retrieved. Needed at results and material notices, not every week. Keep project provisions, impairments and parent-only losses distinct; a gross charge is not an after-tax EPS adjustment. |
-| 2026-12-01 | 6370.T price and comparable valuation history. | Yahoo confirmed the symbol but exposed an older quote snapshot, while chart/history requests failed. No current price, drawdown or multiple was asserted. The watchlist addition delegates this to the normal independent pipeline; use its existing cadence once populated. |
-
-## Deep dive additions, 1 December 2026, 05:21 UTC
-
-| Date | Data wanted | Why and cadence |
-|---|---|---|
-| 2026-12-01 | SEC 8-K Item 5.02 (officer and director departures) and late-filing notices (NT 10-Q, NT 10-K) for every held and watched SEC filer, plus "periodic report overdue" for any filer past its 10-Q deadline. | Deep dive 2026-12-01-0521 learned only by opening EDGAR that NVIDIA's CEO resigned on 11 Nov ([8-K](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvidiaannouncesceotransiti.htm)) and was reinstated on 22 Nov ([8-K](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm)), and that its Q3 FY2027 10-Q was still unfiled two weeks after results. Nvidia is 5.14% of Leo's book, and nothing local flagged any of it. EDGAR's submissions JSON carries form type and date per filer, so this is a free daily check the Scan could run. Wanted daily. |
-| 2026-12-01 | Second-reader qualification to the preceding deadline/feed request. | NVIDIA's [July 10-Q cover](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm) identifies a large accelerated filer. The [Form 10-Q instructions](https://www.sec.gov/about/forms/form10-q.pdf) give 40 days from quarter-end: 25 October makes 4 December 2026 the ordinary deadline, so “late” on 1 December is incorrect. The examiner could read the individual filings but not obtain a usable current filing list; an inaccessible feed must mean unchecked, never no filing. Needed daily: verified filing status, filer classification, fiscal period-end and calculated deadline, independently of last year's publication date or the pot booking window. The [23 November release](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nov23pressrelease.htm) also discloses cooperation with government inquiries without scope or target; preserve that distinction from the board investigation and the existing regulatory call. |
