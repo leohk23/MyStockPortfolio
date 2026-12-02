@@ -213,7 +213,7 @@ it is approximate and deliberately conservative — a near-miss phrasing is unde
 | same-store / comparable sales | 11 | **earns a feed** |
 | pricing / realisation | 2 | – |
 
-623 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
+631 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
 <!-- tally:end -->
 
 ## Entries
@@ -224,10 +224,10 @@ every report run. Do not hand-edit between the markers.
 <!-- entries:start -->
 | date | wanted | detail |
 |---|---|---|
-| 2026-12-02 | Fed funds target range and the next FOMC date. | Sweep 08:38. The level came from the Fed's open market operations page (25bp increase on 17 September to 3.75–4.00%); the priced path for 9 December came only from the press. Wanted weekly while a hiking cycle is live; the level is free from FRED (`DFEDTARU`/`DFEDTARL`), the implied path is not. |
-| 2026-12-02 | BoJ policy rate and meeting dates. | Sweep 08:38. The BoJ's 2026 statement index is readable, but the rate sits inside the linked documents, so this sweep did not state the level. Wanted at each BoJ meeting while USD/JPY is near 161 and a December hike is expected. |
 | 2026-12-02 | A dependable fetch path for Tokyo Stock Exchange filings (TDnet and issuer IR PDFs). | Sweep 08:38. release.tdnet.info and Resona's IR site returned 403. Chiba Bank's PDF downloaded but its text could not be read, so no Japanese bank figure was verified and the candidate was dropped. Wanted per name on results dates; `fetch-hk-board.js` already has a dependency-free PDF text reader that could be reused. |
 | 2026-12-02 | Bank valuation inputs: price-to-book, ROE and capital ratio. | Sweep 08:38, second reach after 6 November. Japanese regional banks were judged only by Mizuho's P/E percentile (78th) as a proxy; P/E does not say whether a bank is cheap. Wanted on bank results dates for every watched bank. |
+| 2026-12-02 | BoJ policy rate and meeting dates. | Sweep 08:38. The BoJ's 2026 statement index is readable, but the rate sits inside the linked documents, so this sweep did not state the level. Wanted at each BoJ meeting while USD/JPY is near 161 and a December hike is expected. |
+| 2026-12-02 | Fed funds target range and the next FOMC date. | Sweep 08:38. The level came from the Fed's open market operations page (25bp increase on 17 September to 3.75–4.00%); the priced path for 9 December came only from the press. Wanted weekly while a hiking cycle is live; the level is free from FRED (`DFEDTARU`/`DFEDTARL`), the implied path is not. |
 | 2026-12-01 | 6370.T price and comparable valuation history. | Yahoo confirmed the symbol but exposed an older quote snapshot, while chart/history requests failed. No current price, drawdown or multiple was asserted. The watchlist addition delegates this to the normal independent pipeline; use its existing cadence once populated. |
 | 2026-12-01 | Global goods-trade composition and suppliers' delivery times. | Sweep 2026-12-01-0458 used the [World Bank November–December Global Monthly](https://thedocs.worldbank.org/en/doc/399f7262c01cf21e4918b6b22627ac19-0050012026/related/Global-Monthly-Nov-Dec-2026.pdf). AI-related trade strength alongside slower deliveries distinguishes demand growth from supplier execution risk. Wanted monthly, carried into weekly sweeps; no new weekly scrape is needed. |
 | 2026-12-01 | Kurita project cost-to-complete, service retention, capital returns, cash conversion and analytical-service remediation. | The [29 October forecast notice](https://www.kurita-water.com/content/uploads/en/ir/docs/KWI20261029_Disclosure_en.pdf) and [5 November filing](https://www.kurita-water.com/content/uploads/en/ir/docs/KWI20261105_FinancialResults_en.pdf) establish the project loss and segment performance. The [issuer news register](https://www.kurita-water.com/en/news/) lists a separate analytical-service investigation; its full text and the November briefing Q&A were not retrieved. Needed at results and material notices, not every week. Keep project provisions, impairments and parent-only losses distinct; a gross charge is not an after-tax EPS adjustment. |
