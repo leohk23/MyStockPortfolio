@@ -208,12 +208,12 @@ it is approximate and deliberately conservative — a near-miss phrasing is unde
 | return on capital | 35 | **earns a feed** |
 | leverage / net debt | 30 | **earns a feed** |
 | inventory | 25 | **earns a feed** |
-| backlog / order intake | 23 | **earns a feed** |
+| backlog / order intake | 24 | **earns a feed** |
 | capital returns | 22 | **earns a feed** |
 | same-store / comparable sales | 11 | **earns a feed** |
 | pricing / realisation | 2 | – |
 
-631 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
+634 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
 <!-- tally:end -->
 
 ## Entries
@@ -224,13 +224,13 @@ every report run. Do not hand-edit between the markers.
 <!-- entries:start -->
 | date | wanted | detail |
 |---|---|---|
-| 2026-12-02 | The cause of any single-week move over 10% in a held, watched or candidate name. | Sweep 12:18. SAP fell from a €213.45 weekly close (week of 9 November) to €183.68 (week of 16 November), −14%, and neither press searches nor a scout found a company cause. The move itself is free from `history.json`: a "largest weekly moves" line in `signals.json`, with anything over 10% flagged, would tell every lane where to look. Wanted weekly. |
-| 2026-12-02 | Seat, customer and net-revenue-retention counts for T2 software names. | Sweep 12:18. Nemetschek and SAP disclose ARR, subscription revenue and cloud backlog but not seat counts, which is the measure T2's "Where to look" asks for. Read by hand from each release. Wanted on results dates for every T2 name watched. |
 | 2026-12-02 | `pot/reading/*.md` on the cloud runner. | Sweep 12:18. The folder is gitignored (`.gitignore` line 33), so a Sweep on GitHub sees only `reading.md` and cannot check for saved but unlisted pieces as the brief asks. A sealed copy, as D67 does for holdings, would close it. Wanted on every cloud run. |
 | 2026-12-02 | A dependable fetch path for Tokyo Stock Exchange filings (TDnet and issuer IR PDFs). | Sweep 08:38. release.tdnet.info and Resona's IR site returned 403. Chiba Bank's PDF downloaded but its text could not be read, so no Japanese bank figure was verified and the candidate was dropped. Wanted per name on results dates; `fetch-hk-board.js` already has a dependency-free PDF text reader that could be reused. |
 | 2026-12-02 | Bank valuation inputs: price-to-book, ROE and capital ratio. | Sweep 08:38, second reach after 6 November. Japanese regional banks were judged only by Mizuho's P/E percentile (78th) as a proxy; P/E does not say whether a bank is cheap. Wanted on bank results dates for every watched bank. |
 | 2026-12-02 | BoJ policy rate and meeting dates. | Sweep 08:38. The BoJ's 2026 statement index is readable, but the rate sits inside the linked documents, so this sweep did not state the level. Wanted at each BoJ meeting while USD/JPY is near 161 and a December hike is expected. |
 | 2026-12-02 | Fed funds target range and the next FOMC date. | Sweep 08:38. The level came from the Fed's open market operations page (25bp increase on 17 September to 3.75–4.00%); the priced path for 9 December came only from the press. Wanted weekly while a hiking cycle is live; the level is free from FRED (`DFEDTARU`/`DFEDTARL`), the implied path is not. |
+| 2026-12-02 | Seat, customer and net-revenue-retention counts for T2 software names. | Sweep 12:18. Nemetschek and SAP disclose ARR, subscription revenue and cloud backlog but not seat counts, which is the measure T2's "Where to look" asks for. Read by hand from each release. Wanted on results dates for every T2 name watched. |
+| 2026-12-02 | The cause of any single-week move over 10% in a held, watched or candidate name. | Sweep 12:18. SAP fell from a €213.45 weekly close (week of 9 November) to €183.68 (week of 16 November), −14%, and neither press searches nor a scout found a company cause. The move itself is free from `history.json`: a "largest weekly moves" line in `signals.json`, with anything over 10% flagged, would tell every lane where to look. Wanted weekly. |
 | 2026-12-01 | 6370.T price and comparable valuation history. | Yahoo confirmed the symbol but exposed an older quote snapshot, while chart/history requests failed. No current price, drawdown or multiple was asserted. The watchlist addition delegates this to the normal independent pipeline; use its existing cadence once populated. |
 | 2026-12-01 | Global goods-trade composition and suppliers' delivery times. | Sweep 2026-12-01-0458 used the [World Bank November–December Global Monthly](https://thedocs.worldbank.org/en/doc/399f7262c01cf21e4918b6b22627ac19-0050012026/related/Global-Monthly-Nov-Dec-2026.pdf). AI-related trade strength alongside slower deliveries distinguishes demand growth from supplier execution risk. Wanted monthly, carried into weekly sweeps; no new weekly scrape is needed. |
 | 2026-12-01 | Kurita project cost-to-complete, service retention, capital returns, cash conversion and analytical-service remediation. | The [29 October forecast notice](https://www.kurita-water.com/content/uploads/en/ir/docs/KWI20261029_Disclosure_en.pdf) and [5 November filing](https://www.kurita-water.com/content/uploads/en/ir/docs/KWI20261105_FinancialResults_en.pdf) establish the project loss and segment performance. The [issuer news register](https://www.kurita-water.com/en/news/) lists a separate analytical-service investigation; its full text and the November briefing Q&A were not retrieved. Needed at results and material notices, not every week. Keep project provisions, impairments and parent-only losses distinct; a gross charge is not an after-tax EPS adjustment. |
