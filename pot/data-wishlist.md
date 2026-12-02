@@ -1,5 +1,14 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Deep-dive additions, 2 December 2026, 08:55 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-12-02 | Post-results EPS and reported-results detection for MRVL and 9961.HK. | The 08:45 price snapshot still carries pre-release quarters. Marvell's [1 December release](https://investor.marvell.com/sec-filings/all-sec-filings/content/0001104659-26-133339/tm2630963d1_ex99-1.htm) replaces GAAP EPS USD2.20 with USD0.75; the old quarter contains a USD1.8304bn pre-tax disposal gain. Trip.com's [issuer release](https://www.prnewswire.com/news-releases/tripcom-group-limited-reports-unaudited-third-quarter-of-2026-financial-results-302953772.html) replaces CNY28.61 with CNY7.54. Only MRVL appears in reportedSinceDeepDive. Needed each results date; no quote, percentile or ceiling was manually overwritten by this lane. |
+| 2026-12-02 | Metso reported continuing/all-operations basis bridge. | [Q3 release](https://www.metso.com/corporate/media/news/2026/10/metsos-interim-report-january-1--september-30-2026/) gives FY2025 operating profit EUR735m and continuing EPS EUR0.58; local annual fields give EUR725m and EUR0.51. Q3 operating profit EUR197m agrees, but continuing EPS EUR0.15 differs from local EUR0.16. Preserve the basis labels and obtain the discontinued-operations bridge on each filing; do not overwrite one with the other. |
+| 2026-12-02 | Executable small-ticket BCA route, venue fee minimum and lot size. | BBCA.JK remains locally valued, but no alternative quote has primary BBCA.JK. Earlier research named BZG2.DE; it has no local quote or ceiling. The [IBKR Asia schedule](https://www.interactivebrokers.co.uk/en/pricing/commissions-stocks-asia.php) failed to open this run. Need issuer/exchange lot evidence, actual broker availability, commission/FX and receipt custody before an order; no fee or single-share assumption made. |
+| 2026-12-02 | Locally covered Tencent receipt and exchange lot source if the business clears later. | [Trading 212 lists TCEHY](https://www.trading212.com/trading-instruments/invest/TCEHY.US), but no local quote/ceiling exists and the Hong Kong lot was not independently sourced. Tencent is excluded on deteriorating operating returns today, not on an assumed board lot. Source the lot and receipt costs before a later allocation. |
+
 ## Deep-dive additions, 30 November 2026, 11:36 UTC
 
 | Date | Data wanted | Why and cadence |

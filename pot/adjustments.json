@@ -2,6 +2,52 @@
   "_README": "Source-backed earnings research. `normalizedEps` stores direct company-reported adjusted EPS by period, which is preferred when twelve contiguous months exist: quarters, half-years (\"months\": 6) or a mix, with \"derived\" naming the subtraction for a quarter the issuer never states alone; \"ccy\" is the issuer currency and is converted to the quote's (D70). Under `adjustments`, a directly stated `amountPerShare` may drive arithmetic. An absolute `amount` may do so only with `basis: after-tax attributable`; gross or pre-tax amounts stay as evidence with `arithmetic:false`.",
   "updated": "2026-11-29",
   "normalizedEps": {
+    "9961.HK": {
+      "basis": "company non-GAAP diluted EPS (prior-year comparator retains disposal gain)",
+      "ccy": "CNY",
+      "note": "Added 2 December 2026 from Trip.com's issuer-authored December 1 release, also filed with HKEX on December 2. Each ADS represents one ordinary share. Q3 2026 GAAP EPS CNY7.54 versus non-GAAP CNY8.86; Q3 2025 GAAP CNY28.61 versus non-GAAP CNY27.56. The issuer attributes the prior-year profit spike to a partial investment disposal, but does not separately quantify that gain here; do not invent an after-tax adjustment. The non-GAAP comparator still contains the disposal effect and is not recurring owner earnings. Q2 2026 non-GAAP removes the CNY5.180bn SAMR penalty: pre-tax evidence only, with no corresponding FY2026 annual row yet in earnings.json. Three scattered quarters do not establish twelve contiguous months or an adjusted percentile. HKEX PDF full fetch failed; figures checked in the issuer's distributed release, not a secondary news article.",
+      "annual": [],
+      "quarters": [
+        {
+          "end": "2025-09-30",
+          "eps": 27.56,
+          "source": "https://www.prnewswire.com/news-releases/tripcom-group-limited-reports-unaudited-third-quarter-of-2026-financial-results-302953772.html"
+        },
+        {
+          "end": "2026-06-30",
+          "eps": 7.27,
+          "source": "https://www.prnewswire.com/news-releases/tripcom-group-limited-reports-unaudited-third-quarter-of-2026-financial-results-302953772.html"
+        },
+        {
+          "end": "2026-09-30",
+          "eps": 8.86,
+          "source": "https://www.prnewswire.com/news-releases/tripcom-group-limited-reports-unaudited-third-quarter-of-2026-financial-results-302953772.html"
+        }
+      ]
+    },
+    "MRVL": {
+      "basis": "company non-GAAP diluted EPS",
+      "ccy": "USD",
+      "note": "Added 2 December 2026 from the issuer's 1 December Q3 FY2027 release. Literal fiscal quarter ends retained: Yahoo labels the November 1, 2025 and August 1, 2026 comparators October 31 and July 31. Non-GAAP removes stock compensation, acquisition amortisation, investment and disposal gains and other adjustments; not independently reconstructed owner earnings. Three scattered quarters do not establish twelve contiguous months or an adjusted historical percentile. Q3 FY2027 GAAP EPS is USD0.75, versus prior-year USD2.20 containing the disposal gain recorded below. The current-quarter reconciliation also removes a USD64.8m contingent-consideration/forward-contract fair-value gain; no after-tax attributable amount is certified and no annual earnings.json row exists for the current fiscal year, so no invented annual adjustment is assigned.",
+      "annual": [],
+      "quarters": [
+        {
+          "end": "2025-11-01",
+          "eps": 0.76,
+          "source": "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001104659-26-133339/tm2630963d1_ex99-1.htm"
+        },
+        {
+          "end": "2026-08-01",
+          "eps": 0.94,
+          "source": "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001104659-26-133339/tm2630963d1_ex99-1.htm"
+        },
+        {
+          "end": "2026-10-31",
+          "eps": 1.11,
+          "source": "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001104659-26-133339/tm2630963d1_ex99-1.htm"
+        }
+      ]
+    },
     "CWK.L": {
       "basis": "company-adjusted diluted EPS",
       "ccy": "GBP",
@@ -883,6 +929,17 @@
     }
   },
   "adjustments": {
+    "MRVL": [
+      {
+        "fy": "2026-01-31",
+        "amount": 1830400000,
+        "ccy": "USD",
+        "arithmetic": false,
+        "what": "Gain on sale of business in Q3 FY2026, quarter ended November 1, 2025, shown in the comparative cash-flow and non-GAAP reconciliations of the December 1, 2026 release. Automotive Ethernet divestiture completed August 14, 2025. Gross pre-tax evidence only: separate aggregate tax adjustments do not certify this gain's after-tax common-shareholder amount. Local trailing EPS still includes this quarter as of the December 2 research snapshot; do not subtract this amount directly from attributable earnings.",
+        "source": "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001104659-26-133339/tm2630963d1_ex99-1.htm",
+        "found": "2026-12-02"
+      }
+    ],
     "EL.PA": [
       {
         "fy": "2026-12-31",
