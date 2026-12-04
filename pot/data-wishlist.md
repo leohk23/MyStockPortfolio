@@ -1,5 +1,15 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 4 December 2026, 11:25 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-12-04 | US weekly retail diesel price, EIA. | Sweep 2026-12-04-1125. $5.474 a gallon in the week of 30 November, $1.716 above a year earlier ([EIA](https://www.eia.gov/petroleum/gasdiesel/)). `CL=F` fell 8.8% in a month while diesel stayed near that level, so crude alone misreads freight and food costs. This is the fourth sweep to reach past crude for refined products. Free, weekly, one series. Wanted weekly. |
+| 2026-12-04 | AAR weekly rail traffic: carloads and intermodal, US, Canada and Mexico. | Sweep 2026-12-04-1125. US intermodal was up 8.3% and Mexican intermodal up 18.7% in the week to 21 November ([AAR](https://www.aar.org/news/aar-reports-weekly-rail-traffic-for-the-week-ending-november-21-2026/)). It tests the truck-to-rail shift behind the CNR.TO re-look. Free and published weekly. Wanted weekly while CNR.TO is watched and diesel stays above $5. |
+| 2026-12-04 | A PDF text extractor the lane may run, fifth reach. | Sweep 2026-12-04-1125. WebFetch returned Chow Tai Fook's [interim presentation](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400304.pdf) as binary. The same inflate-and-take-literals loop as `pdfText` in `fetch-hk-board.js`, run inline on the saved file, recovered the income statement, the gold-loan table and same-store volumes. Exporting `pdfText` with a small CLI taking a path or URL would make this a single step. Wanted once, as a tool. |
+| 2026-12-04 | Jeweller gold-hedge ratio, gold-loan fair-value line and same-store volume. | Sweep 2026-12-04-1125, 1929.HK re-look. Reported EPS doubled on a HK$1,336m gold-loan gain while operating profit fell 18.2%, so `eps` and P/E in `prices.json` overstate the business this half. Wanted on results dates while 1929.HK is watched, with the gold-loan line stored as a one-off in `pot/adjustments.json`. |
+| 2026-12-04 | Life-insurer value of new business and margin, by market. | Sweep 2026-12-04-1125, AIA (1299.HK). VONB, not EPS, is how the business is reported and run, and Yahoo carries none of it. The [Q3 announcement](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1030/2026103000001.pdf) was found through the HKEXnews title search (stockId 54299), but its body uses a CID font that neither WebFetch nor the `pdfText` loop decodes, and aia.com timed out, so no figure was obtained. Wanted on quarterly results dates while 1299.HK is watched. |
+
 ## Deep-dive additions, 2 December 2026, 08:55 UTC
 
 | Date | Data wanted | Why and cadence |
