@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-05T13:35:10.289Z",
- "pricesAt": "2026-12-04T23:54:42.655Z",
+ "generated": "2026-12-05T14:00:40.844Z",
+ "pricesAt": "2026-12-05T14:00:31.059Z",
  "vix": {
   "close": 21.67,
   "day": 0.1739
@@ -95,23 +95,23 @@
    "pctile": 0.01036,
    "window": "5y",
    "weeks": 193,
-   "floor": 24.4309,
+   "floor": 24.4134,
    "floorDate": "2023-10-20",
-   "p5": 27.3681,
-   "median": 43.5755,
-   "vsFloor": -0.025208694655780017,
+   "p5": 27.3485,
+   "median": 43.5443,
+   "vsFloor": -0.024509945286846246,
    "cheapOn": "both",
    "cash": {
-    "pocf": 13.4856,
+    "pocf": 13.476,
     "pctile": 0.01554,
-    "median": 26.4957,
+    "median": 26.4767,
     "weeks": 193,
     "window": "5y"
    },
    "ceiling": {
     "price": 95.5999,
     "on": "earnings",
-    "multiple": 28.7516,
+    "multiple": 28.731,
     "earnings": 95.5999,
     "cash": 91.3499
    }
@@ -120,7 +120,7 @@
    "rule": "6.1 valuation",
    "ticker": "AAK.ST",
    "where": "watchlist",
-   "pe": 12.997795738427628,
+   "pe": 13.007352941176471,
    "pctile": 0.01036,
    "window": "5y",
    "weeks": 193,
@@ -128,7 +128,7 @@
    "floorDate": "2026-11-20",
    "p5": 14.0729,
    "median": 25.0303,
-   "vsFloor": 0.0014713136467927601,
+   "vsFloor": 0.0022076896127094514,
    "cheapOn": "earnings",
    "cash": {
     "pocf": 53.4727,
@@ -161,7 +161,7 @@
    "rule": "6.1 valuation",
    "ticker": "HKXCY",
    "where": "HELD",
-   "pe": 23.356783919597987,
+   "pe": 23.34170854271357,
    "pctile": 0.07772,
    "window": "5y",
    "weeks": 193,
@@ -169,10 +169,10 @@
    "floorDate": "2024-04-19",
    "p5": 24.9421,
    "median": 33.7412,
-   "vsFloor": 0.011817012632038937,
+   "vsFloor": 0.011163946573971906,
    "cheapOn": "both",
    "cash": {
-    "pocf": 18.0071,
+    "pocf": 17.9955,
     "pctile": 0.01036,
     "median": 27.2305,
     "weeks": 193,
@@ -187,8 +187,44 @@
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 23.36359340913432,
-    "recurringVsFloor": 0.00559506099503837,
+    "recurringPe": 23.348513637140474,
+    "recurringVsFloor": 0.00494601082658197,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "0388.HK",
+   "where": "watchlist",
+   "pe": 23.232841565105836,
+   "pctile": 0.07254,
+   "window": "5y",
+   "weeks": 193,
+   "floor": 22.9261,
+   "floorDate": "2024-04-19",
+   "p5": 24.7422,
+   "median": 33.6991,
+   "vsFloor": 0.013379578956117077,
+   "cheapOn": "both",
+   "cash": {
+    "pocf": 17.9105,
+    "pctile": 0.005181,
+    "median": 27.08,
+    "weeks": 193,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 393.417,
+    "on": "cash",
+    "multiple": 19.4543,
+    "earnings": 374.477,
+    "cash": 393.417
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 23.203074951953877,
+    "recurringVsFloor": 0.005563450530402525,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    }
@@ -260,45 +296,79 @@
   },
   {
    "rule": "6.1 valuation",
-   "ticker": "0388.HK",
+   "ticker": "BABA",
+   "where": "HELD",
+   "pe": 12.686478454680534,
+   "pctile": 0.0113,
+   "window": "5y",
+   "weeks": 177,
+   "floor": 12.2897,
+   "floorDate": "2026-11-20",
+   "p5": 14.3056,
+   "median": 17.1466,
+   "vsFloor": 0.03228544673023226,
+   "cheapOn": "earnings",
+   "cash": {
+    "pocf": 17.5906,
+    "pctile": 0.8889,
+    "median": 9.2688,
+    "weeks": 261,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 97.1754,
+    "on": "earnings",
+    "multiple": 14.7294,
+    "earnings": 97.1754,
+    "cash": 29.6073
+   },
+   "denominatorDrift": {
+    "why": "P/E is in the cheapest decile but P/OCF is at the 89th percentile",
+    "pePctile": 0.0113,
+    "pocfPctile": 0.8889
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 23.404220325323596,
+    "recurringVsFloor": 1.038677391775646,
+    "epsBasis": "research",
+    "floorBasis": "vendor recurring"
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "0700.HK",
    "where": "watchlist",
-   "pe": 23.534762833008447,
-   "pctile": 0.07254,
+   "pe": 11.770503343892994,
+   "pctile": 0.02591,
    "window": "5y",
    "weeks": 193,
-   "floor": 22.9261,
-   "floorDate": "2024-04-19",
-   "p5": 24.7422,
-   "median": 33.6991,
-   "vsFloor": 0.026548904218704594,
+   "floor": 11.3662,
+   "floorDate": "2024-03-08",
+   "p5": 12.1241,
+   "median": 20.2855,
+   "vsFloor": 0.03557066951953991,
    "cheapOn": "both",
    "cash": {
-    "pocf": 17.9105,
-    "pctile": 0.005181,
-    "median": 27.08,
+    "pocf": 8.74418,
+    "pctile": 0,
+    "median": 15.5718,
     "weeks": 193,
     "window": "5y"
    },
    "ceiling": {
-    "price": 393.417,
+    "price": 440,
     "on": "cash",
-    "multiple": 19.4543,
-    "earnings": 374.477,
-    "cash": 393.417
-   },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 23.203074951953877,
-    "recurringVsFloor": 0.005563450530402525,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
+    "multiple": 11.5055,
+    "earnings": 361.671,
+    "cash": 440
    }
   },
   {
    "rule": "6.1 valuation",
    "ticker": "MC.PA",
    "where": "HELD",
-   "pe": 17.851035103510352,
+   "pe": 18.078851412944392,
    "pctile": 0.04145,
    "window": "5y",
    "weeks": 193,
@@ -306,7 +376,7 @@
    "floorDate": "2026-10-02",
    "p5": 18.1625,
    "median": 22.4482,
-   "vsFloor": 0.030368723831615263,
+   "vsFloor": 0.04351837026155381,
    "cheapOn": "both",
    "cash": {
     "pocf": 10.4621,
@@ -324,85 +394,8 @@
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 17.7250769732638,
-    "recurringVsFloor": 0.030365987505670544,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "BABA",
-   "where": "HELD",
-   "pe": 12.819819819819818,
-   "pctile": 0.0113,
-   "window": "5y",
-   "weeks": 177,
-   "floor": 12.2903,
-   "floorDate": "2026-11-20",
-   "p5": 14.3063,
-   "median": 17.1473,
-   "vsFloor": 0.04308436895924572,
-   "cheapOn": "earnings",
-   "cash": {
-    "pocf": 17.5914,
-    "pctile": 0.8889,
-    "median": 9.26921,
-    "weeks": 261,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 97.1754,
-    "on": "earnings",
-    "multiple": 14.73,
-    "earnings": 97.1754,
-    "cash": 29.6073
-   },
-   "denominatorDrift": {
-    "why": "P/E is in the cheapest decile but P/OCF is at the 89th percentile",
-    "pePctile": 0.0113,
-    "pocfPctile": 0.8889
-   },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 23.40531101540891,
-    "recurringVsFloor": 1.0386836067286471,
-    "epsBasis": "research",
-    "floorBasis": "vendor recurring"
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "0700.HK",
-   "where": "watchlist",
-   "pe": 11.883439943141434,
-   "pctile": 0.02591,
-   "window": "5y",
-   "weeks": 193,
-   "floor": 11.3667,
-   "floorDate": "2024-03-08",
-   "p5": 12.1247,
-   "median": 20.2864,
-   "vsFloor": 0.04546085874892758,
-   "cheapOn": "both",
-   "cash": {
-    "pocf": 8.74457,
-    "pctile": 0,
-    "median": 15.5725,
-    "weeks": 193,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 440,
-    "on": "cash",
-    "multiple": 11.506,
-    "earnings": 361.671,
-    "cash": 440
-   },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 12.239758718631958,
-    "recurringVsFloor": 0.008242272760608405,
+    "recurringPe": 17.951294131490457,
+    "recurringVsFloor": 0.043516083608413636,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    }
@@ -434,6 +427,35 @@
     "multiple": 33.6437,
     "earnings": 70.7377,
     "cash": 78.6699
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "FUL",
+   "where": "watchlist",
+   "pe": 13.644021739130434,
+   "pctile": 0.03065,
+   "window": "5y",
+   "weeks": 261,
+   "floor": 12.9162,
+   "floorDate": "2026-11-20",
+   "p5": 16.0387,
+   "median": 23.9877,
+   "vsFloor": 0.056349525334884465,
+   "cheapOn": "earnings",
+   "cash": {
+    "pocf": 10.5302,
+    "pctile": 0.1931,
+    "median": 11.5977,
+    "weeks": 202,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 67.7216,
+    "on": "earnings",
+    "multiple": 18.9167,
+    "earnings": 67.7216,
+    "cash": 48.9458
    }
   },
   {
@@ -502,30 +524,30 @@
    "pctile": 0.0283,
    "window": "5y",
    "weeks": 106,
-   "floor": 10.9212,
+   "floor": 10.9207,
    "floorDate": "2026-10-23",
-   "p5": 11.1129,
-   "median": 15.0146,
-   "vsFloor": 0.06022665718245723,
+   "p5": 11.1124,
+   "median": 15.0139,
+   "vsFloor": 0.060275199247397326,
    "cheapOn": "both",
    "cash": {
-    "pocf": 4.42474,
+    "pocf": 4.42454,
     "pctile": 0.0283,
-    "median": 5.00001,
+    "median": 4.99979,
     "weeks": 106,
     "window": "5y"
    },
    "ceiling": {
     "price": 29.8799,
     "on": "earnings",
-    "multiple": 11.458,
+    "multiple": 11.4575,
     "earnings": 29.8799,
     "cash": 29.42
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
     "recurringPe": 11.39328752116323,
-    "recurringVsFloor": 0.060225339533712674,
+    "recurringVsFloor": 0.06027467253231378,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    }
@@ -561,9 +583,86 @@
   },
   {
    "rule": "6.1 valuation",
+   "ticker": "RMS.PA",
+   "where": "HELD",
+   "pe": 30.27693739818478,
+   "pctile": 0.03109,
+   "window": "5y",
+   "weeks": 193,
+   "floor": 28.4537,
+   "floorDate": "2026-11-20",
+   "p5": 31.147,
+   "median": 52.1883,
+   "vsFloor": 0.06407733961434814,
+   "cheapOn": "both",
+   "cash": {
+    "pocf": 25.4289,
+    "pctile": 0.03109,
+    "median": 47.2773,
+    "weeks": 193,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 1619,
+    "on": "cash",
+    "multiple": 31.6444,
+    "earnings": 1605,
+    "cash": 1619
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 29.440450409473446,
+    "recurringVsFloor": 0.06407676883695901,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "1211.HK",
+   "where": "HELD",
+   "pe": 13.895939086294417,
+   "pctile": 0,
+   "window": "5y",
+   "weeks": 193,
+   "floor": 13.0186,
+   "floorDate": "2026-12-04",
+   "p5": 17.5365,
+   "median": 22.9341,
+   "vsFloor": 0.06739120076616678,
+   "cheapOn": "earnings",
+   "cash": {
+    "pocf": 7.18103,
+    "pctile": 0.7461,
+    "median": 4.97853,
+    "weeks": 193,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 76.7375,
+    "on": "earnings",
+    "multiple": 18.2469,
+    "earnings": 76.7375,
+    "cash": 26.6206
+   },
+   "denominatorDrift": {
+    "why": "P/E is in the cheapest decile but P/OCF is at the 75th percentile",
+    "pePctile": 0,
+    "pocfPctile": 0.7461
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 13.003762184347032,
+    "recurringVsFloor": 0.06738698692804879,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   }
+  },
+  {
+   "rule": "6.1 valuation",
    "ticker": "GOOG",
    "where": "HELD",
-   "pe": 14.636363636363637,
+   "pe": 14.712793733681464,
    "pctile": 0.01149,
    "window": "5y",
    "weeks": 261,
@@ -571,7 +670,7 @@
    "floorDate": "2026-11-20",
    "p5": 17.1647,
    "median": 24.0215,
-   "vsFloor": 0.062245613618384654,
+   "vsFloor": 0.06779258810203159,
    "cheapOn": "earnings",
    "cash": {
     "pocf": 20.9143,
@@ -602,77 +701,36 @@
   },
   {
    "rule": "6.1 valuation",
-   "ticker": "RMS.PA",
-   "where": "HELD",
-   "pe": 30.25581395348837,
-   "pctile": 0.03109,
+   "ticker": "6862.HK",
+   "where": "watchlist",
+   "pe": 11.052941176470588,
+   "pctile": 0.02073,
    "window": "5y",
    "weeks": 193,
-   "floor": 28.4537,
-   "floorDate": "2026-11-20",
-   "p5": 31.147,
-   "median": 52.1883,
-   "vsFloor": 0.06333496007508232,
-   "cheapOn": "both",
-   "cash": {
-    "pocf": 25.4289,
-    "pctile": 0.03109,
-    "median": 47.2773,
-    "weeks": 193,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 1619,
-    "on": "cash",
-    "multiple": 31.6444,
-    "earnings": 1605,
-    "cash": 1619
-   },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 29.419945411415664,
-    "recurringVsFloor": 0.0633356493304682,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "1211.HK",
-   "where": "HELD",
-   "pe": 13.895939086294417,
-   "pctile": 0,
-   "window": "5y",
-   "weeks": 193,
-   "floor": 13.0192,
-   "floorDate": "2026-12-04",
-   "p5": 17.5373,
-   "median": 22.9352,
-   "vsFloor": 0.06734200920904643,
+   "floor": 10.3059,
+   "floorDate": "2026-09-25",
+   "p5": 11.0607,
+   "median": 16.2856,
+   "vsFloor": 0.0724867480249749,
    "cheapOn": "earnings",
    "cash": {
-    "pocf": 7.18135,
-    "pctile": 0.7461,
-    "median": 4.97875,
+    "pocf": 7.62425,
+    "pctile": 0.114,
+    "median": 9.13969,
     "weeks": 193,
     "window": "5y"
    },
    "ceiling": {
-    "price": 76.7375,
+    "price": 11.0877,
     "on": "earnings",
-    "multiple": 18.2477,
-    "earnings": 76.7375,
-    "cash": 26.6206
-   },
-   "denominatorDrift": {
-    "why": "P/E is in the cheapest decile but P/OCF is at the 75th percentile",
-    "pePctile": 0,
-    "pocfPctile": 0.7461
+    "multiple": 12.5848,
+    "earnings": 11.0877,
+    "cash": 9.22999
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 13.003762184347032,
-    "recurringVsFloor": 0.0673431815966965,
+    "recurringPe": 12.175051188347199,
+    "recurringVsFloor": 0.07248385232353183,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    }
@@ -685,23 +743,23 @@
    "pctile": 0,
    "window": "5y",
    "weeks": 193,
-   "floor": 12.9293,
+   "floor": 12.9288,
    "floorDate": "2026-12-04",
-   "p5": 17.4192,
-   "median": 22.9263,
-   "vsFloor": 0.07353066291291888,
+   "p5": 17.4184,
+   "median": 22.9253,
+   "vsFloor": 0.07357217993936027,
    "cheapOn": "earnings",
    "cash": {
-    "pocf": 7.13179,
+    "pocf": 7.13147,
     "pctile": 0.7461,
-    "median": 5.04431,
+    "median": 5.04408,
     "weeks": 193,
     "window": "5y"
    },
    "ceiling": {
     "price": 9.82111,
     "on": "earnings",
-    "multiple": 18.2969,
+    "multiple": 18.2961,
     "earnings": 9.82111,
     "cash": 3.40806
    },
@@ -713,7 +771,7 @@
    "oneOff": {
     "why": "recurring earnings put it above its floor",
     "recurringPe": 12.988835964477218,
-    "recurringVsFloor": 0.07352849481595625,
+    "recurringVsFloor": 0.07357286026409615,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    }
@@ -797,74 +855,9 @@
   },
   {
    "rule": "6.1 valuation",
-   "ticker": "6862.HK",
-   "where": "watchlist",
-   "pe": 11.319277108433734,
-   "pctile": 0.02073,
-   "window": "5y",
-   "weeks": 193,
-   "floor": 10.3064,
-   "floorDate": "2026-09-25",
-   "p5": 11.0612,
-   "median": 16.2863,
-   "vsFloor": 0.0982765183219878,
-   "cheapOn": "earnings",
-   "cash": {
-    "pocf": 7.6246,
-    "pctile": 0.114,
-    "median": 9.1401,
-    "weeks": 193,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 11.0877,
-    "on": "earnings",
-    "multiple": 12.5854,
-    "earnings": 11.0877,
-    "cash": 9.22999
-   },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 12.46843078262462,
-    "recurringVsFloor": 0.09827889247708654,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "FUL",
-   "where": "watchlist",
-   "pe": 14.223796033994335,
-   "pctile": 0.03065,
-   "window": "5y",
-   "weeks": 261,
-   "floor": 12.9162,
-   "floorDate": "2026-11-20",
-   "p5": 16.0387,
-   "median": 23.9877,
-   "vsFloor": 0.10123689893268417,
-   "cheapOn": "earnings",
-   "cash": {
-    "pocf": 10.5302,
-    "pctile": 0.1931,
-    "median": 11.5977,
-    "weeks": 202,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 67.7216,
-    "on": "earnings",
-    "multiple": 18.9167,
-    "earnings": 67.7216,
-    "cash": 48.9458
-   }
-  },
-  {
-   "rule": "6.1 valuation",
    "ticker": "MWA",
    "where": "HELD",
-   "pe": 16.93617021276596,
+   "pe": 16.816901408450704,
    "pctile": 0.03831,
    "window": "5y",
    "weeks": 261,
@@ -872,7 +865,7 @@
    "floorDate": "2026-09-25",
    "p5": 17.169,
    "median": 26.7356,
-   "vsFloor": 0.11185172479490801,
+   "vsFloor": 0.10402178307100018,
    "cheapOn": "earnings",
    "cash": {
     "pocf": 14.2949,
@@ -893,42 +886,6 @@
     "recurringPe": 15.426157284789602,
     "recurringVsFloor": 0.010094112414196,
     "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "BBW",
-   "where": "watchlist",
-   "pe": 4.735148514851485,
-   "pctile": 0.02682,
-   "window": "5y",
-   "weeks": 261,
-   "floor": 4.20513,
-   "floorDate": "2022-09-23",
-   "p5": 5.0538,
-   "median": 7.96275,
-   "vsFloor": 0.1260409344898934,
-   "cheapOn": "both",
-   "cash": {
-    "pocf": 3.84748,
-    "pctile": 0,
-    "median": 7.75531,
-    "weeks": 261,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 28.44,
-    "on": "cash",
-    "multiple": 5.71994,
-    "earnings": 24.44,
-    "cash": 28.44
-   },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 5.281612368856985,
-    "recurringVsFloor": 0.10160045570164611,
-    "epsBasis": "own",
     "floorBasis": "vendor recurring"
    }
   },
@@ -1008,34 +965,34 @@
    "rule": "6.1 valuation",
    "ticker": "PDD",
    "where": "watchlist",
-   "pe": 8.819255690121992,
+   "pe": 8.818857267730168,
    "pctile": 0.09524,
    "window": "5y",
    "weeks": 189,
-   "floor": 7.61749,
+   "floor": 7.61715,
    "floorDate": "2026-10-02",
-   "p5": 8.18239,
-   "median": 16.4536,
-   "vsFloor": 0.15776399970620125,
+   "p5": 8.18202,
+   "median": 16.4529,
+   "vsFloor": 0.15776337182938094,
    "cheapOn": "both",
    "cash": {
-    "pocf": 7.761,
+    "pocf": 7.76065,
     "pctile": 0.06513,
-    "median": 14.0498,
+    "median": 14.0492,
     "weeks": 261,
     "window": "5y"
    },
    "ceiling": {
     "price": 87.5388,
     "on": "cash",
-    "multiple": 8.09375,
+    "multiple": 8.09338,
     "earnings": 83.9847,
     "cash": 87.5388
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 8.280556377626516,
-    "recurringVsFloor": 0.10491834129628574,
+    "recurringPe": 8.280147965474724,
+    "recurringVsFloor": 0.10491249802837,
     "epsBasis": "research",
     "floorBasis": "vendor recurring"
    },
@@ -1083,74 +1040,9 @@
   },
   {
    "rule": "6.1 valuation",
-   "ticker": "BBCA.JK",
-   "where": "watchlist",
-   "pe": 12.468827930174562,
-   "pctile": 0.07772,
-   "window": "5y",
-   "weeks": 193,
-   "floor": 10.6638,
-   "floorDate": "2026-10-30",
-   "p5": 12.6338,
-   "median": 23.4309,
-   "vsFloor": 0.1692668589222006,
-   "cheapOn": "both",
-   "cash": {
-    "pocf": 9.69642,
-    "pctile": 0.07772,
-    "median": 20.1051,
-    "weeks": 193,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 6175,
-    "on": "earnings",
-    "multiple": 13.2227,
-    "earnings": 6175,
-    "cash": 6175
-   },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 12.661774931761336,
-    "recurringVsFloor": 0.16926851837335044,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "KWHIY",
-   "where": "HELD",
-   "pe": 12.328101612762813,
-   "pctile": 0.2,
-   "window": "5y",
-   "weeks": 180,
-   "floor": 10.4352,
-   "floorDate": "2023-12-15",
-   "p5": 11.3851,
-   "median": 21.4441,
-   "vsFloor": 0.18139581539048732,
-   "cheapOn": "cash",
-   "cash": {
-    "pocf": 9.89699,
-    "pctile": 0.01111,
-    "median": 26.0465,
-    "weeks": 180,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 5.386,
-    "on": "cash",
-    "multiple": 12.1424,
-    "earnings": 3.96902,
-    "cash": 5.386
-   }
-  },
-  {
-   "rule": "6.1 valuation",
    "ticker": "7532.T",
    "where": "HELD",
-   "pe": 21.8412348401323,
+   "pe": 21.799174690508938,
    "pctile": 0.0274,
    "window": "5y",
    "weeks": 219,
@@ -1158,7 +1050,7 @@
    "floorDate": "2026-10-09",
    "p5": 22.1389,
    "median": 29.0806,
-   "vsFloor": 0.18659800507058888,
+   "vsFloor": 0.18431294701405676,
    "cheapOn": "earnings",
    "cash": {
     "pocf": 14.7131,
@@ -1180,6 +1072,71 @@
     "recurringVsFloor": 0.17596049027474825,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "BBCA.JK",
+   "where": "watchlist",
+   "pe": 12.629399585921325,
+   "pctile": 0.07772,
+   "window": "5y",
+   "weeks": 193,
+   "floor": 10.6638,
+   "floorDate": "2026-10-30",
+   "p5": 12.6338,
+   "median": 23.4309,
+   "vsFloor": 0.18432449838906617,
+   "cheapOn": "both",
+   "cash": {
+    "pocf": 9.69642,
+    "pctile": 0.07772,
+    "median": 20.1051,
+    "weeks": 193,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 6175,
+    "on": "earnings",
+    "multiple": 13.2227,
+    "earnings": 6175,
+    "cash": 6175
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 12.824825498276008,
+    "recurringVsFloor": 0.1843256407243654,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "KWHIY",
+   "where": "HELD",
+   "pe": 12.412348320822698,
+   "pctile": 0.2,
+   "window": "5y",
+   "weeks": 180,
+   "floor": 10.4352,
+   "floorDate": "2023-12-15",
+   "p5": 11.3851,
+   "median": 21.4441,
+   "vsFloor": 0.18946913531342924,
+   "cheapOn": "cash",
+   "cash": {
+    "pocf": 9.96463,
+    "pctile": 0.01111,
+    "median": 26.0465,
+    "weeks": 180,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 5.386,
+    "on": "cash",
+    "multiple": 12.1424,
+    "earnings": 3.96902,
+    "cash": 5.386
    }
   },
   {
@@ -1258,7 +1215,7 @@
    "rule": "6.1 valuation",
    "ticker": "NOW",
    "where": "HELD",
-   "pe": 60.76258992805755,
+   "pe": 61.20289855072464,
    "pctile": 0.03831,
    "window": "5y",
    "weeks": 261,
@@ -1266,7 +1223,7 @@
    "floorDate": "2026-04-10",
    "p5": 61.0778,
    "median": 124.361,
-   "vsFloor": 0.2225725630688069,
+   "vsFloor": 0.2314317845403202,
    "cheapOn": "both",
    "cash": {
     "pocf": 16.2389,
@@ -1281,6 +1238,13 @@
     "multiple": 21.386,
     "earnings": 97.3915,
     "cash": 111.23
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 60.76258992805755,
+    "recurringVsFloor": 0.2225725630688069,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
    }
   },
   {
@@ -1321,9 +1285,45 @@
   },
   {
    "rule": "6.1 valuation",
+   "ticker": "BBW",
+   "where": "watchlist",
+   "pe": 5.226775956284152,
+   "pctile": 0.02682,
+   "window": "5y",
+   "weeks": 261,
+   "floor": 4.20513,
+   "floorDate": "2022-09-23",
+   "p5": 5.0538,
+   "median": 7.96275,
+   "vsFloor": 0.24295228834403515,
+   "cheapOn": "both",
+   "cash": {
+    "pocf": 3.84748,
+    "pctile": 0,
+    "median": 7.75531,
+    "weeks": 261,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 28.44,
+    "on": "cash",
+    "multiple": 5.71994,
+    "earnings": 24.44,
+    "cash": 28.44
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 5.281612368856985,
+    "recurringVsFloor": 0.10160045570164611,
+    "epsBasis": "own",
+    "floorBasis": "vendor recurring"
+   }
+  },
+  {
+   "rule": "6.1 valuation",
    "ticker": "RHM.DE",
    "where": "watchlist",
-   "pe": 28.295615275813297,
+   "pe": 28.156228008444756,
    "pctile": 0.4663,
    "window": "5y",
    "weeks": 193,
@@ -1331,7 +1331,7 @@
    "floorDate": "2023-10-06",
    "p5": 24.1562,
    "median": 53.6082,
-   "vsFloor": 0.24951933636326018,
+   "vsFloor": 0.243364068696446,
    "cheapOn": "cash",
    "cash": {
     "pocf": 16.0636,
@@ -1388,34 +1388,34 @@
    "rule": "6.1 valuation",
    "ticker": "XIACY",
    "where": "HELD",
-   "pe": 15.685308368235196,
+   "pe": 15.736634639073664,
    "pctile": 0.01653,
    "window": "5y",
    "weeks": 121,
-   "floor": 11.8257,
+   "floor": 11.8252,
    "floorDate": "2026-06-26",
-   "p5": 14.1259,
-   "median": 36.4964,
-   "vsFloor": 0.3263746220718602,
+   "p5": 14.1252,
+   "median": 36.4947,
+   "vsFloor": 0.33077111922620017,
    "cheapOn": "earnings",
    "cash": {
-    "pocf": 15.9361,
+    "pocf": 15.9875,
     "pctile": 0.1488,
-    "median": 20.4794,
+    "median": 20.4785,
     "weeks": 121,
     "window": "5y"
    },
    "ceiling": {
     "price": 16.87,
     "on": "earnings",
-    "multiple": 14.4251,
+    "multiple": 14.4245,
     "earnings": 16.87,
     "cash": 14.4173
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 21.417268092895995,
-    "recurringVsFloor": 0.3263765911672607,
+    "recurringPe": 21.48735077644605,
+    "recurringVsFloor": 0.3307745193352152,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    }
@@ -1496,7 +1496,7 @@
    "rule": "6.1 valuation",
    "ticker": "KWS.DE",
    "where": "watchlist",
-   "pe": 15.994962216624684,
+   "pe": 16.075949367088608,
    "pctile": 0.05936,
    "window": "5y",
    "weeks": 219,
@@ -1504,7 +1504,7 @@
    "floorDate": "2024-02-23",
    "p5": 12.8863,
    "median": 16.5343,
-   "vsFloor": 0.33412534857701437,
+   "vsFloor": 0.34088041363310073,
    "cheapOn": "earnings",
    "cash": {
     "pocf": 12.152,
@@ -1522,8 +1522,8 @@
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 19.059625110680894,
-    "recurringVsFloor": 0.8207861356427228,
+    "recurringPe": 19.156105669302267,
+    "recurringVsFloor": 0.8300030254019246,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    }
@@ -1532,7 +1532,7 @@
    "rule": "6.1 valuation",
    "ticker": "2681.T",
    "where": "watchlist",
-   "pe": 7.493319908608604,
+   "pe": 7.481730657696323,
    "pctile": 0.3,
    "window": "5y",
    "weeks": 180,
@@ -1540,7 +1540,7 @@
    "floorDate": "2024-11-08",
    "p5": 5.6744,
    "median": 13.3855,
-   "vsFloor": 0.44321841659304906,
+   "vsFloor": 0.4409863191308938,
    "cheapOn": "cash",
    "cash": {
     "pocf": 3.95784,
@@ -1558,46 +1558,17 @@
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 6.054727224369104,
-    "recurringVsFloor": 0.26384757674104775,
+    "recurringPe": 6.045363659085229,
+    "recurringVsFloor": 0.26189305115217354,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    }
   },
   {
    "rule": "6.1 valuation",
-   "ticker": "9961.HK",
-   "where": "HELD",
-   "pe": 7.995867768595042,
-   "pctile": 0.02591,
-   "window": "5y",
-   "weeks": 193,
-   "floor": 5.40032,
-   "floorDate": "2026-10-02",
-   "p5": 5.62891,
-   "median": 22.4208,
-   "vsFloor": 0.4806285124946379,
-   "cheapOn": "earnings",
-   "cash": {
-    "pocf": 12.8019,
-    "pctile": 0.2021,
-    "median": 14.8346,
-    "weeks": 193,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 350.399,
-    "on": "earnings",
-    "multiple": 6.25751,
-    "earnings": 350.399,
-    "cash": 260.735
-   }
-  },
-  {
-   "rule": "6.1 valuation",
    "ticker": "GWRE",
    "where": "watchlist",
-   "pe": 85.33128834355828,
+   "pe": 82.79166666666667,
    "pctile": 0.25,
    "window": "5y",
    "weeks": 92,
@@ -1605,7 +1576,7 @@
    "floorDate": "2026-04-10",
    "p5": 63.1493,
    "median": 150.972,
-   "vsFloor": 0.59883248100201,
+   "vsFloor": 0.5512481809721883,
    "cheapOn": "cash",
    "cash": {
     "pocf": 30.4971,
@@ -1618,8 +1589,15 @@
     "price": 167.32,
     "on": "cash",
     "multiple": 36.6868,
-    "earnings": 106.709,
+    "earnings": 110.637,
     "cash": 167.32
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 85.33128834355828,
+    "recurringVsFloor": 0.04093647911337284,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
    }
   },
   {
@@ -1630,30 +1608,30 @@
    "pctile": 0.3306,
    "window": "5y",
    "weeks": 245,
-   "floor": 2.89419,
+   "floor": 2.89406,
    "floorDate": "2022-10-28",
-   "p5": 3.6252,
-   "median": 7.01264,
-   "vsFloor": 0.9038373825125372,
+   "p5": 3.62504,
+   "median": 7.01233,
+   "vsFloor": 0.9039229021146624,
    "cheapOn": "cash",
    "cash": {
-    "pocf": 3.40331,
+    "pocf": 3.40315,
     "pctile": 0.03627,
-    "median": 5.56066,
+    "median": 5.56041,
     "weeks": 193,
     "window": "5y"
    },
    "ceiling": {
     "price": 17.3894,
     "on": "cash",
-    "multiple": 3.60425,
+    "multiple": 3.60409,
     "earnings": 11.1974,
     "cash": 17.3894
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
     "recurringPe": 4.758923706511785,
-    "recurringVsFloor": 0.15413173331387964,
+    "recurringVsFloor": 0.15418491665719625,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    }
@@ -1662,7 +1640,7 @@
    "rule": "6.1 valuation",
    "ticker": "IBKR",
    "where": "watchlist",
-   "pe": 27.386861313868614,
+   "pe": 28.641221374045802,
    "pctile": 0.6475,
    "window": "5y",
    "weeks": 261,
@@ -1670,7 +1648,7 @@
    "floorDate": "2023-12-01",
    "p5": 16.332,
    "median": 23.9905,
-   "vsFloor": 0.9276612244317086,
+   "vsFloor": 1.0159510515049166,
    "cheapOn": "cash",
    "cash": {
     "pocf": 2.10366,
@@ -1803,13 +1781,42 @@
    }
   },
   {
+   "rule": "6.1 valuation",
+   "ticker": "9961.HK",
+   "where": "HELD",
+   "pe": 20.792478173270652,
+   "pctile": 0.02591,
+   "window": "5y",
+   "weeks": 193,
+   "floor": 5.40008,
+   "floorDate": "2026-10-02",
+   "p5": 5.62865,
+   "median": 22.4198,
+   "vsFloor": 2.8504018779852616,
+   "cheapOn": "earnings",
+   "cash": {
+    "pocf": 12.8014,
+    "pctile": 0.2021,
+    "median": 14.8339,
+    "weeks": 193,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 350.399,
+    "on": "earnings",
+    "multiple": 6.25723,
+    "earnings": 350.399,
+    "cash": 260.735
+   }
+  },
+  {
    "rule": "6.2 drawdown",
    "ticker": "1211.HK",
    "where": "HELD",
    "hits": [
     {
      "window": "1m",
-     "move": -0.2768
+     "move": -0.2616
     }
    ]
   },
@@ -1842,7 +1849,7 @@
    "hits": [
     {
      "window": "1m",
-     "move": -0.3395
+     "move": -0.3348
     }
    ]
   },
@@ -2376,7 +2383,8 @@
   "CHKP": "2027-02-18",
   "RAA.DE": "2027-03-18",
   "6367.T": "2027-02-03",
-  "1299.HK": "2027-03-18"
+  "1299.HK": "2027-03-18",
+  "HO.PA": "2027-03-02"
  },
  "shadow": [
   {
@@ -5719,7 +5727,7 @@
    },
    {
     "name": "000660.KS",
-    "weight": 0.0283
+    "weight": 0.0282
    },
    {
     "name": "0001.HK",
@@ -5739,7 +5747,7 @@
    },
    {
     "name": "BLK",
-    "weight": 0.0204
+    "weight": 0.0205
    },
    {
     "name": "5332.T",
@@ -5843,7 +5851,7 @@
    },
    {
     "name": "33 smaller",
-    "weight": 0.0631,
+    "weight": 0.0632,
     "tail": true
    }
   ],
@@ -5886,7 +5894,7 @@
    },
    {
     "name": "SK Hynix",
-    "weight": 0.0283
+    "weight": 0.0282
    },
    {
     "name": "CKH",
@@ -5902,7 +5910,7 @@
    },
    {
     "name": "Blackrock",
-    "weight": 0.0204
+    "weight": 0.0205
    },
    {
     "name": "Toto",
@@ -6002,14 +6010,14 @@
    },
    {
     "name": "29 smaller",
-    "weight": 0.0593,
+    "weight": 0.0594,
     "tail": true
    }
   ],
   "byGeography": [
    {
     "name": "US",
-    "weight": 0.6309
+    "weight": 0.631
    },
    {
     "name": "Old Hongkong",
@@ -6017,7 +6025,7 @@
    },
    {
     "name": "Japan",
-    "weight": 0.0875
+    "weight": 0.0876
    },
    {
     "name": "Europe",
@@ -6029,7 +6037,7 @@
    },
    {
     "name": "Korea",
-    "weight": 0.0283
+    "weight": 0.0282
    },
    {
     "name": "Alternative",
@@ -6044,7 +6052,7 @@
   "bySector": [
    {
     "name": "Technology",
-    "weight": 0.3754
+    "weight": 0.3753
    },
    {
     "name": "Communication Services",
@@ -6060,7 +6068,7 @@
    },
    {
     "name": "Industrials",
-    "weight": 0.0721
+    "weight": 0.0722
    },
    {
     "name": "Real Estate",
@@ -6169,7 +6177,7 @@
    "name": "S&P 500",
    "group": "Equity",
    "mixed": true,
-   "inGBP": 0.0872
+   "inGBP": 0.0874
   },
   {
    "sym": "^IXIC",
@@ -6178,7 +6186,7 @@
    "cooling": -0.0846,
    "says": "3% over a year but -8% over three months — cooling",
    "mixed": true,
-   "inGBP": 0.0509
+   "inGBP": 0.0511
   },
   {
    "sym": "^N225",
@@ -6187,37 +6195,37 @@
    "cooling": -0.0972,
    "says": "19% over a year but -10% over three months — cooling",
    "mixed": true,
-   "inGBP": 0.1764
+   "inGBP": 0.17589999999999997
   },
   {
    "sym": "^STOXX50E",
    "name": "Euro Stoxx 50",
    "group": "Equity",
    "mixed": true,
-   "inGBP": 0.0387
+   "inGBP": 0.0388
   },
   {
    "sym": "GC=F",
    "name": "Gold",
    "group": "Commodity",
-   "real": -0.1599,
+   "real": -0.1621,
    "says": "-16% net of the dollar — a real move, not currency"
   },
   {
    "sym": "CL=F",
    "name": "Crude (WTI)",
    "group": "Commodity",
-   "real": 0.3225,
-   "says": "38% over a year but -11% over three months — cooling",
-   "cooling": -0.1071,
+   "real": 0.3531,
+   "says": "41% over a year but -11% over three months — cooling",
+   "cooling": -0.1062,
    "mixed": true
   },
   {
    "sym": "BTC-USD",
    "name": "Bitcoin",
    "group": "Commodity",
-   "real": -0.5536,
-   "says": "-55% net of the dollar — a real move, not currency"
+   "real": -0.5848,
+   "says": "-58% net of the dollar — a real move, not currency"
   }
  ],
  "dryPowderAlerted": 0
