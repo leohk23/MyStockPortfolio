@@ -215,7 +215,77 @@ checked against it.
 | O5      | Whether the Deep dive drafts automatically or waits to be asked. See §4.4 — the recommendation is auto-draft, human-read.                                  | Scheduling.                                        |
 | ~~O6~~ | ~~The VIX standing order's five parameters~~ — **closed 28 Aug 2026**, see D11.                                                                      | —                                                 |
 | O7      | Whether the Sweep can reach the web under`--sandbox workspace-write`. Untested — the smoke run needed no network.                                         | The Sweep lane. It may decide which agent runs it. |
-| O8      | **What the price implies, by a lens that fits the business** (Leo, 29-30 Nov). §6.1 asks only whether a name is cheap against its own history, never what today's price assumes about the future. Agreed shape: code does the arithmetic of each lens for every name, a Deep dive picks the lens and records its forecast with sources, and the examiner challenges the choice. `valuation-lenses.json` (30 Nov) holds the lenses and a default for every Yahoo industry, with per-stock exceptions and reasons; all 285 held and watched names resolve. Nothing reads it yet. | Three decisions of Leo's: the discount rate (one fixed rate, or each currency's 10-year yield plus a premium, which needs non-US yields fetched), one long-run growth rate, and whether to fetch book value for the price-to-book lens. Then strategy.md first, code second. |
+| O8      | **What the price implies, by a lens that fits the business** (Leo, 29-30 Nov). §6.1 asks only whether a name is cheap against its own history, never what today's price assumes about the future. Agreed shape: code does the arithmetic of each lens for every name, a Deep dive picks the lens and records its forecast with sources, and the examiner challenges the choice. `valuation-lenses.json` (30 Nov) holds the lenses and a default for every Yahoo industry, with per-stock exceptions and reasons; all 285 held and watched names resolve. Nothing reads it yet. **5 Dec: Leo took the three decisions and agreed a second, thesis-led way in; the proposed design is below the table.** | Leo's approval of the design text below. Then strategy.md first, code second. |
+
+#### O8, the proposed design (5 Dec 2026, awaiting Leo's approval)
+
+**Why.** Leo, 5 Dec: he expected AI security and regulation to become the next focus, T3 says so,
+and it is now the headline, so why did the pot not act on it? The Sweep did find it: PANW and SAIL
+joined the watchlist on 12 Sep, the day T3 was written. Every ranking then excluded them, because
+§6.1 and §8.1 admit only a name in the cheapest 10% of its own five-year history. From the 14 Sep
+close to 4 Dec, SAIL rose 32.1%, PANW 24.8% and VUSA.L fell 0.3%. Neither could have passed: PANW
+sat at the 91st percentile of its P/E and the 99th of its price to operating cash flow, and SAIL,
+loss-making in all three filed years, has no P/E at all. Cheapness against a company's own past is a
+bet that its future looks like that past; a thesis is a bet that it will not. Its winners re-rate
+upwards and leave their cheapest decile just as the evidence arrives, so the gate refuses them
+while the thesis is being proved. Measured the same day: 211 of the 213 ranking verdicts that cite a
+thesis are WAIT or EXCLUDE, and 3 of 140 Sweeps took a candidate from a thesis.
+
+**Decided by Leo, 5 Dec:**
+
+| Setting | Value |
+|---|---|
+| Discount rate | the US 10-year yield plus 5 points for dollar names (10.02% on 5 Dec), a fixed 10% for other currencies until their yields are fetched. The yield carries its own timestamp; more than 5 days old means no forward figure, and the Scan says why. Every forward figure shows the rate and its date |
+| Long-run growth | 3% a year after the ten forecast years, fixed in strategy.md and never chosen per proposal. About the 2% inflation target of the Fed, the BoE and the ECB, plus 1% real growth |
+| Evidence of growth | filed results plus the company's own guidance (`guidance.json`), never analyst consensus |
+| Book value | annual common equity from the filings, through fetches already made: Yahoo's fundamentals timeseries (`fetch-fundamentals.js`) outside the US, EDGAR (`capital.json`) for US filers. Not the per-share figure in Yahoo's quote, which can be in the reporting currency rather than the listing's |
+| A thesis-led route | yes, at half the allocation, with such names together at most 30% of the pot |
+
+**1. Every name gets a forward reading** (the Scan, nightly, free). Its lens comes from
+`valuation-lenses.json`. Each lens states what the price assumes, sets it against the evidence, and
+gives a **forward limit**: the price at which the two meet.
+
+| Lens | What the price assumes | Set against |
+|---|---|---|
+| `reverse_dcf` | the yearly growth of free cash flow (or normalized earnings) per share over ten years | filed three-year growth, and guidance |
+| `pe_growth` | the P/E per point of growth, cross-checked by `reverse_dcf` | the same |
+| `epv_midcycle` | the share of the price paying for growth, valuing mid-cycle earnings with none | whether growth is in evidence at all |
+| `pb_roe` | the return on equity the price assumes: g + P/B × (r − g) | filed return on equity, three-year average |
+| `yield_growth` | the payout growth the yield assumes: r − yield | filed payout growth |
+| `sum_of_parts`, `peers` | judgement, in the Deep dive | n/a |
+
+**2. Both readings everywhere.** The dashboard (preview first) and every ranking row show the
+cheapness percentile beside the forward reading. The cheapness route keeps its gate but must state
+the forward reading, and a name in the cheapest decile whose price still assumes more growth than
+the evidence shows is flagged as a possible value trap, never vetoed.
+
+**3. The thesis-led route.**
+
+| Part | Rule |
+|---|---|
+| Eligible | a name tagged with a thesis in `watchlist.json` (`theses: ["T3"]`), the thesis confirming on its scorecard, and the price at or below the forward limit |
+| Scorecard | the guard parked on 7 Sep, now built: two or three dated, sourced markers per thesis in `pot/theses.md`, which the Review grades confirming, neutral or breaking when it runs. The route is open for a thesis only while it is confirming |
+| Proposal | the same P1 to P6. P2 states the growth the price assumes and the evidence for it; the limit is the forward limit |
+| Size | half the allocation; thesis-led names together at most 30% of the pot |
+| Falsifier | the evidenced growth falling below what the price assumes, or the thesis turning to breaking |
+| Sell | played out (§5.1) once the price runs far enough above the forward limit; the threshold is still to set |
+| Score | tagged by route, and `pot/paper.md` and `pot/calls.md` split by it, so the two routes can be compared |
+
+**Worked example, PANW on 5 Dec.** At $466.61, with free cash flow of $5.36 a share (a 1.15% yield)
+and r at 10.02%, the price assumes 27.2% a year for ten years. The filings show 16.1% a year over
+three years (revenue 18.5%). The forward limit is $207, close to the cash-flow decile's $204. The
+difference is what happens when growth changes: at 20% filed growth the forward limit is $276, at
+25% it is $397, and the decile's ceiling stays near $204. On 14 Sep, at $374, the price already
+assumed 24.2%, so this route would not have bought PANW then either. It acts when the filings catch
+up with a thesis, not on the headline.
+
+**Build order.** (1) The yield's timestamp, book value and the lens arithmetic in the Scan. (2) Both
+readings on the preview dashboard. (3) The thesis scorecard in the Review brief. (4) The route in
+strategy.md, the Deep dive brief, sizing, selling and scoring.
+
+**Still open inside O8:** the sell threshold; whether `reverse_dcf` starts from free cash flow or
+from normalized earnings where stock-based pay is large (free cash flow leaves it out); and the
+scorecard markers for T1 to T3, which are Leo's to approve.
 
 ### REJECTED
 
