@@ -1,5 +1,13 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 5 December 2026, 13:36 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-12-05 | US payrolls, net revisions and average hourly earnings, BLS. | Sweep 2026-12-05-1336. November payrolls were −6,000, September and October revised down by 78,000, earnings up 3.0% on the year ([BLS](https://www.bls.gov/news.release/archives/empsit_12042026.htm)), against PCE inflation of 3.8%. Real wages now decide the consumer case, and the Fed path in `prices.json` `fed` cannot be read without them. Free, monthly. Wanted carried weekly. |
+| 2026-12-05 | SEC late-filing notices (NT 10-Q, NT 10-K) for held and watched US filers. | Sweep 2026-12-05-1336. NVIDIA filed an [NT 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm) on 4 December, citing material weaknesses and a board investigation, the same day NVDA fell 7.8%. Found by hand on EDGAR's company page. Form type alone is the signal, so EDGAR's free per-company submissions feed (`data.sec.gov/submissions`) would let the Scan flag one without an LLM. This repo does not read that feed today. Wanted every run. |
+| 2026-12-05 | PDF table extraction, sixth reach. | Sweep 2026-12-05-1336. The `pdfText` loop recovered BOCHK's interim press release prose, but SSE's [interim statement](https://www.sse.com/media/jufdibx4/hy26-27-interim-results-statement.pdf) gave only footnotes. Its EPS and dividend tables came out empty, so SSE was dropped unverified. Wanted once, as a tool. |
+
 ## Sweep additions, 4 December 2026, 11:25 UTC
 
 | Date | Data wanted | Why and cadence |
