@@ -615,10 +615,12 @@ a zero worth trusting.
 // the Deep dive picks well; this asks whether the whole process made money, with Leo's choices,
 // fills, costs and idle cash all in it. The two can disagree, which is why both exist.
 //
-// ponytail: every conversion is at TODAY's rate, the convention positions.js already uses for
-// cash. No historical FX is stored, so what a currency move did to money already spent is not in
-// here; the page says so. The benchmark is quoted in GBP and needs none. Upgrade path: record the
-// GBP actually debited on each trade.
+// Cost and cash are in the pounds each trade actually spent, at its own date's rate (D133:
+// positions.js `costGBP` and `cashGBP`); holdings are valued at today's. So a currency move since a
+// purchase is in the gain, as it is for any sterling investor and for the VUSA.L comparison, which
+// is quoted in pounds. Until D133 both sides were at today's rate and every currency move cancelled
+// out of the total. A positions.json written before D133 has no `costGBP`; its cost falls back to
+// today's rate.
 const BENCH = 'VUSA.L';
 
 function actual(pos, prices, hist) {
@@ -634,7 +636,7 @@ function actual(pos, prices, hist) {
     const rows = Object.entries((pos && pos.holdings) || {}).map(([ticker, h]) => {
         const q = quotes[ticker];
         const value = q && q.price != null ? gbp(h.qty * q.price, q.currency) : null;
-        const cost = gbp(h.cost, h.currency);
+        const cost = 'costGBP' in h ? h.costGBP : gbp(h.cost, h.currency);
         const since = h.trades.map(t => t.date).sort()[0];
         return {
             ticker, qty: h.qty, cost, value, since, days: tradingDays(since),
@@ -727,9 +729,10 @@ ${a.contributions.map(c => `| ${c.date} | ${gbp2(c.amountGBP)} |`).join('\n') ||
 
 ## How to read this
 
-- **Every conversion is at today's exchange rate**, the same convention the pot's cash figure
-  uses. No past rates are stored, so what a currency move did to money already spent is not in
-  these numbers. The ${BENCH} comparison is priced in pounds and is not affected.
+- **Cost and cash are in the pounds actually spent**: both brokers hold pounds, so each dollar or
+  euro trade is converted at the closing rate on its own date. That is the day's close, not the
+  rate the order filled at, and the broker's FX fee is not in it. Holdings are valued at today's
+  rate, so a currency move since a purchase is part of the gain, as it is in ${BENCH}'s price.
 - **Net cost** is what was paid for the shares still held, less anything sold. A name sold
   outright leaves the table; its result stays in cash, and so in the total.
 - **Commission is not deducted.** It is zero on Trading 212, where the pot trades by default.

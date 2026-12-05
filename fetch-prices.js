@@ -2199,6 +2199,53 @@ function rateFor(code, rates) {
 
 const isoDay = ts => new Date(ts * 1000).toISOString().slice(0, 10);
 
+// fx-history.json: each currency's daily close in USD per unit, the convention of prices.json
+// `rates`, kept forever (D133). The pot's cash needs the rate on each trade's date: both of Leo's
+// brokers hold pounds, so a dollar trade spent pounds at that day's rate, and converting it again
+// at today's rate moved the cash with the exchange rate. The closes come with the rate fetch this
+// bot already makes, which asks for a year of daily bars and used to keep only the last price.
+const FX_HISTORY = 'fx-history.json';
+
+// A currency's daily bar is stamped at London midnight, so in British Summer Time it carries the
+// previous day's UTC date: the 10 Sep 2026 bar is 2026-09-09T23:00Z. Read by isoDay, every summer
+// trade would take the next day's rate. Noon of the stamped day is the right date at any offset
+// under twelve hours.
+const fxDay = ts => isoDay(ts + 12 * 3600);
+
+function readFxHistory() {
+    try { return JSON.parse(fs.readFileSync(FX_HISTORY, 'utf8')).usdPer || {}; } catch { return {}; }
+}
+
+// Merges one fetch's closes into the store. Finished days only: today's bar moves until the day
+// ends, and a file that changed on every run would put a new copy in git every 15 minutes. A day
+// already stored is overwritten, so a close Yahoo corrects is corrected here too.
+function mergeFxHistory(store, ccy, series, invert, today = new Date().toISOString().slice(0, 10)) {
+    const days = store[ccy] || (store[ccy] = {});
+    (series?.timestamps || []).forEach((ts, i) => {
+        const close = series.closes[i], day = fxDay(ts);
+        if (!(close > 0) || day >= today) return;
+        days[day] = Number((invert ? 1 / close : close).toPrecision(8));
+    });
+    return store;
+}
+
+// Sorted, so a day's new close is a one-line diff. Written only when something changed.
+function writeFxHistory(store) {
+    const sorted = Object.fromEntries(Object.keys(store).sort().map(c =>
+        [c, Object.fromEntries(Object.keys(store[c]).sort().map(d => [d, store[c][d]]))]));
+    const text = JSON.stringify({
+        note: 'Daily closes of each currency in USD per unit, the day as dated in London. Written by '
+            + 'fetch-prices.js and kept forever; pot/positions.js converts each pot trade at its own date.',
+        usdPer: sorted,
+    }, null, 1) + '\n';
+    let before = null;
+    try { before = fs.readFileSync(FX_HISTORY, 'utf8'); } catch { /* first run */ }
+    if (text === before) return;
+    fs.writeFileSync(FX_HISTORY, text);
+    console.log(`wrote ${FX_HISTORY} (${Object.keys(sorted).length} currencies, through ${
+        Object.values(sorted).flatMap(d => Object.keys(d)).sort().pop() || 'nothing'})`);
+}
+
 // Per-ticker native closes aligned to one shared calendar (exchanges differ).
 // Leading days before a ticker's first close are null; interior gaps (holidays,
 // half-days) forward-fill. This is the "honest" matrix used to chart a single stock;
@@ -2779,18 +2826,23 @@ async function main() {
         .filter(c => c !== 'USD');
 
     const rates = { USD: 1 };
+    const fxStore = readFxHistory();
     for (const c of [...new Set(needed)]) {
         try {
-            const direct = (await fetchTicker(`${c}USD=X`)).price;
-            let inverse = null;
-            if (!(direct >= 1)) { await sleep(); inverse = (await fetchTicker(`USD${c}=X`)).price; }
+            const pair = await fetchTicker(`${c}USD=X`);
+            const direct = pair.price;
+            let inverse = null, inversePair = null;
+            if (!(direct >= 1)) { await sleep(); inversePair = await fetchTicker(`USD${c}=X`); inverse = inversePair.price; }
             rates[c] = fxRate(direct, inverse);
             console.log(`ok   ${c} ${rates[c]} (${inverse == null ? `${c}USD=X` : `1 / USD${c}=X ${inverse}`})`);
+            // The same side the rate came from, so the history and today's rate never disagree.
+            mergeFxHistory(fxStore, c, inverse == null ? pair.series : inversePair.series, inverse != null);
         } catch (e) {
             throw new Error(`missing FX rate for ${c} (${e.message}); not writing`);
         }
         await sleep();
     }
+    writeFxHistory(fxStore);
 
     // Convert each quote to USD here so the page does no currency guessing.
     for (const [t, q] of Object.entries(quotes)) {
@@ -3411,6 +3463,20 @@ function selftest() {
     assert.throws(() => fxRate(0.0064, 1325.4), /disagrees/, 'a wrong inverse symbol is refused');
     assert.throws(() => fxRate(0.0008, 0), /no usable inverse/);
     assert.throws(() => fxRate(undefined, null), /no usable rate/);
+
+    // D133: a currency's daily bar is dated in London. The 10 Sep 2026 bar is stamped 09-09T23:00Z.
+    {
+        const ts = iso => Date.parse(iso) / 1000;
+        assert.strictEqual(fxDay(ts('2026-09-09T23:00:00Z')), '2026-09-10', 'a summer bar took the previous day');
+        assert.strictEqual(fxDay(ts('2026-11-02T00:00:00Z')), '2026-11-02', 'a winter bar moved');
+        const series = { timestamps: [ts('2026-09-09T23:00:00Z'), ts('2026-09-10T23:00:00Z'), ts('2026-12-04T00:00:00Z'), ts('2026-12-05T00:00:00Z')],
+            closes: [1.3552, null, 1.2966, 1.2988] };
+        const store = mergeFxHistory({ GBP: { '2025-12-04': 1.3301 } }, 'GBP', series, false, '2026-12-05');
+        assert.deepStrictEqual(store.GBP, { '2025-12-04': 1.3301, '2026-09-10': 1.3552, '2026-12-04': 1.2966 },
+            'a stored day was dropped, a null close kept, or today\'s unfinished bar stored');
+        const jpy = mergeFxHistory({}, 'JPY', { timestamps: [ts('2026-11-02T00:00:00Z')], closes: [156.814] }, true, '2026-12-05');
+        assert.ok(Math.abs(jpy.JPY['2026-11-02'] * 156.814 - 1) < 1e-7, 'an inverted pair was stored the wrong way up');
+    }
     const now = 1000 * DAY;
     const ts = [now - 10 * DAY, now - 5 * DAY, now - 1 * DAY];
     const closes = [50, 80, 90];

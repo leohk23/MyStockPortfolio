@@ -306,41 +306,83 @@ function potTrades(holdings) {
 }
 
 // Shares and cost per instrument, from the pot's trades alone. The workbook's own running
-// balance is the whole book's, so it cannot be used here.
+// balance is the whole book's, so it cannot be used here. `costGBP` is the pounds those trades
+// actually spent, each at its own date's rate (D133, from `gbp` on a trade that inPounds priced);
+// null once any trade has no rate, never a partial sum.
 function potHoldings(trades) {
     const book = {};
     for (const t of trades) {
-        const b = book[t.yahoo] || (book[t.yahoo] = { qty: 0, cost: 0, currency: t.currency, trades: [] });
+        const b = book[t.yahoo] || (book[t.yahoo] = { qty: 0, cost: 0, costGBP: 0, currency: t.currency, trades: [] });
         const signed = t.side === 'SELL' ? -t.qty : t.qty;
         b.qty += signed;
         b.cost += signed * t.price;
-        b.trades.push({ date: t.date, side: t.side, qty: t.qty, price: t.price, pot: t.pot });
+        b.costGBP = b.costGBP == null || t.gbp == null ? null : b.costGBP + (t.side === 'SELL' ? -t.gbp : t.gbp);
+        b.trades.push({ date: t.date, side: t.side, qty: t.qty, price: t.price, pot: t.pot,
+            ...(t.gbp != null ? { gbp: Math.round(t.gbp * 100) / 100 } : {}) });
     }
-    for (const k of Object.keys(book)) if (Math.abs(book[k].qty) < 1e-9) delete book[k];
+    for (const k of Object.keys(book)) {
+        if (Math.abs(book[k].qty) < 1e-9) delete book[k];
+        else if (book[k].costGBP != null) book[k].costGBP = Math.round(book[k].costGBP * 100) / 100;
+    }
     return book;
 }
 
 // Through rateFor, not rates[ccy]: prices.json has no GBp key — pence is GBP/100, and only that
 // helper knows it. Without it the pot's first London trade (1 AZN.L at 12,484p on 18 Sep) could not
 // be converted, fell into `unconverted`, and the balance carried forward unchanged — £280.73 with
-// £124.84 already spent, which is the exact error the carry-forward exists to avoid.
+// £124.84 already spent, which is the exact error the carry-forward exists to avoid. Sterling needs
+// no rate at all, so a pence trade converts even on a date the stored rates do not reach.
 function gbpFrom(amt, ccy, rates) {
+    if (ccy === 'GBP') return amt;
+    if (ccy === 'GBp' || ccy === 'Gbpence') return amt / 100;
     if (!rates) return null;
     const { rateFor } = require('../portfolio.js');
     const from = rateFor(ccy, rates), gbp = rateFor('GBP', rates);
     return from > 0 && gbp > 0 ? amt * from / gbp : null;
 }
 
-// Paid in, less every pot purchase, plus every sale, in GBP at today's rates. Every pot TRADE, not
-// the book's: potHoldings deletes a name sold outright, and walking the book dropped that round
-// trip's proceeds from cash, so the first full exit would have left the pot short by the whole sale.
-// Null cash, with the culprits named, when any currency cannot be converted.
-function cashFrom(paidIn, trades, rates) {
+// The rates in force on a date, USD per unit like prices.json `rates` (D133). Both of Leo's brokers
+// hold pounds, so a dollar or euro trade spent pounds at that day's rate. Converting every trade at
+// TODAY's rate instead moved the cash with the exchange rate: on 5 Dec 2026, with the pound down from
+// $1.35 in September to $1.30, it read £17.71 short. The rate is the day's London close from
+// fx-history.json, not the fill's own rate, and the broker's FX fee is not in the Tradelog.
+//
+// A date with no close (a weekend) takes the last close before it, up to four days back. A date
+// after the last stored close is a trade too recent to have one: it takes today's rate while it is
+// within four days of today. Anything else gets no rate, and the caller says so rather than guess.
+function ratesOn(date, history, todayRates, today) {
+    const gap = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+    const recent = !!todayRates && gap(date, today) <= 4;
+    const out = { USD: 1 };
+    for (const ccy of new Set([...Object.keys(history || {}), ...Object.keys(todayRates || {})])) {
+        if (ccy === 'USD') continue;
+        const days = (history && history[ccy]) || {};
+        if (days[date] > 0) { out[ccy] = days[date]; continue; }
+        const keys = Object.keys(days);
+        const last = keys.reduce((a, d) => (a == null || d > a ? d : a), null);
+        if (last == null || date > last) {
+            if (recent && todayRates[ccy] > 0) out[ccy] = todayRates[ccy];
+            continue;
+        }
+        const before = keys.filter(d => d < date).reduce((a, d) => (a == null || d > a ? d : a), null);
+        if (before != null && gap(before, date) <= 4) out[ccy] = days[before];
+    }
+    return out;
+}
+
+// Each trade with `gbp`: its pounds, unsigned, at the rates rateAt(date) returns; null where none.
+const inPounds = (trades, rateAt) => trades.map(t => ({ ...t, gbp: gbpFrom(t.qty * t.price, t.currency, rateAt(t.date)) }));
+
+// Paid in, less every pot purchase, plus every sale, in pounds at each trade's own date (D133;
+// priced by inPounds). Every pot TRADE, not the book's: potHoldings deletes a name sold outright, and
+// walking the book dropped that round trip's proceeds from cash, so the first full exit would have
+// left the pot short by the whole sale. Null cash, with the culprits named, when any trade has no rate.
+function cashFrom(paidIn, trades) {
     let spent = 0;
     const unconverted = [];
     for (const t of trades) {
-        const gbp = gbpFrom((t.side === 'SELL' ? -1 : 1) * t.qty * t.price, t.currency, rates);
-        if (gbp == null) unconverted.push(t.currency); else spent += gbp;
+        if (t.gbp == null) unconverted.push(`${t.currency} on ${t.date}`);
+        else spent += t.side === 'SELL' ? -t.gbp : t.gbp;
     }
     return { cash: unconverted.length ? null : Math.round((paidIn - spent) * 100) / 100, unconverted };
 }
@@ -448,10 +490,10 @@ function build({ today = new Date().toISOString().slice(0, 10) } = {}) {
         delete p.earlierRisks;
     }
 
-    const book = potHoldings(trades);
     const contributions = prev.contributions || [];
     const paidIn = contributions.reduce((a, c) => a + (c.amountGBP || 0), 0);
-    // Cash = paid in, less what the pot spent, plus what it sold — converted at TODAY's rates.
+    // Cash = paid in, less what the pot spent, plus what it sold, each trade in pounds at the rate
+    // on its own date (D133).
     //
     // This used to carry the previous balance forward once anything was bought, on the grounds
     // that converting needed rates "this file does not fetch". It does not need to fetch them:
@@ -460,16 +502,21 @@ function build({ today = new Date().toISOString().slice(0, 10) } = {}) {
     // £500.00 when £52.73 had gone, so the next Deep dive would have sized against money that
     // was no longer there.
     //
-    // Today's rates, not the trade date's: this is "what is the balance now", not a cost basis.
-    // The error is a few pence on a £50 ticket and it is the same convention prices.json uses
-    // everywhere else. Rates are USD per unit, so GBP = amount x rates[ccy] / rates.GBP.
+    // It then converted at TODAY's rates (D47), as "the balance now, not a cost basis", on the
+    // grounds that the error was a few pence on a £50 ticket. That holds only for an account that
+    // keeps dollars. Leo's two keep pounds, so the pounds a trade spent were fixed on its date, and
+    // by 5 Dec 2026 the error was £17.71 on £1,040 of dollar and euro trades.
     //
     // ponytail: commission is NOT deducted — extract-portfolio.js does not carry it onto a trade.
     // Zero on T212, which is where the pot trades by default (§10), and wrong by roughly $1 an
     // order on IBKR. Fix it by adding commission to the extracted trade if that ever matters.
+    // Nor is the broker's FX fee (0.15% on T212), for the same reason.
     let rates = null;
     try { rates = JSON.parse(fs.readFileSync('prices.json', 'utf8')).rates || null; } catch { /* no rates */ }
-    const { cash, unconverted } = cashFrom(paidIn, trades, rates);
+    const fxHistory = read('fx-history.json', {}).usdPer || null;
+    const priced = inPounds(trades, date => ratesOn(date, fxHistory, rates, today));
+    const book = potHoldings(priced);
+    const { cash, unconverted } = cashFrom(paidIn, priced);
     // A currency prices.json cannot price must not silently vanish from the balance. Fall back to
     // carrying the previous number and say so, rather than reporting a total that is quietly wrong.
     const cashGBP = cash == null ? (prev.cashGBP ?? paidIn) : cash;
@@ -627,8 +674,34 @@ if (require.main === module && process.argv.includes('--selftest')) {
     assert.ok(!('GME' in book), 'a closed position is still on the book');
     // ...but its round trip stays in cash: 500 - 200 (NVDA) - 20 + 24 (GME bought, then sold).
     // Walking the book instead of the trades read 300, losing the £24 the sale brought in.
-    assert.strictEqual(cashFrom(500, trades, { USD: 1, GBP: 1 }).cash, 304, 'a sold-out name dropped out of cash');
-    assert.strictEqual(cashFrom(500, trades, { GBP: 1 }).cash, null, 'an unconvertible trade must not read as spent-nothing');
+    assert.strictEqual(cashFrom(500, inPounds(trades, () => ({ USD: 1, GBP: 1 }))).cash, 304, 'a sold-out name dropped out of cash');
+    assert.strictEqual(cashFrom(500, inPounds(trades, () => ({ GBP: 1 }))).cash, null, 'an unconvertible trade must not read as spent-nothing');
+
+    // D133: each trade in pounds at its own date's rate, because both brokers hold pounds.
+    {
+        const hist = { GBP: { '2026-09-10': 1.35, '2026-09-11': 1.36, '2026-11-02': 1.3386 } };
+        const now = { USD: 1, GBP: 1.30 }, today = '2026-12-05';
+        const on = d => ratesOn(d, hist, now, today);
+        assert.strictEqual(on('2026-09-10').GBP, 1.35, 'the stored close for the day was not used');
+        assert.strictEqual(on('2026-09-13').GBP, 1.36, 'a weekend trade did not take the Friday close');
+        assert.strictEqual(on('2026-10-01').GBP, undefined, 'a close 20 days old stood in for the day');
+        assert.strictEqual(on('2026-12-04').GBP, 1.30, 'a trade newer than the history did not take today\'s rate');
+        assert.strictEqual(on('2026-11-20').GBP, undefined, 'today\'s rate stood in for a trade two weeks old');
+        assert.strictEqual(on('2026-01-05').GBP, undefined, 'a trade older than the history was given a rate');
+        assert.strictEqual(on('2026-01-05').USD, 1);
+        // 3 MWA at $23.76 on a day the pound closed at $1.35: $71.28 / 1.35 = £52.80.
+        const p = inPounds([{ yahoo: 'MWA', date: '2026-09-10', side: 'BUY', qty: 3, price: 23.76, currency: 'USD' },
+            { yahoo: 'CWK.L', date: '2026-01-05', side: 'BUY', qty: 1, price: 5190, currency: 'GBp' }], on);
+        assert.strictEqual(Math.round(p[0].gbp * 100) / 100, 52.8, 'not converted at the trade date\'s rate');
+        assert.strictEqual(p[1].gbp, 51.9, 'a pence trade needs no rate, even outside the history');
+        assert.strictEqual(cashFrom(250, p).cash, 145.3);
+        const held = potHoldings(p);
+        assert.strictEqual(held.MWA.costGBP, 52.8, 'the holding\'s pounds were not the trade\'s');
+        assert.strictEqual(held.MWA.trades[0].gbp, 52.8, 'the trade does not show its pounds');
+        const gap = inPounds([{ yahoo: 'MWA', date: '2026-10-01', side: 'BUY', qty: 1, price: 20, currency: 'USD' }], on);
+        assert.strictEqual(potHoldings(gap).MWA.costGBP, null, 'a cost with an unpriced trade must be unknown, not partial');
+        assert.deepStrictEqual(cashFrom(250, gap).unconverted, ['USD on 2026-10-01'], 'the culprit is not named');
+    }
 
     // Superseding collapses files to decisions, and must never touch an executed thesis.
     {
