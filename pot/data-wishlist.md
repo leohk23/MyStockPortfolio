@@ -229,18 +229,18 @@ it is approximate and deliberately conservative — a near-miss phrasing is unde
 <!-- tally:start -->
 | reached for | sweeps | |
 |---|---:|---|
-| volume / units | 75 | **earns a feed** |
-| margin | 73 | **earns a feed** |
+| volume / units | 78 | **earns a feed** |
+| margin | 74 | **earns a feed** |
 | cash conversion | 51 | **earns a feed** |
 | return on capital | 36 | **earns a feed** |
 | leverage / net debt | 30 | **earns a feed** |
 | inventory | 27 | **earns a feed** |
 | backlog / order intake | 24 | **earns a feed** |
 | capital returns | 23 | **earns a feed** |
-| same-store / comparable sales | 11 | **earns a feed** |
+| same-store / comparable sales | 13 | **earns a feed** |
 | pricing / realisation | 2 | – |
 
-642 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
+654 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
 <!-- tally:end -->
 
 ## Entries
