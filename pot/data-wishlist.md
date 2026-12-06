@@ -1,5 +1,13 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 6 December 2026, 09:00 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-12-06 | BYD monthly production and sales, domestic and overseas. | Sweep 2026-12-06-0900. BYD (4.33% of the book) files them on HKEX each month ([November](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103291.pdf)), but the PDF would not extract, so the figures came from TipRanks and CnEVPost reproductions. Overseas sales were up 31% while January–November sales were down 1.44%, so the domestic/overseas split is the number that matters. Wanted monthly while BYD is held. |
+| 2026-12-06 | PDF text with embedded or CID fonts, seventh reach. | Sweep 2026-12-06-0900. `pdfText` returned binary for BYD's HKEX volume filing and for Nitori's current [half-year tanshin](https://www.nitorihd.co.jp/news/items/IFRS202703_2Q_tanshin_20261112.pdf) and English presentation. WebFetch timed out on nitorihd.co.jp four times. The run's only candidate was dropped for it, and a scout filled the gap with the prior year's filing instead. Wanted once, as a tool. |
+| 2026-12-06 | JGB 10-year yield. | Sweep 2026-12-06-0900. `prices.json` carries USD/JPY (160.706) but no Japanese yield. The BoJ is expected to decide on 18 December, and Japan is 8.76% of the book. Only press figures were found, so none was quoted. Free from the Ministry of Finance's daily JGB rates. Wanted weekly. |
+
 ## Deep-dive additions, 5 December 2026, 14:01 UTC
 
 | Date | Data wanted | Why and cadence |
