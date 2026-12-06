@@ -3363,7 +3363,7 @@ async function main() {
 
     // What each price assumes, by its lens (forward.js, strategy.md §6.7, D134). After recurring EPS
     // is settled above, since the earnings base is read from it. On the same in-memory share basis
-    // (fundEps) and capital facts as P/OCF. Its own file, not prices.json: about 130KB, read by the
+    // (fundEps) and capital facts as P/OCF. Its own file, not prices.json: about 180KB, read by the
     // Scan and, lazily, by the page, never needed for first paint.
     try {
         const lenses = JSON.parse(fs.readFileSync('valuation-lenses.json', 'utf8'));
@@ -3392,8 +3392,8 @@ async function main() {
         console.log(`ok   forward reading for ${n.filter(r => r.limit > 0).length}/${n.length} names with a lens`
             + (usd.r != null ? ` (dollar rate ${(usd.r * 100).toFixed(2)}%: ${usd.basis})` : ` (no dollar rate: ${usd.why})`));
     } catch (e) {
-        // Best-effort, like the macro block: a failure here leaves the previous forward.json in place
-        // and never costs the price file.
+        // Best-effort, like the macro block: a failure here never costs the price file. The previous
+        // forward.json stays, and the Scan refuses one over a day older than the prices (readForward).
         console.error(`skip forward reading: ${e.message}`);
     }
 
