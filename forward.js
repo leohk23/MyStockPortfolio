@@ -1,0 +1,310 @@
+#!/usr/bin/env node
+// What today's price assumes, by a lens that fits the business (O8, D134). Pure and dependency-free;
+// fetch-prices.js calls `reading` for every name on every refresh, and signals.js reads the result.
+//
+// §6.1 asks whether a name is cheap against its own past. That cannot see a re-rating: a thesis is a
+// bet that the future will not look like the past, and its winners leave their cheapest decile just
+// as the evidence arrives. This asks the other question, what the price assumes about the future, and
+// sets that against what the filings show. Each lens gives a FORWARD LIMIT: the price at which the
+// two meet. Above it the price assumes more than the evidence; below it, less.
+//
+// Every setting below is a rule in strategy.md §6.7. Change it there first.
+
+const YEARS = 10;              // forecast years before the long-run rate takes over
+const LONG_RUN = 0.03;         // a year after them: ~2% inflation target + 1% real growth
+const PREMIUM = 0.05;          // over the US 10-year yield, for names that report in dollars
+const OTHER_RATE = 0.10;       // a fixed rate for other currencies until their yields are fetched
+const MAX_RATE_AGE_DAYS = 5;   // an older yield means no forward figure for a dollar name
+const EVIDENCE_YEARS = 3;      // the span growth is measured over
+const MIN_MIDCYCLE_YEARS = 3;  // fewer filed years than this is not a cycle
+const EPS_ROUNDING = 0.02;     // a share count from net income / EPS must be good to 2%
+
+const DAY = 864e5;
+const round = (x, p = 4) => (Number.isFinite(x) ? Number(x.toPrecision(p)) : null);
+
+// The discount rate and where it came from. A dollar reporter takes the US 10-year plus the premium,
+// and that yield must carry its own time: one more than five days old gives no rate at all, so a
+// stale yield can never sit quietly under a fresh price.
+function discountRate(reportingCcy, tnx, now = Date.now()) {
+    if (reportingCcy !== 'USD') return { r: OTHER_RATE, basis: `fixed ${OTHER_RATE * 100}% for ${reportingCcy || 'an unknown currency'}` };
+    if (!(tnx?.price > 0)) return { why: 'no US 10-year yield in this refresh' };
+    if (!(tnx.at > 0)) return { why: 'the US 10-year yield carries no time' };
+    const ageDays = (now - tnx.at * 1000) / DAY;
+    const on = new Date(tnx.at * 1000).toISOString().slice(0, 10);
+    if (ageDays > MAX_RATE_AGE_DAYS) return { why: `the US 10-year yield is from ${on}, more than ${MAX_RATE_AGE_DAYS} days old` };
+    return { r: round(tnx.price / 100 + PREMIUM), basis: `US 10-year ${tnx.price}% on ${on} + ${PREMIUM * 100}`, on };
+}
+
+// Value per share of a stream starting at `base`, growing at g a year for YEARS, then at LONG_RUN
+// forever, discounted at r.
+function presentValue(base, g, r) {
+    let pv = 0, cf = base;
+    for (let t = 1; t <= YEARS; t++) { cf *= 1 + g; pv += cf / (1 + r) ** t; }
+    return pv + cf * (1 + LONG_RUN) / (r - LONG_RUN) / (1 + r) ** YEARS;
+}
+
+// The growth at which that value equals the price. presentValue rises with g, so bisection; outside
+// −50%..+100% a year the answer says nothing useful, and null says so.
+function impliedGrowth(price, base, r) {
+    if (!(price > 0) || !(base > 0) || !(r > LONG_RUN)) return null;
+    let lo = -0.5, hi = 1;
+    if (presentValue(base, lo, r) > price || presentValue(base, hi, r) < price) return null;
+    for (let i = 0; i < 100; i++) {
+        const mid = (lo + hi) / 2;
+        presentValue(base, mid, r) < price ? (lo = mid) : (hi = mid);
+    }
+    return (lo + hi) / 2;
+}
+
+// Yearly growth between two filed years, both positive. Years apart is measured from the fiscal year
+// ends, not counted, so a missing year cannot pass for one.
+function cagr(from, to) {
+    if (!(from?.v > 0) || !(to?.v > 0)) return null;
+    const years = (Date.parse(to.fy) - Date.parse(from.fy)) / (365.25 * DAY);
+    return years >= 1.5 ? (to.v / from.v) ** (1 / years) - 1 : null;
+}
+
+// Filed years as per-share figures in the QUOTE's currency. Each year divides by its own share count
+// (income to common over diluted EPS), so issuing shares counts against growth per share: a company
+// that doubles its profit by doubling its shares has grown nothing for a holder. A count is used only
+// where EPS is large enough that its rounding moves the count by under 2%: half a unit in its last
+// decimal, at least two decimals (4.9 is read as 4.90; NVDA's 0.174 for FY2023 as filed to three).
+//
+// `entry` is an earnings.json entry on today's share basis (fetch-prices' fundEps), `cap` its capital
+// facts by fiscal year end (EDGAR or Yahoo), `toQuote` the reporting-to-quote currency factor.
+const halfUnit = x => 0.5 * 10 ** -Math.max((String(Math.abs(x)).split('.')[1] || '').length, 2);
+function perShareYears(entry, cap, toQuote) {
+    const ends = Object.keys(cap || {});
+    const near = d => ends.find(e => Math.abs(Date.parse(e) - Date.parse(d)) <= 14 * DAY);
+    return (entry?.years || []).filter(y => y.date).sort((a, b) => a.date.localeCompare(b.date)).map(y => {
+        const inc = Number.isFinite(y.nic) ? y.nic : y.ni;
+        const shares = Number.isFinite(inc) && inc !== 0 && Number.isFinite(y.eps) && y.eps !== 0
+            && Math.sign(inc) === Math.sign(y.eps) && halfUnit(y.eps) / Math.abs(y.eps) <= EPS_ROUNDING ? inc / y.eps : null;
+        const c = cap?.[near(y.date)] || {};
+        const ps = v => (shares && Number.isFinite(v) ? v / shares * toQuote : null);
+        const fcf = Number.isFinite(c.cfo) && Number.isFinite(c.capex) ? c.cfo - Math.abs(c.capex) : null;
+        return {
+            fy: y.date,
+            eps: Number.isFinite(y.eps) ? y.eps * toQuote : null,
+            // Yahoo's normalized income: the filed years' counterpart of the recurring EPS a base is
+            // taken from, so growth is measured on the same footing as the base it is applied to.
+            norm: ps(y.norm),
+            fcf: ps(fcf), rev: ps(y.rev), bv: c.equity > 0 ? ps(c.equity) : null,
+            roe: c.equity > 0 && Number.isFinite(inc) ? inc / c.equity : null,
+        };
+    });
+}
+
+// Growth over EVIDENCE_YEARS on one per-share field: the newest year against the one about three
+// years before it.
+function growthOn(years, field) {
+    const have = years.filter(y => Number.isFinite(y[field]));
+    const to = have.at(-1);
+    if (!to) return null;
+    const target = Date.parse(to.fy) - EVIDENCE_YEARS * 365.25 * DAY;
+    const from = have.find(y => Math.abs(Date.parse(y.fy) - target) <= 45 * DAY);
+    const g = from && cagr({ fy: from.fy, v: from[field] }, { fy: to.fy, v: to[field] });
+    return g == null ? null : { g, from: from.fy, to: to.fy, start: from[field], end: to[field] };
+}
+
+// Dividends per share over the latest twelve months against the same twelve months three years
+// earlier, from the payments themselves (gross, quote currency, today's share basis).
+function payoutGrowth(ex, today) {
+    const end = Date.parse(today);
+    const sum = (a, b) => (ex || []).filter(([d]) => Date.parse(d) > a && Date.parse(d) <= b).reduce((s, [, x]) => s + x, 0);
+    const now = sum(end - 365 * DAY, end);
+    const then = sum(end - (365 * (EVIDENCE_YEARS + 1)) * DAY, end - 365 * EVIDENCE_YEARS * DAY);
+    if (!(now > 0)) return { now: 0 };
+    const g = then > 0 ? (now / then) ** (1 / EVIDENCE_YEARS) - 1 : null;
+    return { now, then, g };
+}
+
+// The lens for a name: bySymbol, then byType, then byIndustry (valuation-lenses.json). A lens that
+// is judgement only (sum_of_parts, peers) hands over to its check where that one has arithmetic.
+const ARITHMETIC = new Set(['reverse_dcf', 'pe_growth', 'epv_midcycle', 'pb_roe', 'yield_growth']);
+function lensFor(t, quote, lenses) {
+    const spec = lenses?.bySymbol?.[t] || (quote?.type && lenses?.byType?.[quote.type])
+        || (quote?.industry && lenses?.byIndustry?.[quote.industry]) || null;
+    if (!spec) return null;
+    const use = ARITHMETIC.has(spec.lens) ? spec.lens : ARITHMETIC.has(spec.check) ? spec.check : null;
+    return { lens: spec.lens, check: spec.check || null, uses: use };
+}
+
+// The recurring earnings ladder signals.js oneOffRisk already reads: the Deep dive's sourced
+// company-adjusted EPS, then filed less cited one-offs, then Yahoo's normalized. Trailing, quote currency.
+function recurringEps(q) {
+    return q.researchEps > 0 ? [q.researchEps, 'research'] : q.normEpsOwn > 0 ? [q.normEpsOwn, 'own']
+        : q.normEps > 0 ? [q.normEps, 'vendor recurring'] : [null, null];
+}
+
+// Growth a ten-year stream can be credited with: the LOWER of the per-share growth in the base and
+// in revenue. Cash or earnings growing faster than sales is margin widening, which runs out; ten
+// years at that rate would credit a decade of it. Earnings growth is read on normalized income where
+// the filings carry it, reported EPS where not.
+function evidenced(years, field) {
+    const key = field === 'eps' && growthOn(years, 'norm') ? 'norm' : field;
+    const on = growthOn(years, key), sales = growthOn(years, 'rev');
+    if (!on) return { why: `no ${field} per share three filed years apart` };
+    const g = sales ? Math.min(on.g, sales.g) : on.g;
+    return { g: round(g), on: key, [key]: round(on.g), rev: sales ? round(sales.g) : null, from: on.from, to: on.to,
+        limitedBy: sales && sales.g < on.g ? 'revenue' : key };
+}
+
+// The limit credits at most the discount rate a year. Growth above it makes each later year worth
+// more today than the one before, so the answer would rest on the years furthest from the evidence:
+// NVDA's 204% a year over three filed years, run for ten, put its limit at $3.2m a share. The
+// uncapped figure stays beside it. Decline is not floored: crediting it in full only lowers a limit.
+//
+// `mean` is the base's own average over the filed years the growth is measured across, so a reader
+// can see whether the base year is high or low for this company without a threshold deciding it.
+function dcf(price, base, baseOn, years, r, field) {
+    const ev = evidenced(years, field);
+    const assumes = impliedGrowth(price, base.v, r);
+    const credited = ev.g == null ? null : Math.min(ev.g, r);
+    const limit = credited != null ? presentValue(base.v, credited, r) : null;
+    const key = ev.on || field;
+    const span = years.filter(y => Number.isFinite(y[key]) && (!ev.from || y.fy >= ev.from));
+    const mean = span.length > 1 ? span.reduce((s, y) => s + y[key], 0) / span.length : null;
+    return {
+        base: { on: baseOn, fy: base.fy || null, value: round(base.v), ...(mean != null ? { mean: round(mean), years: span.length } : {}) },
+        assumes: assumes == null ? null : round(assumes),
+        ...(assumes == null ? { assumesWhy: 'outside -50% to +100% a year' } : {}),
+        evidence: { ...ev, ...(ev.g > r ? { credited: round(credited) } : {}) },
+        limit: round(limit), vsLimit: limit > 0 ? round(price / limit - 1) : null,
+    };
+}
+
+// One name's reading. Inputs: the quote (price, currency, eps, recurring EPS), its per-share filed
+// years, its dividend payments, the rate. Returns null when the name has no lens with arithmetic.
+function reading({ t, quote, years, ex, rate, lenses, today }) {
+    const lf = lensFor(t, quote, lenses);
+    if (!lf?.uses) return lf ? { lens: lf.lens, why: 'judgement, in the Deep dive' } : null;
+    const out = { lens: lf.uses, ...(lf.uses !== lf.lens ? { primaryLens: lf.lens } : {}) };
+    if (rate?.r == null) return { ...out, why: rate?.why || 'no discount rate' };
+    Object.assign(out, { r: rate.r, rate: rate.basis });
+    const price = quote.price;
+    const latest = f => [...years].reverse().find(y => Number.isFinite(y[f]));
+
+    if (lf.uses === 'reverse_dcf' || lf.uses === 'pe_growth') {
+        // Two bases, each with its own evidence: free cash flow per share (the latest filed year)
+        // and recurring EPS (trailing). The limit is the HIGHER of the two, saying which, as §8.1's
+        // ceiling is the higher of its P/E and P/OCF prices. Either alone misleads somewhere: PANW's
+        // recurring EPS of $0.58 against $5.36 of free cash flow (stock pay and acquired intangibles
+        // weigh on the one, not the other) put the growth its price implies at 61% a year against 27%;
+        // AZN.L's heavy reinvestment does the reverse, 14% on the cash against 7% on earnings.
+        // pe_growth adds the P/E per point of earnings growth beside the limit, never instead of it.
+        const fcf = latest('fcf');
+        const [rec, recOn] = recurringEps(quote);
+        const cash = fcf?.fcf > 0 ? dcf(price, { fy: fcf.fy, v: fcf.fcf }, 'free cash flow', years, rate.r, 'fcf') : null;
+        const earnings = rec > 0 ? dcf(price, { v: rec }, `trailing ${recOn} EPS`, years, rate.r, 'eps') : null;
+        if (!cash && !earnings) return { ...out, why: 'neither free cash flow nor recurring earnings per share is positive' };
+        const sides = [['cash', cash], ['earnings', earnings]].filter(([, s]) => s?.limit > 0);
+        const [on, best] = sides.sort((a, b) => b[1].limit - a[1].limit)[0] || [];
+        Object.assign(out, { ...(cash ? { cash } : {}), ...(earnings ? { earnings } : {}),
+            limit: best ? best.limit : null, limitOn: on || null, vsLimit: best ? best.vsLimit : null,
+            ...(best ? {} : { limitWhy: [cash?.evidence?.why, earnings?.evidence?.why].filter(Boolean).join('; ') || 'no limit' }) });
+        if (lf.uses === 'pe_growth' && rec > 0) {
+            const eg = earnings.evidence;
+            Object.assign(out, { pe: round(price / rec), peOn: recOn,
+                peg: eg.g > 0 ? round(price / rec / (eg.g * 100), 3) : null });
+        }
+        return out;
+    }
+    if (lf.uses === 'epv_midcycle') {
+        // Mid-cycle earnings valued with no growth: the price above that is paying for growth.
+        const eps = years.filter(y => Number.isFinite(y.eps));
+        if (eps.length < MIN_MIDCYCLE_YEARS) return { ...out, why: `${eps.length} filed years of EPS, under ${MIN_MIDCYCLE_YEARS}` };
+        const mid = eps.reduce((s, y) => s + y.eps, 0) / eps.length;
+        if (!(mid > 0)) return { ...out, why: 'mid-cycle EPS is not positive' };
+        const limit = mid / rate.r;
+        const sales = growthOn(years, 'rev');
+        return { ...out, midEps: round(mid), years: eps.length, from: eps[0].fy, to: eps.at(-1).fy,
+            assumes: round(1 - limit / price), assumesIs: 'share of the price paying for growth',
+            evidence: { rev: sales ? round(sales.g) : null }, limit: round(limit), vsLimit: round(price / limit - 1),
+            note: 'net cash is not added: debt is not fetched' };
+    }
+    if (lf.uses === 'pb_roe') {
+        // P/B = (ROE − g) / (r − g), so the price implies ROE = g + P/B × (r − g).
+        const b = latest('bv');
+        if (!(b?.bv > 0)) return { ...out, why: 'no book value per share' };
+        const roes = years.filter(y => Number.isFinite(y.roe)).slice(-EVIDENCE_YEARS);
+        const pb = price / b.bv;
+        const assumes = LONG_RUN + pb * (rate.r - LONG_RUN);
+        const roe = roes.length ? roes.reduce((s, y) => s + y.roe, 0) / roes.length : null;
+        const limit = roe > LONG_RUN ? b.bv * (roe - LONG_RUN) / (rate.r - LONG_RUN) : null;
+        return { ...out, bv: round(b.bv), bvFy: b.fy, pb: round(pb), assumes: round(assumes), assumesIs: 'return on equity',
+            evidence: { roe: round(roe), years: roes.length }, limit: round(limit), vsLimit: limit > 0 ? round(price / limit - 1) : null };
+    }
+    // yield_growth: P = D0(1 + g) / (r − g), so g = (r − y) / (1 + y), y = D0 / P.
+    const pay = payoutGrowth(ex, today);
+    if (!(pay.now > 0)) return { ...out, why: 'no dividend in the last twelve months' };
+    const y = pay.now / price;
+    const ge = pay.g;
+    const limit = ge != null && ge < rate.r ? pay.now * (1 + ge) / (rate.r - ge) : null;
+    return { ...out, dps: round(pay.now), yield: round(y), assumes: round((rate.r - y) / (1 + y)), assumesIs: 'payout growth a year',
+        evidence: { dps: ge == null ? null : round(ge), dpsThen: round(pay.then) }, limit: round(limit),
+        vsLimit: limit > 0 ? round(price / limit - 1) : null };
+}
+
+module.exports = { YEARS, LONG_RUN, PREMIUM, OTHER_RATE, MAX_RATE_AGE_DAYS, discountRate, presentValue, impliedGrowth,
+    cagr, perShareYears, growthOn, payoutGrowth, lensFor, reading };
+
+if (require.main === module && process.argv.includes('--selftest')) {
+    const assert = require('assert');
+    const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b}`);
+    // presentValue at zero growth and r = LONG_RUN + 7% is a check against the closed form.
+    const flat = presentValue(1, 0, 0.10);
+    let want = 0; for (let t = 1; t <= 10; t++) want += 1 / 1.1 ** t; want += 1.03 / 0.07 / 1.1 ** 10;
+    near(flat, want, 1e-9, 'presentValue at g = 0');
+    near(impliedGrowth(presentValue(2, 0.12, 0.1), 2, 0.1), 0.12, 1e-9, 'impliedGrowth inverts presentValue');
+    assert.strictEqual(impliedGrowth(100, -1, 0.1), null, 'no growth from a negative base');
+    assert.strictEqual(impliedGrowth(1e9, 1, 0.1), null, 'past +100% a year is null');
+    // The rate: a stale or untimed yield gives no rate for a dollar name, a fixed one for others.
+    const now = Date.parse('2026-12-06T10:00:00Z');
+    const fri = Date.parse('2026-12-04T21:00:00Z') / 1000;
+    assert.deepStrictEqual(discountRate('USD', { price: 5.022, at: fri }, now),
+        { r: 0.1002, basis: 'US 10-year 5.022% on 2026-12-04 + 5', on: '2026-12-04' });
+    assert.ok(discountRate('USD', { price: 5.022, at: fri - 6 * 86400 }, now).why.includes('more than 5 days'));
+    assert.ok(discountRate('USD', { price: 5.022 }, now).why.includes('no time'));
+    assert.strictEqual(discountRate('JPY', null, now).r, 0.10);
+    // Per-share years: own share count each year, so issuing shares counts against growth.
+    const entry = { years: [
+        { date: '2023-07-31', eps: 1.00, ni: 100, nic: 100, rev: 1000 },
+        { date: '2026-07-31', eps: 1.00, ni: 200, nic: 200, rev: 2000 },   // doubled by doubling shares
+    ] };
+    const cap = { '2023-07-31': { cfo: 150, capex: 50, equity: 500 }, '2026-07-30': { cfo: 300, capex: -100, equity: 1000 } };
+    const ys = perShareYears(entry, cap, 1);
+    assert.deepStrictEqual(ys.map(y => y.fcf), [1, 1], 'capex counts whatever its sign; matched within a fortnight');
+    near(growthOn(ys, 'rev').g, 0, 1e-12, 'revenue doubled with the shares: no growth per share');
+    assert.strictEqual(perShareYears({ years: [{ date: '2026-01-01', eps: 0.1, ni: 10 }] }, {}, 1)[0].fcf, null,
+        'EPS too small to give a share count to 2%');
+    assert.ok(perShareYears({ years: [{ date: '2023-01-31', eps: 0.174, ni: 4368 }] }, { '2023-01-29': { cfo: 5641, capex: 1833 } }, 1)[0].fcf > 0,
+        'three decimals filed: counted');
+    // A worked reverse DCF: price set at the value of 10% growth on a base of 5; evidence 10% too.
+    const yrs = [{ fy: '2023-07-31', fcf: 5 / 1.1 ** 3, rev: 10, eps: 1 }, { fy: '2026-07-31', fcf: 5, rev: 10 * 1.1 ** 3, eps: 1 }];
+    const lenses = { bySymbol: { X: { lens: 'reverse_dcf' }, B: { lens: 'pb_roe' }, S: { lens: 'sum_of_parts', check: 'peers' } } };
+    const price = presentValue(5, 0.10, 0.1002);
+    const rd = reading({ t: 'X', quote: { price }, years: yrs, rate: { r: 0.1002, basis: 'test' }, lenses, today: '2026-12-06' });
+    near(rd.cash.assumes, 0.10, 1e-4, 'assumes the growth the price was set at');
+    near(rd.cash.evidence.g, 0.10, 1e-4, 'evidence: three years at 10%');
+    near(rd.vsLimit, 0, 1e-3, 'at the limit when the two agree');
+    // Evidence is the lower of the base's growth and revenue's.
+    const fast = [{ fy: '2023-07-31', fcf: 1, rev: 10 }, { fy: '2026-07-31', fcf: 8, rev: 10 * 1.05 ** 3 }];
+    const e = reading({ t: 'X', quote: { price: 100 }, years: fast, rate: { r: 0.1 }, lenses, today: '2026-12-06' }).cash.evidence;
+    assert.strictEqual(e.limitedBy, 'revenue'); near(e.g, 0.05, 1e-3, 'revenue caps cash growth');
+    // Filed growth above the discount rate is credited at the rate, and the uncapped figure kept.
+    const hot = [{ fy: '2023-01-31', fcf: 1, rev: 1 }, { fy: '2026-01-31', fcf: 27, rev: 27 }];
+    const h = reading({ t: 'X', quote: { price: 100 }, years: hot, rate: { r: 0.1 }, lenses, today: '2026-12-06' });
+    near(h.cash.evidence.g, 2, 1e-3, 'tripling a year'); assert.strictEqual(h.cash.evidence.credited, 0.1);
+    near(h.limit, presentValue(27, 0.1, 0.1), 0.1, 'the limit credits the rate, not 200% (four figures)');
+    // pb_roe: at P/B 1 the price implies ROE = r; the limit pays book × (ROE − g)/(r − g).
+    const bank = [{ fy: '2024-12-31', bv: 50, roe: 0.13 }, { fy: '2025-12-31', bv: 50, roe: 0.13 }];
+    const pb = reading({ t: 'B', quote: { price: 50 }, years: bank, rate: { r: 0.1 }, lenses, today: '2026-12-06' });
+    near(pb.assumes, 0.1, 1e-12, 'P/B 1 implies ROE = r'); near(pb.limit, 50 * 0.1 / 0.07, 0.01, 'pb_roe limit (four figures)');
+    assert.strictEqual(reading({ t: 'S', quote: { price: 1 }, years: [], rate: { r: 0.1 }, lenses }).why, 'judgement, in the Deep dive');
+    assert.ok(reading({ t: 'X', quote: { price: 1 }, years: yrs, rate: { why: 'stale' }, lenses }).why === 'stale');
+    // Payout growth from payments: 1.00 a year then, 1.331 now, is 10% a year.
+    const ex = [['2022-06-01', 0.5], ['2022-12-01', 0.5], ['2025-06-01', 0.6655], ['2025-12-01', 0.6655]];
+    near(payoutGrowth(ex, '2026-01-15').g, 0.10, 1e-9, 'payout growth over three years');
+    console.log('selftest ok');
+}

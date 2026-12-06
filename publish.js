@@ -29,7 +29,7 @@ if (quiet('git diff --staged --quiet')) {
 // bot's newer versions (world-history.json, 14 Oct 2026), leaving a half-merged tree that blocked
 // every later publish. They are rebuilt anyway, so the committed copy wins before syncing.
 const GENERATED = ['prices.json', 'history.json', 'intraday.json', 'world-history.json', 'earnings.json',
-    'alerts-state.json', 'pot.json', 'pot/positions.json', 'pot/origins.json'];
+    'fx-history.json', 'forward.json', 'alerts-state.json', 'pot.json', 'pot/positions.json', 'pot/origins.json'];
 quiet(`git checkout -- ${GENERATED.join(' ')}`);
 run('git pull --rebase --autostash');
 run('git push');                        // no-op if nothing new; otherwise triggers a fresh price fetch + deploy

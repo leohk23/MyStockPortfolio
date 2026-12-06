@@ -1,5 +1,5 @@
 {
-  "_note": "Which valuation lens asks 'what is the market pricing in?' for each name (Leo, 30 Nov 2026). Look a name up in bySymbol, then byType (Yahoo's quote type, set only for non-equities), then byIndustry (Yahoo's industry label). `lens` sets the question; `check` is the second lens to cross it with. A default is a starting point: a Deep dive may use another lens, saying why. Nothing reads this file yet: the arithmetic waits on three decisions (the discount rate, long-run growth, and fetching book value). Lens defaults are judgement, not data; change them here.",
+  "_note": "Which valuation lens asks 'what is the market pricing in?' for each name (Leo, 30 Nov 2026). Look a name up in bySymbol, then byType (Yahoo's quote type, set only for non-equities), then byIndustry (Yahoo's industry label). `lens` sets the question; `check` is the second lens to cross it with. A default is a starting point: a Deep dive may use another lens, saying why. forward.js reads it on every price refresh and writes the arithmetic to forward.json (D134, strategy.md §6.7); a lens that is judgement only hands over to its check where that one has arithmetic. Lens defaults are judgement, not data; change them here.",
   "updated": "2026-11-30",
   "lenses": {
     "reverse_dcf": {
@@ -24,8 +24,7 @@
       "name": "Price to book against return on equity",
       "question": "What return on equity does the price assume?",
       "inputs": ["book value per share", "return on equity", "discount rate", "long-run growth"],
-      "deepDive": "whether the book is honest: reserves, loan losses, marks",
-      "missing": "book value is not fetched yet"
+      "deepDive": "whether the book is honest: reserves, loan losses, marks"
     },
     "yield_growth": {
       "name": "Dividend or FFO yield plus growth",

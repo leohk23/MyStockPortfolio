@@ -28,8 +28,13 @@ const TYPES = [
     'annualTotalRevenue', 'annualTaxProvision', 'annualPretaxIncome', 'annualOperatingIncome',
     'annualOperatingCashFlow',       // D71: P/OCF for every name EDGAR cannot reach
     'annualCashAndCashEquivalents',  // D104: cash comes out of ROIC's invested capital
+    // D134: free cash flow and book value per share for the forward reading (forward.js). Yahoo's
+    // "common" equity is not always net of preference capital (HSBC's equals its total), so for a
+    // bank the book can carry its AT1; a Deep dive on a pb_roe name checks the book (O8).
+    'annualCapitalExpenditure', 'annualCommonStockEquity',
 ];
 const FIELD = {
+    annualCapitalExpenditure: 'capex', annualCommonStockEquity: 'equity',
     annualCashAndCashEquivalents: 'cash',
     annualTotalAssets: 'assets', annualCurrentLiabilities: 'liabCurrent',
     annualGrossProfit: 'grossProfit', annualTotalRevenue: 'rev',
@@ -62,7 +67,9 @@ function parse(payload) {
             const v = point?.reportedValue?.raw;
             const end = point?.asOfDate;
             if (typeof v !== 'number' || !end) continue;
-            (byYear[end] = byYear[end] || {})[field] = v;
+            // Yahoo reports capital spending as a negative cash flow and EDGAR as a positive payment.
+            // capitalMetrics subtracts it, so it is stored as EDGAR has it, or FCF would ADD capex.
+            (byYear[end] = byYear[end] || {})[field] = field === 'capex' ? Math.abs(v) : v;
         }
     }
     // A year with no assets cannot produce any of the three, so it is not worth storing.
@@ -136,6 +143,12 @@ if (require.main === module && process.argv.includes('--gaps')) {
     }, now);
     assert.deepStrictEqual(g.missing, ['AZN.L'], 'held/covered/unreachable/no-EPS names are not gaps');
     assert.strictEqual(g.ageDays, 13, 'the OLDER file sets the age');
+    const p = parse({ timeseries: { result: [
+        { annualTotalAssets: [{ asOfDate: '2025-12-31', reportedValue: { raw: 100 } }] },
+        { annualCapitalExpenditure: [{ asOfDate: '2025-12-31', reportedValue: { raw: -7 } }] },
+        { annualCommonStockEquity: [{ asOfDate: '2025-12-31', reportedValue: { raw: 40 } }] },
+    ] } });
+    assert.deepStrictEqual(p['2025-12-31'], { assets: 100, capex: 7, equity: 40 }, 'capex stored positive, as EDGAR files it');
     console.log('selftest ok');
 } else if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });
 module.exports = { parse, TYPES, FIELD, capitalGaps };

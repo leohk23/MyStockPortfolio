@@ -129,7 +129,7 @@ if (Test-Path $lock) { Note "clearing a stale lock ($(Get-Content $lock -ErrorAc
 #
 # So carry the scratch by hand: copy it out, let git have CI's version, copy it back verbatim.
 # No merge is attempted, so there is nothing to conflict.
-$ciOwned = @('prices.json', 'history.json', 'intraday.json', 'earnings.json', 'world-history.json')
+$ciOwned = @('prices.json', 'history.json', 'intraday.json', 'earnings.json', 'world-history.json', 'fx-history.json', 'forward.json')
 
 function Save-Scratch {
     $saved = @{}

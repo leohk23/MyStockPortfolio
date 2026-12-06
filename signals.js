@@ -161,6 +161,26 @@ function buyCeiling(quote, cashCounts) {
     return { price, on, multiple, ...Object.fromEntries(sides.map(([k, v]) => [k, v])) };
 }
 
+// §6.7 — what the price assumes (D134). forward.js does the arithmetic in the price bot and writes
+// forward.json; this only carries a name's reading onto its §6.1 hit, compact, and annotates it.
+// An annotation, never a signal and never a veto: a name in its cheapest decile whose price still
+// sits above its forward limit assumes more than its filings show, which is what a value trap looks
+// like from the outside, and the Deep dive is told rather than the hit removed.
+function forwardView(r) {
+    if (!r) return null;
+    if (r.why) return { lens: r.lens, why: r.why };
+    const side = s => s && { on: s.base.on, base: s.base.value, assumes: s.assumes,
+        evidence: s.evidence.g ?? null, ...(s.evidence.credited != null ? { credited: s.evidence.credited } : {}),
+        ...(s.evidence.why ? { why: s.evidence.why } : {}), limit: s.limit };
+    return { lens: r.lens, r: r.r, limit: r.limit, ...(r.limitOn ? { limitOn: r.limitOn } : {}), vsLimit: r.vsLimit,
+        ...(r.cash ? { cash: side(r.cash) } : {}), ...(r.earnings ? { earnings: side(r.earnings) } : {}),
+        ...(r.assumes != null ? { assumes: r.assumes, assumesIs: r.assumesIs, evidence: r.evidence } : {}),
+        ...(r.limitWhy ? { limitWhy: r.limitWhy } : {}) };
+}
+const valueTrap = r => (r?.vsLimit > 0
+    ? { why: `${(r.vsLimit * 100).toFixed(0)}% above its forward limit (${r.lens}): the price assumes more than the filings show`, vsLimit: r.vsLimit }
+    : null);
+
 // §6.2 — fell hard, fast. Either window qualifies on its own.
 function fellHard(quote, r = RULES) {
     const hits = [];
@@ -577,9 +597,16 @@ function scan(state, today) {
         // A stale denominator can flip the answer, so it rides with the signal rather than being
         // something the reader has to remember to check.
         const stale = epsStale(q, entry, today);
+        const fwd = state.forward?.names?.[t];
+        const trap = valueTrap(fwd);
         valuation.push({ rule: '6.1 valuation', ticker: t, where: label(t), ...hit,
-            ...(stale ? { epsStale: stale } : {}) });
+            ...(stale ? { epsStale: stale } : {}),
+            ...(state.forward ? { forward: forwardView(fwd) || { why: 'no lens for this name' } } : {}),
+            ...(trap ? { valueTrap: trap } : {}) });
     }
+    // A dead reading must not look like a clean one: no forward.json, or one older than the prices,
+    // is blocked and says why (main() decides; see readForward).
+    if (state.forwardWhy) blocked.push({ rule: '6.7 forward reading', why: state.forwardWhy });
     valuation.sort((a, b) => a.vsFloor - b.vsFloor);
     valuation.length ? fired.push(...valuation) : quiet.push('6.1 valuation');
 
@@ -642,6 +669,9 @@ function scan(state, today) {
         // diversification instead of deriving 59 rows of trades themselves.
         book: bookExposure(holdings, quotes, prices.rates),
         world: worldBreadth(prices.countries),
+        // §6.7: when the readings were struck and the dollar rate they used, so a reader can tell a
+        // fresh reading from a carried one. The readings themselves are in forward.json.
+        forward: state.forward ? { updated: state.forward.updated, usdRate: state.forward.usdRate } : null,
         macro: macroNotes(prices.macro, prices.macro?.['GBPUSD=X']?.['1y']),
         dryPowderAlerted: fired.find(f => f.rule === '6.4 dry powder')?.level
             ?? previous?.dryPowderAlerted ?? 0,
@@ -650,10 +680,20 @@ function scan(state, today) {
 
 // ---------------------------------------------------------------- run / selftest
 
+// forward.json is written by the same price run as prices.json, so the two carry the same time. One
+// more than a day older than the prices means the reading has been failing, and is not used.
+function readForward(fwd, pricesAt) {
+    if (!fwd?.names) return { why: 'no forward.json (npm run fetch writes it)' };
+    const lag = (Date.parse(pricesAt) - Date.parse(fwd.updated)) / 864e5;
+    return lag > 1 ? { why: `forward.json is from ${String(fwd.updated).slice(0, 16)}, over a day older than the prices` } : { forward: fwd };
+}
+
 function main() {
     const prices = read('prices.json');
     if (!prices) { console.error('no prices.json — run npm run fetch first'); process.exit(1); }
+    const fwd = readForward(read('forward.json'), prices.updated);
     const state = {
+        forward: fwd.forward || null, forwardWhy: fwd.why || null,
         prices,
         history: read('history.json'),
         earnings: read('earnings.json', { eps: {} }),
@@ -686,7 +726,7 @@ function main() {
     for (const [rule, list] of Object.entries(by)) {
         console.log(`\n  ${rule} — ${list.length}`);
         for (const f of list.slice(0, 8)) {
-            if (f.pctile != null) console.log(`     ${(f.ticker + ' ').padEnd(10)} [${f.cheapOn}] PE ${f.pe.toFixed(1)} = ${ordinal(Math.round(f.pctile*100))} pctile${f.cash?.pctile != null ? `, P/OCF ${f.cash.pocf.toFixed(1)} = ${ordinal(Math.round(f.cash.pctile*100))}` : ', no P/OCF'} (low ${f.floor.toFixed(1)} ${f.floorDate}, median ${f.median.toFixed(1)})${f.ceiling ? `, ceiling ${f.ceiling.price} on ${f.ceiling.on}` : ''}  ${f.where}${f.denominatorDrift ? '  DRIFT?' : ''}${f.oneOff ? '  ONE-OFF? ' + f.oneOff.why : ''}${f.epsStale ? '  STALE EPS' : ''}`);
+            if (f.pctile != null) console.log(`     ${(f.ticker + ' ').padEnd(10)} [${f.cheapOn}] PE ${f.pe.toFixed(1)} = ${ordinal(Math.round(f.pctile*100))} pctile${f.cash?.pctile != null ? `, P/OCF ${f.cash.pocf.toFixed(1)} = ${ordinal(Math.round(f.cash.pctile*100))}` : ', no P/OCF'} (low ${f.floor.toFixed(1)} ${f.floorDate}, median ${f.median.toFixed(1)})${f.ceiling ? `, ceiling ${f.ceiling.price} on ${f.ceiling.on}` : ''}  ${f.where}${f.denominatorDrift ? '  DRIFT?' : ''}${f.oneOff ? '  ONE-OFF? ' + f.oneOff.why : ''}${f.epsStale ? '  STALE EPS' : ''}${f.forward?.vsLimit != null ? `  fwd ${pct(f.forward.vsLimit)} vs limit ${f.forward.limit} (${f.forward.lens})` : ''}${f.valueTrap ? '  VALUE TRAP?' : ''}`);
             else if (f.hits) console.log(`     ${(f.ticker || '').padEnd(10)} ${f.hits.map(h => `${h.window || h.what} ${pct(h.move)}`).join(', ')}  ${f.where || ''}`);
             else console.log(`     ${JSON.stringify(f)}`);
         }
@@ -904,9 +944,31 @@ function selftest() {
         assert.deepStrictEqual(s.fired.filter(f => f.rule === '6.3 results').map(f => f.ticker), ['EUZ']);
         assert.deepStrictEqual(s.reportedSinceDeepDive.names.map(r => r.ticker + ' ' + r.where), ['0823.HK watchlist', 'EUZ pot', 'UU watchlist']);
     }
+    // §6.7 (D134): the reading rides on a §6.1 hit, and a price above its forward limit is annotated,
+    // never removed. A missing or stale forward.json is blocked, never silently clean.
+    {
+        const q = { ...H, price: 200, eps: 10, pePctile: 0.05 };
+        const above = { lens: 'reverse_dcf', r: 0.1, limit: 150, limitOn: 'cash', vsLimit: 0.3333,
+            cash: { base: { on: 'free cash flow', value: 8 }, assumes: 0.12, evidence: { g: 0.06 }, limit: 150 } };
+        const run = (forward, forwardWhy = null) => scan({ prices: { quotes: { X: q } }, history: null, held: new Set(),
+            holdings: [], potPositions: null, previous: null, forward, forwardWhy }, T);
+        const hit = run({ names: { X: above } }).fired.find(f => f.rule === '6.1 valuation');
+        assert.ok(hit, 'still fires: an annotation, not a veto');
+        assert.strictEqual(hit.forward.cash.assumes, 0.12);
+        assert.ok(hit.valueTrap.why.startsWith('33% above its forward limit'));
+        const below = run({ names: { X: { ...above, vsLimit: -0.1 } } }).fired.find(f => f.rule === '6.1 valuation');
+        assert.strictEqual(below.valueTrap, undefined, 'below its limit: no flag');
+        assert.deepStrictEqual(run({ names: {} }).fired[0].forward, { why: 'no lens for this name' });
+        const blocked = run(null, 'no forward.json');
+        assert.ok(blocked.blocked.some(b => b.rule === '6.7 forward reading'));
+        assert.strictEqual(blocked.fired[0].forward, undefined);
+        assert.ok(readForward({ names: {}, updated: '2026-12-04T10:00Z' }, '2026-12-06T10:00Z').why.includes('over a day older'));
+        assert.ok(readForward({ names: {}, updated: '2026-12-06T09:59Z' }, '2026-12-06T10:00Z').forward);
+        assert.ok(readForward(null, 'x').why.startsWith('no forward.json'));
+    }
     console.log('selftest ok');
 }
 
 if (process.argv.includes('--selftest')) selftest();
 else if (require.main === module) main();
-module.exports = { nearOwnFloor, oneOffRisk, epsStale, macroNotes, worldBreadth, fellHard, dryPowder, vixStandingOrder, marketShock, reportedSince, reportedForDeepDive, lastFullDeepDive, scan, RULES };
+module.exports = { nearOwnFloor, oneOffRisk, epsStale, macroNotes, worldBreadth, fellHard, dryPowder, vixStandingOrder, marketShock, reportedSince, reportedForDeepDive, lastFullDeepDive, forwardView, valueTrap, readForward, scan, RULES };

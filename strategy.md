@@ -39,6 +39,7 @@ Derived from the answers below; **the sections are authoritative** and this tabl
 | 6.4  | Dry-powder signal                        | at**£750** uninvested, then every **£250**                                                            |
 | 6.5  | Thesis review                            | sweep them**all, every week**                                                                                 |
 | 6.6  | Breaking news                            | both — weekly Sweep*and* a market-reaction proxy the Scan can see                                                |
+| 6.7  | **What the price assumes** (annotation)  | Each name's lens gives a **forward limit**: the price at which what the price assumes meets what the filings show. Rides on every §6.1 hit; above its limit is flagged `valueTrap`, never vetoed. **Decides nothing yet** (D134) |
 | 7.1  | Maximum buys per quarter                 | No limit                                                                                                            |
 | 8.1  | **A buy's limit is its ceiling**         | The highest price at which the name is still in the cheapest 10% (§6.1) on P/E or P/OCF, the higher of the two; above it the proposal ends (D124) |
 | 7.2  | Local fact-check before execution        | **Mandatory**                                                                                                 |
@@ -608,6 +609,49 @@ market's reaction rather than the news itself. The proxy is usually same-day; th
 what happened. Which do you want, or both?
 
 Both.
+
+### 6.7 What the price assumes `[auto]`, an annotation (6 Dec 2026, D134)
+
+§6.1 asks whether a name is cheap against its own past. That cannot see a re-rating: a thesis is a
+bet that the future will not look like the past, and its winners leave their cheapest decile just as
+the evidence arrives. This asks the other question, **what today's price assumes about the future**,
+and sets it against what the filings show. The price bot computes it for every held and watched
+name on every refresh (`forward.js`, written to `forward.json`), and the Scan carries each name's
+reading onto its §6.1 hit as `forward`.
+
+| Setting | Value |
+|---|---|
+| Discount rate, r | the US 10-year yield plus 5 points for a company that reports in dollars (10.02% on 4 Dec 2026); a fixed 10% for other reporting currencies until their yields are fetched. A yield more than **5 days** old gives a dollar reporter no reading at all, and says why |
+| Forecast | **10 years** at one growth rate a year, then **3%** a year forever: about the 2% inflation target of the Fed, the BoE and the ECB, plus 1% real growth. Fixed here, never chosen per proposal |
+| Evidence | filed growth per share over **three fiscal years**: the lower of the base's own growth and revenue's, since cash or earnings outgrowing sales is margins widening, which runs out. Each year is divided by its own share count, so issuing shares counts against growth. Company guidance is weighed by the Deep dive, not computed |
+| Credit | the growth credited to a limit is capped at r: above it, each later year is worth more today than the one before, and the answer rests on the years furthest from the evidence. The uncapped figure is shown beside it. Decline is credited in full |
+
+Each name's lens comes from `valuation-lenses.json`: by symbol, then by fund type, then by Yahoo
+industry. A lens that is judgement only hands over to its `check` lens where that one has arithmetic.
+
+| Lens | What the price assumes | Evidence | Forward limit |
+|---|---|---|---|
+| `reverse_dcf`, `pe_growth` | growth per share a year, for ten years, on **two bases**: free cash flow per share (the latest filed year) and recurring EPS (trailing: research, then own, then Yahoo's normalized, as §6.1's one-off check reads it) | per-share growth of that base's own figure (free cash flow; normalized income) and of revenue | the price at the evidenced growth, on whichever base gives the **higher** limit, saying which, as §8.1's ceiling is the higher of its two. `pe_growth` adds the P/E per point of earnings growth beside it |
+| `epv_midcycle` | the share of the price paying for growth: 1 − (mean filed EPS ÷ r) ÷ price | revenue per share growth | mean filed EPS ÷ r. Net cash is not added: debt is not fetched |
+| `pb_roe` | return on equity of 3% + P/B × (r − 3%) | filed return on equity, the mean of three years (income to common over year-end equity) | book × (ROE − 3%) ÷ (r − 3%) |
+| `yield_growth` | payout growth of (r − yield) ÷ (1 + yield) a year | dividends paid per share over the latest twelve months against the same twelve months three years before | the latest twelve months' dividends × (1 + g) ÷ (r − g) |
+| `sum_of_parts`, `peers` and the fund lenses | judgement, in the Deep dive | — | — |
+
+**How to read it.** `vsLimit` is the price against the limit. Above it, the price assumes more than
+the filings show; below it, less. On a §6.1 hit, a price above its forward limit is annotated
+`valueTrap`: cheap against its own history, yet still assuming more than the evidence. **Flagged,
+never suppressed**, exactly as `oneOff` and `denominatorDrift` are.
+
+**What it does not do yet: decide anything.** No buy, sell or sizing rule reads it, and a proposal's
+limit stays §8.1's ceiling. The thesis-led route that will act on it is designed but not open
+(pot-design.md, O8). A Deep dive may cite a reading in P5 or P6 as evidence, with its base, its rate
+and its date, and should say where the base year is not normal for the company: each reading carries
+the base's mean over the evidence years beside it.
+
+**Known limits.** One filed year is the cash base. Free cash flow leaves stock-based pay out
+(PANW, FY2026: $5.36 a share of free cash flow, $3.05 after $1.77bn of stock pay), which is an open
+question. Yahoo's normalized earnings can still carry a one-off. A bank's book can include its
+preference or AT1 capital. Four or five filed years may not span a cycle.
 
 ---
 

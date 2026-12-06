@@ -16,6 +16,7 @@ const watchlist = require('./watchlist.json');
 const DECLARED_SPLITS = Object.fromEntries([...holdings, ...watchlist].filter(x => x.splits).map(x => [x.yahoo, x.splits]));
 const { cohortMV, twr, bookStart, shareBasisBreak } = require('./portfolio.js'); // local, dependency-free — CI stays clean
 const { giltQuote } = require('./gilt-quote.js');   // likewise
+const forward = require('./forward.js');            // likewise: the lens arithmetic, D134
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';
 const DAY = 86400;
@@ -138,6 +139,10 @@ function shape(r, declared = DECLARED_SPLITS[r.meta.symbol], now = Date.now()) {
     const moves = { '1d': dailyMove({ ...r.meta, previousClose }, closes, price, timestamps), ...movements(timestamps, closes, price, now / 1000) };
     return {
         price,
+        // When that price was struck. The batch quote overwrites it with the same field for a held or
+        // watched name; a macro row has only this, and the forward reading's discount rate refuses a
+        // 10-year yield without it (forward.js discountRate, D134).
+        at: r.meta.regularMarketTime > 0 ? r.meta.regularMarketTime : null,
         // Trust Yahoo over the workbook: .L tickers quote in pence ("GBp"), .T in JPY.
         currency: r.meta.currency || 'USD',
         divTTM: Number(divTTM.toPrecision(6)),
@@ -2896,7 +2901,7 @@ async function main() {
             const q = have || await fetchTicker(sym);
             if (!have) await sleep();
             macro[sym] = {
-                ...meta, price: q.price, currency: q.currency,
+                ...meta, price: q.price, currency: q.currency, at: q.at ?? null,
                 ...Object.fromEntries(MACRO_PERIODS.map(p => [p, q[p]])),
             };
             macroOk++;
@@ -3355,6 +3360,42 @@ async function main() {
     console.log(`ok   per-year PE bands for ${bandOk}/${tickers.length} tickers (${realDated} on real filing dates, the rest on the 90-day lag)`);
     if (ownBands) console.log(`ok   own-basis valuation for ${ownBands} ticker(s) from `
         + `pot/adjustments.json — filed earnings less one-offs this repo can cite`);
+
+    // What each price assumes, by its lens (forward.js, strategy.md §6.7, D134). After recurring EPS
+    // is settled above, since the earnings base is read from it. On the same in-memory share basis
+    // (fundEps) and capital facts as P/OCF. Its own file, not prices.json: about 130KB, read by the
+    // Scan and, lazily, by the page, never needed for first paint.
+    try {
+        const lenses = JSON.parse(fs.readFileSync('valuation-lenses.json', 'utf8'));
+        const now = Date.now(), today = new Date(now).toISOString().slice(0, 10);
+        const tnx = macro['^TNX'];
+        const names = {};
+        for (const t of tickers) {
+            const q = quotes[t];
+            if (!q?.price) continue;
+            const e = fundEps[t];
+            const toQuote = e ? rateFor(e.currency || q.currency, rates) / rateFor(q.currency, rates) : 1;
+            const r = forward.reading({ t, quote: q, years: e ? forward.perShareYears(e, capitalFacts[t], toQuote) : [],
+                ex: divs[t]?.ex, rate: forward.discountRate(e?.currency || q.currency, tnx, now), lenses, today });
+            if (r) names[t] = r;
+        }
+        const usd = forward.discountRate('USD', tnx, now);
+        fs.writeFileSync('forward.json', JSON.stringify({
+            updated: new Date(now).toISOString(),
+            note: 'What each price assumes, by the lens valuation-lenses.json gives it, against what its filings show. '
+                + 'Per share, in the quote currency. limit is the price at which the two meet; vsLimit is the price against it. strategy.md §6.7.',
+            settings: { years: forward.YEARS, longRun: forward.LONG_RUN, premium: forward.PREMIUM,
+                otherRate: forward.OTHER_RATE, maxRateAgeDays: forward.MAX_RATE_AGE_DAYS },
+            usdRate: usd, names,
+        }, null, 1) + '\n');
+        const n = Object.values(names);
+        console.log(`ok   forward reading for ${n.filter(r => r.limit > 0).length}/${n.length} names with a lens`
+            + (usd.r != null ? ` (dollar rate ${(usd.r * 100).toFixed(2)}%: ${usd.basis})` : ` (no dollar rate: ${usd.why})`));
+    } catch (e) {
+        // Best-effort, like the macro block: a failure here leaves the previous forward.json in place
+        // and never costs the price file.
+        console.error(`skip forward reading: ${e.message}`);
+    }
 
     // Year-to-date time-weighted return for the headline KPIs — computed here because the
     // daily closes live in this process and the page loads only prices.json (not history).
