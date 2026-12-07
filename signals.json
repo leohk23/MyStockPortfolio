@@ -1,32 +1,36 @@
 {
- "generated": "2026-12-06T09:23:29.984Z",
- "pricesAt": "2026-12-06T09:23:29.187Z",
+ "generated": "2026-12-07T06:30:07.498Z",
+ "pricesAt": "2026-12-07T06:21:55.056Z",
  "vix": {
   "close": 21.67,
   "day": 0.1739
  },
- "spxDay": -0.014705683785265378,
+ "spxDay": 0,
  "fired": [
   {
    "rule": "6.1 valuation",
    "ticker": "NW0.DE",
    "where": "HELD",
    "pe": 9.004040404040405,
-   "pctile": 0.02222,
+   "pctile": 0.02174,
    "window": "5y",
-   "weeks": 45,
+   "weeks": 46,
    "floor": 12.4052,
    "floorDate": "2026-11-20",
-   "p5": 13.385,
+   "p5": 12.8432,
    "median": 23.3408,
    "vsFloor": -0.2741720887982133,
    "cheapOn": "earnings",
    "cash": "no operating cash flow history",
    "ceiling": {
-    "price": 13.3999,
+    "price": 12.704,
     "on": "earnings",
-    "multiple": 19.3066,
-    "earnings": 13.3999
+    "multiple": 18.3038,
+    "earnings": 12.704
+   },
+   "forward": {
+    "lens": "none",
+    "why": "judgement, in the Deep dive"
    }
   },
   {
@@ -39,23 +43,46 @@
    "weeks": 261,
    "floor": 15.8698,
    "floorDate": "2026-11-20",
-   "p5": 29.1226,
-   "median": 55.8638,
+   "p5": 28.9861,
+   "median": 55.6161,
    "vsFloor": -0.06049386658368561,
    "cheapOn": "both",
    "cash": {
     "pocf": 33.1132,
     "pctile": 0.01533,
-    "median": 71.1671,
+    "median": 70.8887,
     "weeks": 261,
     "window": "5y"
    },
    "ceiling": {
-    "price": 260.836,
+    "price": 260.097,
     "on": "earnings",
-    "multiple": 32.9755,
-    "earnings": 260.836,
-    "cash": 177.791
+    "multiple": 32.8821,
+    "earnings": 260.097,
+    "cash": 177.76
+   },
+   "forward": {
+    "lens": "pe_growth",
+    "r": 0.1002,
+    "limit": 188.6,
+    "limitOn": "earnings",
+    "vsLimit": -0.2638,
+    "cash": {
+     "on": "free cash flow",
+     "base": 3.945,
+     "assumes": 0.148,
+     "evidence": 1.016,
+     "credited": 0.1002,
+     "limit": 97.34
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 7.643,
+     "assumes": 0.05893,
+     "evidence": 1.016,
+     "credited": 0.1002,
+     "limit": 188.6
+    }
    }
   },
   {
@@ -63,28 +90,54 @@
    "ticker": "STVN",
    "where": "watchlist",
    "pe": 23.728813559322035,
-   "pctile": 0.01554,
+   "pctile": 0.01546,
    "window": "5y",
-   "weeks": 193,
+   "weeks": 194,
    "floor": 24.4781,
    "floorDate": "2026-04-10",
-   "p5": 29.2941,
+   "p5": 28.8697,
    "median": 44.2396,
    "vsFloor": -0.030610482050402843,
    "cheapOn": "both",
    "cash": {
     "pocf": 12.3901,
-    "pctile": 0.01554,
+    "pctile": 0.01546,
     "median": 44.8558,
-    "weeks": 193,
+    "weeks": 194,
     "window": "5y"
    },
    "ceiling": {
-    "price": 19.17,
+    "price": 19,
     "on": "cash",
-    "multiple": 16.9656,
-    "earnings": 17.7977,
-    "cash": 19.17
+    "multiple": 16.8151,
+    "earnings": 17.793,
+    "cash": 19
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 6.797,
+    "limitOn": "earnings",
+    "vsLimit": 1.06,
+    "cash": {
+     "on": "free cash flow",
+     "base": 0.04363,
+     "assumes": 0.4632,
+     "evidence": null,
+     "why": "no fcf per share three filed years apart",
+     "limit": null
+    },
+    "earnings": {
+     "on": "trailing research EPS",
+     "base": 0.639,
+     "assumes": 0.0838,
+     "evidence": -0.01455,
+     "limit": 6.797
+    }
+   },
+   "valueTrap": {
+    "why": "106% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 1.06
    }
   },
   {
@@ -92,28 +145,46 @@
    "ticker": "TOM.OL",
    "where": "watchlist",
    "pe": 23.815028901734106,
-   "pctile": 0.01036,
+   "pctile": 0.01031,
    "window": "5y",
-   "weeks": 193,
-   "floor": 24.4134,
+   "weeks": 194,
+   "floor": 24.4072,
    "floorDate": "2023-10-20",
-   "p5": 27.3485,
-   "median": 43.5443,
-   "vsFloor": -0.024509945286846246,
+   "p5": 27.3247,
+   "median": 43.5333,
+   "vsFloor": -0.024262147983623472,
    "cheapOn": "both",
    "cash": {
-    "pocf": 13.476,
-    "pctile": 0.01554,
-    "median": 26.4767,
-    "weeks": 193,
+    "pocf": 13.4726,
+    "pctile": 0.01546,
+    "median": 26.47,
+    "weeks": 194,
     "window": "5y"
    },
    "ceiling": {
-    "price": 95.5999,
+    "price": 95.485,
     "on": "earnings",
-    "multiple": 28.731,
-    "earnings": 95.5999,
-    "cash": 91.3499
+    "multiple": 28.6892,
+    "earnings": 95.485,
+    "cash": 91.0999
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 39.74,
+    "limitOn": "earnings",
+    "vsLimit": 1.074,
+    "earnings": {
+     "on": "trailing research EPS",
+     "base": 3.758,
+     "assumes": 0.08391,
+     "evidence": -0.01537,
+     "limit": 39.74
+    }
+   },
+   "valueTrap": {
+    "why": "107% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 1.074
    }
   },
   {
@@ -121,33 +192,33 @@
    "ticker": "AAK.ST",
    "where": "watchlist",
    "pe": 13.007352941176471,
-   "pctile": 0.01036,
+   "pctile": 0.01031,
    "window": "5y",
-   "weeks": 193,
+   "weeks": 194,
    "floor": 12.9787,
    "floorDate": "2026-11-20",
-   "p5": 14.0729,
+   "p5": 13.959,
    "median": 25.0303,
    "vsFloor": 0.0022076896127094514,
    "cheapOn": "earnings",
    "cash": {
     "pocf": 53.4727,
-    "pctile": 0.7571,
+    "pctile": 0.7518,
     "median": 27.9839,
-    "weeks": 140,
+    "weeks": 141,
     "window": "5y"
    },
    "ceiling": {
-    "price": 212.199,
+    "price": 207.399,
     "on": "earnings",
-    "multiple": 16.1246,
-    "earnings": 212.199,
+    "multiple": 15.7599,
+    "earnings": 207.399,
     "cash": 47.4635
    },
    "denominatorDrift": {
-    "why": "P/E is in the cheapest decile but P/OCF is at the 76th percentile",
-    "pePctile": 0.01036,
-    "pocfPctile": 0.7571
+    "why": "P/E is in the cheapest decile but P/OCF is at the 75th percentile",
+    "pePctile": 0.01031,
+    "pocfPctile": 0.7518
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
@@ -155,6 +226,24 @@
     "recurringVsFloor": 0.0029451492812984092,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 127.4,
+    "limitOn": "earnings",
+    "vsLimit": 0.3886,
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 13.59,
+     "assumes": 0.01328,
+     "evidence": -0.03222,
+     "limit": 127.4
+    }
+   },
+   "valueTrap": {
+    "why": "39% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 0.3886
    }
   },
   {
@@ -162,71 +251,58 @@
    "ticker": "HKXCY",
    "where": "HELD",
    "pe": 23.34170854271357,
-   "pctile": 0.07772,
+   "pctile": 0.07732,
    "window": "5y",
-   "weeks": 193,
-   "floor": 23.084,
+   "weeks": 194,
+   "floor": 23.0822,
    "floorDate": "2024-04-19",
-   "p5": 24.9421,
-   "median": 33.7412,
-   "vsFloor": 0.011163946573971906,
+   "p5": 24.9402,
+   "median": 33.7387,
+   "vsFloor": 0.01124279933080774,
    "cheapOn": "both",
    "cash": {
-    "pocf": 17.9955,
-    "pctile": 0.01036,
-    "median": 27.2305,
-    "weeks": 193,
+    "pocf": 17.9941,
+    "pctile": 0.01031,
+    "median": 27.2284,
+    "weeks": 194,
     "window": "5y"
    },
    "ceiling": {
     "price": 50.04,
     "on": "cash",
-    "multiple": 19.3863,
-    "earnings": 47.1599,
+    "multiple": 19.3848,
+    "earnings": 47.1399,
     "cash": 50.04
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 23.348513637140474,
-    "recurringVsFloor": 0.00494601082658197,
+    "recurringPe": 23.34675331855627,
+    "recurringVsFloor": 0.004948102108156549,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "0388.HK",
-   "where": "watchlist",
-   "pe": 23.232841565105836,
-   "pctile": 0.07254,
-   "window": "5y",
-   "weeks": 193,
-   "floor": 22.9261,
-   "floorDate": "2024-04-19",
-   "p5": 24.7422,
-   "median": 33.6991,
-   "vsFloor": 0.013379578956117077,
-   "cheapOn": "both",
-   "cash": {
-    "pocf": 17.9105,
-    "pctile": 0.005181,
-    "median": 27.08,
-    "weeks": 193,
-    "window": "5y"
    },
-   "ceiling": {
-    "price": 393.417,
-    "on": "cash",
-    "multiple": 19.4543,
-    "earnings": 374.477,
-    "cash": 393.417
-   },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 23.203074951953877,
-    "recurringVsFloor": 0.005563450530402525,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 59.48,
+    "limitOn": "cash",
+    "vsLimit": -0.2191,
+    "cash": {
+     "on": "free cash flow",
+     "base": 2.407,
+     "assumes": 0.06671,
+     "evidence": 0.1194,
+     "credited": 0.1,
+     "limit": 59.48
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 1.99,
+     "assumes": 0.09234,
+     "evidence": 0.1194,
+     "credited": 0.1,
+     "limit": 49.17
+    }
    }
   },
   {
@@ -239,59 +315,163 @@
    "weeks": 261,
    "floor": 15.4891,
    "floorDate": "2026-11-20",
-   "p5": 18.3931,
-   "median": 58.2715,
+   "p5": 18.0511,
+   "median": 58.2561,
    "vsFloor": 0.016559327028833115,
    "cheapOn": "both",
    "cash": {
     "pocf": 8.68326,
     "pctile": 0.01149,
-    "median": 32.2901,
+    "median": 32.1174,
     "weeks": 261,
     "window": "5y"
    },
    "ceiling": {
-    "price": 499.695,
+    "price": 492.177,
     "on": "cash",
-    "multiple": 15.684,
-    "earnings": 380.275,
-    "cash": 499.695
+    "multiple": 15.448,
+    "earnings": 367.106,
+    "cash": 492.177
+   },
+   "forward": {
+    "lens": "pe_growth",
+    "r": 0.1002,
+    "limit": 770.5,
+    "limitOn": "cash",
+    "vsLimit": -0.6409,
+    "cash": {
+     "on": "free cash flow",
+     "base": 31.23,
+     "assumes": -0.03985,
+     "evidence": 0.1507,
+     "credited": 0.1002,
+     "limit": 770.5
+    },
+    "earnings": {
+     "on": "trailing research EPS",
+     "base": 19.73,
+     "assumes": 0.02382,
+     "evidence": 0.1507,
+     "credited": 0.1002,
+     "limit": 486.8
+    }
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "0388.HK",
+   "where": "watchlist",
+   "pe": 23.30981398332264,
+   "pctile": 0.08247,
+   "window": "5y",
+   "weeks": 194,
+   "floor": 22.9261,
+   "floorDate": "2024-04-19",
+   "p5": 24.7422,
+   "median": 33.6991,
+   "vsFloor": 0.01673699335354195,
+   "cheapOn": "both",
+   "cash": {
+    "pocf": 17.9699,
+    "pctile": 0.01546,
+    "median": 27.08,
+    "weeks": 194,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 392.6,
+    "on": "cash",
+    "multiple": 19.4138,
+    "earnings": 370.799,
+    "cash": 392.6
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 23.279948750800767,
+    "recurringVsFloor": 0.008894969416753717,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 466,
+    "limitOn": "cash",
+    "vsLimit": -0.2202,
+    "cash": {
+     "on": "free cash flow",
+     "base": 18.86,
+     "assumes": 0.06653,
+     "evidence": 0.1194,
+     "credited": 0.1,
+     "limit": 466
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 15.61,
+     "assumes": 0.09196,
+     "evidence": 0.1194,
+     "credited": 0.1,
+     "limit": 385.8
+    }
    }
   },
   {
    "rule": "6.1 valuation",
    "ticker": "NVO",
    "where": "watchlist",
-   "pe": 11.168024183390711,
-   "pctile": 0.09326,
+   "pe": 11.169143581602743,
+   "pctile": 0.09278,
    "window": "5y",
-   "weeks": 193,
-   "floor": 10.9554,
+   "weeks": 194,
+   "floor": 10.9565,
    "floorDate": "2026-03-27",
-   "p5": 11.6279,
-   "median": 31.7022,
-   "vsFloor": 0.01940816249436006,
+   "p5": 11.629,
+   "median": 31.7054,
+   "vsFloor": 0.019407984447838533,
    "cheapOn": "both",
    "cash": {
-    "pocf": 10.6269,
-    "pctile": 0.09326,
-    "median": 24.3594,
-    "weeks": 193,
+    "pocf": 10.628,
+    "pctile": 0.09278,
+    "median": 24.3619,
+    "weeks": 194,
     "window": "5y"
    },
    "ceiling": {
-    "price": 42.9599,
+    "price": 41.63,
     "on": "earnings",
-    "multiple": 12.8746,
-    "earnings": 42.9599,
-    "cash": 42.9599
+    "multiple": 12.4773,
+    "earnings": 41.63,
+    "cash": 41.63
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 11.15925828689281,
-    "recurringVsFloor": 0.026941359857618252,
+    "recurringPe": 11.160406138088032,
+    "recurringVsFloor": 0.02694303600500869,
     "epsBasis": "research",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 91.3,
+    "limitOn": "earnings",
+    "vsLimit": -0.5484,
+    "cash": {
+     "on": "free cash flow",
+     "base": 0.9442,
+     "assumes": 0.1768,
+     "evidence": -0.227,
+     "limit": 2.575
+    },
+    "earnings": {
+     "on": "trailing research EPS",
+     "base": 3.694,
+     "assumes": -0.0079,
+     "evidence": 0.1864,
+     "credited": 0.1,
+     "limit": 91.3
+    }
    }
   },
   {
@@ -299,105 +479,119 @@
    "ticker": "BABA",
    "where": "HELD",
    "pe": 12.686478454680534,
-   "pctile": 0.0113,
+   "pctile": 0.01124,
    "window": "5y",
-   "weeks": 177,
-   "floor": 12.2897,
+   "weeks": 178,
+   "floor": 12.2833,
    "floorDate": "2026-11-20",
-   "p5": 14.3056,
-   "median": 17.1466,
-   "vsFloor": 0.03228544673023226,
+   "p5": 14.1228,
+   "median": 17.1376,
+   "vsFloor": 0.03282330112270593,
    "cheapOn": "earnings",
    "cash": {
-    "pocf": 17.5906,
-    "pctile": 0.8889,
-    "median": 9.2688,
+    "pocf": 17.5814,
+    "pctile": 0.8851,
+    "median": 9.3101,
     "weeks": 261,
     "window": "5y"
    },
    "ceiling": {
-    "price": 97.1754,
+    "price": 96.5464,
     "on": "earnings",
-    "multiple": 14.7294,
-    "earnings": 97.1754,
+    "multiple": 14.6264,
+    "earnings": 96.5464,
     "cash": 29.6073
    },
    "denominatorDrift": {
     "why": "P/E is in the cheapest decile but P/OCF is at the 89th percentile",
-    "pePctile": 0.0113,
-    "pocfPctile": 0.8889
+    "pePctile": 0.01124,
+    "pocfPctile": 0.8851
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 23.404220325323596,
-    "recurringVsFloor": 1.038677391775646,
+    "recurringPe": 23.391973084710283,
+    "recurringVsFloor": 1.0386760691217858,
     "epsBasis": "research",
     "floorBasis": "vendor recurring"
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "0700.HK",
-   "where": "watchlist",
-   "pe": 11.770503343892994,
-   "pctile": 0.02591,
-   "window": "5y",
-   "weeks": 193,
-   "floor": 11.3662,
-   "floorDate": "2024-03-08",
-   "p5": 12.1241,
-   "median": 20.2855,
-   "vsFloor": 0.03557066951953991,
-   "cheapOn": "both",
-   "cash": {
-    "pocf": 8.74418,
-    "pctile": 0,
-    "median": 15.5718,
-    "weeks": 193,
-    "window": "5y"
    },
-   "ceiling": {
-    "price": 440,
-    "on": "cash",
-    "multiple": 11.5055,
-    "earnings": 361.671,
-    "cash": 440
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 83.51,
+    "limitOn": "earnings",
+    "vsLimit": 0.02243,
+    "earnings": {
+     "on": "trailing research EPS",
+     "base": 3.65,
+     "assumes": 0.0926,
+     "evidence": 0.08962,
+     "limit": 83.51
+    }
+   },
+   "valueTrap": {
+    "why": "2% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 0.02243
    }
   },
   {
    "rule": "6.1 valuation",
    "ticker": "MC.PA",
    "where": "HELD",
-   "pe": 18.078851412944392,
-   "pctile": 0.04145,
+   "pe": 17.980507706255665,
+   "pctile": 0.04124,
    "window": "5y",
-   "weeks": 193,
+   "weeks": 194,
    "floor": 17.3249,
    "floorDate": "2026-10-02",
-   "p5": 18.1625,
+   "p5": 18.1533,
    "median": 22.4482,
-   "vsFloor": 0.04351837026155381,
+   "vsFloor": 0.03784193307064765,
    "cheapOn": "both",
    "cash": {
     "pocf": 10.4621,
-    "pctile": 0.02591,
+    "pctile": 0.02577,
     "median": 16.7177,
-    "weeks": 193,
+    "weeks": 194,
     "window": "5y"
    },
    "ceiling": {
-    "price": 456.74,
+    "price": 455.6,
     "on": "cash",
-    "multiple": 12.047,
-    "earnings": 409.766,
-    "cash": 456.74
+    "multiple": 12.017,
+    "earnings": 408.749,
+    "cash": 455.6
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 17.951294131490457,
-    "recurringVsFloor": 0.043516083608413636,
+    "recurringPe": 17.85368664113032,
+    "recurringVsFloor": 0.03784212019801081,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 362.3,
+    "limitOn": "cash",
+    "vsLimit": 0.09469,
+    "cash": {
+     "on": "free cash flow",
+     "base": 28.53,
+     "assumes": 0.02226,
+     "evidence": 0.009888,
+     "limit": 362.3
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 22.22,
+     "assumes": 0.05621,
+     "evidence": -0.08742,
+     "limit": 142
+    }
+   },
+   "valueTrap": {
+    "why": "9% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 0.09469
    }
   },
   {
@@ -410,52 +604,105 @@
    "weeks": 261,
    "floor": 15.9265,
    "floorDate": "2022-06-17",
-   "p5": 17.7123,
-   "median": 40.213,
+   "p5": 17.6098,
+   "median": 40.1483,
    "vsFloor": 0.052159949362760694,
    "cheapOn": "both",
    "cash": {
     "pocf": 24.7955,
     "pctile": 0.003831,
-    "median": 68.0019,
+    "median": 67.9359,
     "weeks": 261,
     "window": "5y"
    },
    "ceiling": {
-    "price": 78.6699,
+    "price": 78.3166,
     "on": "cash",
-    "multiple": 33.6437,
-    "earnings": 70.7377,
-    "cash": 78.6699
+    "multiple": 33.4926,
+    "earnings": 69.7474,
+    "cash": 78.3166
+   },
+   "forward": {
+    "lens": "pe_growth",
+    "r": 0.1002,
+    "limit": 85.37,
+    "limitOn": "earnings",
+    "vsLimit": -0.3208,
+    "cash": {
+     "on": "free cash flow",
+     "base": 2.18,
+     "assumes": 0.1103,
+     "evidence": 0.1412,
+     "credited": 0.1002,
+     "limit": 53.78
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 3.46,
+     "assumes": 0.04804,
+     "evidence": 0.1412,
+     "credited": 0.1002,
+     "limit": 85.37
+    }
    }
   },
   {
    "rule": "6.1 valuation",
-   "ticker": "FUL",
+   "ticker": "0700.HK",
    "where": "watchlist",
-   "pe": 13.644021739130434,
-   "pctile": 0.03065,
+   "pe": 11.974656810982047,
+   "pctile": 0.04124,
    "window": "5y",
-   "weeks": 261,
-   "floor": 12.9162,
-   "floorDate": "2026-11-20",
-   "p5": 16.0387,
-   "median": 23.9877,
-   "vsFloor": 0.056349525334884465,
-   "cheapOn": "earnings",
+   "weeks": 194,
+   "floor": 11.3611,
+   "floorDate": "2024-03-08",
+   "p5": 12.0848,
+   "median": 20.2764,
+   "vsFloor": 0.054005053294315486,
+   "cheapOn": "both",
    "cash": {
-    "pocf": 10.5302,
-    "pctile": 0.1931,
-    "median": 11.5977,
-    "weeks": 202,
+    "pocf": 8.89185,
+    "pctile": 0.005155,
+    "median": 15.5648,
+    "weeks": 194,
     "window": "5y"
    },
    "ceiling": {
-    "price": 67.7216,
-    "on": "earnings",
-    "multiple": 18.9167,
-    "earnings": 67.7216,
-    "cash": 48.9458
+    "price": 436.6,
+    "on": "cash",
+    "multiple": 11.4115,
+    "earnings": 361.432,
+    "cash": 436.6
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 12.333683790740674,
+    "recurringVsFloor": 0.016481682482727855,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 681.7,
+    "limitOn": "earnings",
+    "vsLimit": -0.5009,
+    "cash": {
+     "on": "free cash flow",
+     "base": 24.01,
+     "assumes": 0.02487,
+     "evidence": 0.1233,
+     "credited": 0.1,
+     "limit": 593.4
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 27.58,
+     "assumes": 0.005881,
+     "evidence": 0.1233,
+     "credited": 0.1,
+     "limit": 681.7
+    }
    }
   },
   {
@@ -468,23 +715,45 @@
    "weeks": 261,
    "floor": 22.2006,
    "floorDate": "2026-06-26",
-   "p5": 23.8818,
-   "median": 33.2532,
+   "p5": 23.831,
+   "median": 33.1622,
    "vsFloor": 0.05791870772098395,
    "cheapOn": "both",
    "cash": {
     "pocf": 18.3291,
     "pctile": 0,
-    "median": 26.5307,
+    "median": 26.44,
     "weeks": 261,
     "window": "5y"
    },
    "ceiling": {
-    "price": 502.75,
+    "price": 501.747,
     "on": "cash",
-    "multiple": 20.4777,
-    "earnings": 480.63,
-    "cash": 502.75
+    "multiple": 20.4369,
+    "earnings": 480.476,
+    "cash": 501.747
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1002,
+    "limit": 460.3,
+    "limitOn": "earnings",
+    "vsLimit": -0.02236,
+    "cash": {
+     "on": "free cash flow",
+     "base": 8.99,
+     "assumes": 0.1959,
+     "evidence": 0.04156,
+     "limit": 143.6
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 18.66,
+     "assumes": 0.09716,
+     "evidence": 0.1625,
+     "credited": 0.1002,
+     "limit": 460.3
+    }
    }
   },
   {
@@ -497,59 +766,49 @@
    "weeks": 249,
    "floor": 19.4301,
    "floorDate": "2026-10-30",
-   "p5": 20.962,
-   "median": 48.0064,
+   "p5": 20.8069,
+   "median": 47.9122,
    "vsFloor": 0.05895420483641778,
    "cheapOn": "earnings",
    "cash": {
     "pocf": 19.7623,
     "pctile": 0.1609,
-    "median": 23.0027,
+    "median": 22.9434,
     "weeks": 261,
     "window": "5y"
    },
    "ceiling": {
-    "price": 358.281,
+    "price": 354.313,
     "on": "earnings",
-    "multiple": 28.9637,
-    "earnings": 358.281,
+    "multiple": 28.643,
+    "earnings": 354.313,
     "cash": 244.389
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "6936.HK",
-   "where": "watchlist",
-   "pe": 11.578947368421053,
-   "pctile": 0.0283,
-   "window": "5y",
-   "weeks": 106,
-   "floor": 10.9207,
-   "floorDate": "2026-10-23",
-   "p5": 11.1124,
-   "median": 15.0139,
-   "vsFloor": 0.060275199247397326,
-   "cheapOn": "both",
-   "cash": {
-    "pocf": 4.42454,
-    "pctile": 0.0283,
-    "median": 4.99979,
-    "weeks": 106,
-    "window": "5y"
    },
-   "ceiling": {
-    "price": 29.8799,
-    "on": "earnings",
-    "multiple": 11.4575,
-    "earnings": 29.8799,
-    "cash": 29.42
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1002,
+    "limit": 239.6,
+    "limitOn": "earnings",
+    "vsLimit": 0.06248,
+    "cash": {
+     "on": "free cash flow",
+     "base": 0.7104,
+     "assumes": 0.4808,
+     "evidence": null,
+     "why": "no fcf per share three filed years apart",
+     "limit": null
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 10.41,
+     "assumes": 0.099,
+     "evidence": 0.09084,
+     "limit": 239.6
+    }
    },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 11.39328752116323,
-    "recurringVsFloor": 0.06027467253231378,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
+   "valueTrap": {
+    "why": "6% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 0.06248
    }
   },
   {
@@ -562,15 +821,15 @@
    "weeks": 261,
    "floor": 15.7512,
    "floorDate": "2026-11-20",
-   "p5": 18.4641,
-   "median": 29.9338,
+   "p5": 18.2857,
+   "median": 29.848,
    "vsFloor": 0.06035877119984989,
    "cheapOn": "earnings",
    "cash": {
     "pocf": 17.9272,
-    "pctile": 0.3672,
+    "pctile": 0.3652,
     "median": 21.0338,
-    "weeks": 177,
+    "weeks": 178,
     "window": "5y"
    },
    "ceiling": {
@@ -579,83 +838,92 @@
     "multiple": 19.8571,
     "earnings": 41.5014,
     "cash": 27.6646
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1002,
+    "limit": 9.794,
+    "limitOn": "earnings",
+    "vsLimit": 2.547,
+    "cash": {
+     "on": "free cash flow",
+     "base": 1.476,
+     "assumes": 0.09389,
+     "evidence": -0.2195,
+     "limit": 4.185
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 2.08,
+     "assumes": 0.04759,
+     "evidence": -0.1337,
+     "limit": 9.794
+    }
+   },
+   "valueTrap": {
+    "why": "255% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 2.547
    }
   },
   {
    "rule": "6.1 valuation",
    "ticker": "RMS.PA",
    "where": "HELD",
-   "pe": 30.27693739818478,
-   "pctile": 0.03109,
+   "pe": 30.25581395348837,
+   "pctile": 0.03093,
    "window": "5y",
-   "weeks": 193,
+   "weeks": 194,
    "floor": 28.4537,
    "floorDate": "2026-11-20",
-   "p5": 31.147,
+   "p5": 31.0541,
    "median": 52.1883,
-   "vsFloor": 0.06407733961434814,
+   "vsFloor": 0.06333496007508232,
    "cheapOn": "both",
    "cash": {
     "pocf": 25.4289,
-    "pctile": 0.03109,
+    "pctile": 0.03093,
     "median": 47.2773,
-    "weeks": 193,
+    "weeks": 194,
     "window": "5y"
    },
    "ceiling": {
-    "price": 1619,
+    "price": 1605,
     "on": "cash",
-    "multiple": 31.6444,
-    "earnings": 1605,
-    "cash": 1619
+    "multiple": 31.3708,
+    "earnings": 1598,
+    "cash": 1605
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 29.440450409473446,
-    "recurringVsFloor": 0.06407676883695901,
+    "recurringPe": 29.419945411415664,
+    "recurringVsFloor": 0.0633356493304682,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "1211.HK",
-   "where": "HELD",
-   "pe": 13.895939086294417,
-   "pctile": 0,
-   "window": "5y",
-   "weeks": 193,
-   "floor": 13.0186,
-   "floorDate": "2026-12-04",
-   "p5": 17.5365,
-   "median": 22.9341,
-   "vsFloor": 0.06739120076616678,
-   "cheapOn": "earnings",
-   "cash": {
-    "pocf": 7.18103,
-    "pctile": 0.7461,
-    "median": 4.97853,
-    "weeks": 193,
-    "window": "5y"
    },
-   "ceiling": {
-    "price": 76.7375,
-    "on": "earnings",
-    "multiple": 18.2469,
-    "earnings": 76.7375,
-    "cash": 26.6206
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 1076,
+    "limitOn": "earnings",
+    "vsLimit": 0.209,
+    "cash": {
+     "on": "free cash flow",
+     "base": 40.11,
+     "assumes": 0.1366,
+     "evidence": 0.04706,
+     "limit": 669.3
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 44.22,
+     "assumes": 0.1234,
+     "evidence": 0.09792,
+     "limit": 1076
+    }
    },
-   "denominatorDrift": {
-    "why": "P/E is in the cheapest decile but P/OCF is at the 75th percentile",
-    "pePctile": 0,
-    "pocfPctile": 0.7461
-   },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 13.003762184347032,
-    "recurringVsFloor": 0.06738698692804879,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
+   "valueTrap": {
+    "why": "21% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 0.209
    }
   },
   {
@@ -668,28 +936,28 @@
    "weeks": 261,
    "floor": 13.7787,
    "floorDate": "2026-11-20",
-   "p5": 17.1647,
-   "median": 24.0215,
+   "p5": 17.1311,
+   "median": 24.0044,
    "vsFloor": 0.06779258810203159,
    "cheapOn": "earnings",
    "cash": {
     "pocf": 20.9143,
-    "pctile": 0.597,
-    "median": 19.9951,
-    "weeks": 201,
+    "pctile": 0.5941,
+    "median": 20.0164,
+    "weeks": 202,
     "window": "5y"
    },
    "ceiling": {
-    "price": 346.38,
+    "price": 345.72,
     "on": "earnings",
-    "multiple": 18.0783,
-    "earnings": 346.38,
+    "multiple": 18.0439,
+    "earnings": 345.72,
     "cash": 215.39
    },
    "denominatorDrift": {
-    "why": "P/E is in the cheapest decile but P/OCF is at the 60th percentile",
+    "why": "P/E is in the cheapest decile but P/OCF is at the 59th percentile",
     "pePctile": 0.01149,
-    "pocfPctile": 0.597
+    "pocfPctile": 0.5941
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
@@ -697,42 +965,32 @@
     "recurringVsFloor": 0.5773808005279748,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "6862.HK",
-   "where": "watchlist",
-   "pe": 11.052941176470588,
-   "pctile": 0.02073,
-   "window": "5y",
-   "weeks": 193,
-   "floor": 10.3059,
-   "floorDate": "2026-09-25",
-   "p5": 11.0607,
-   "median": 16.2856,
-   "vsFloor": 0.0724867480249749,
-   "cheapOn": "earnings",
-   "cash": {
-    "pocf": 7.62425,
-    "pctile": 0.114,
-    "median": 9.13969,
-    "weeks": 193,
-    "window": "5y"
    },
-   "ceiling": {
-    "price": 11.0877,
-    "on": "earnings",
-    "multiple": 12.5848,
-    "earnings": 11.0877,
-    "cash": 9.22999
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1002,
+    "limit": 262.9,
+    "limitOn": "earnings",
+    "vsLimit": 0.07183,
+    "cash": {
+     "on": "free cash flow",
+     "base": 5.992,
+     "assumes": 0.1873,
+     "evidence": 0.09507,
+     "limit": 142.3
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 10.65,
+     "assumes": 0.1095,
+     "evidence": 0.1528,
+     "credited": 0.1002,
+     "limit": 262.9
+    }
    },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 12.175051188347199,
-    "recurringVsFloor": 0.07248385232353183,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
+   "valueTrap": {
+    "why": "7% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 0.07183
    }
   },
   {
@@ -742,38 +1000,53 @@
    "pe": 13.88,
    "pctile": 0,
    "window": "5y",
-   "weeks": 193,
-   "floor": 12.9288,
+   "weeks": 194,
+   "floor": 12.922,
    "floorDate": "2026-12-04",
-   "p5": 17.4184,
-   "median": 22.9253,
-   "vsFloor": 0.07357217993936027,
+   "p5": 17.3348,
+   "median": 22.9132,
+   "vsFloor": 0.07413713047515857,
    "cheapOn": "earnings",
    "cash": {
-    "pocf": 7.13147,
-    "pctile": 0.7461,
-    "median": 5.04408,
-    "weeks": 193,
+    "pocf": 7.12773,
+    "pctile": 0.7423,
+    "median": 5.06925,
+    "weeks": 194,
     "window": "5y"
    },
    "ceiling": {
-    "price": 9.82111,
+    "price": 9.78059,
     "on": "earnings",
-    "multiple": 18.2961,
-    "earnings": 9.82111,
+    "multiple": 18.211,
+    "earnings": 9.78059,
     "cash": 3.40806
    },
    "denominatorDrift": {
-    "why": "P/E is in the cheapest decile but P/OCF is at the 75th percentile",
+    "why": "P/E is in the cheapest decile but P/OCF is at the 74th percentile",
     "pePctile": 0,
-    "pocfPctile": 0.7461
+    "pocfPctile": 0.7423
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
     "recurringPe": 12.988835964477218,
-    "recurringVsFloor": 0.07357286026409615,
+    "recurringVsFloor": 0.07414106203759574,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "epv_midcycle",
+    "r": 0.1,
+    "limit": 5.076,
+    "vsLimit": 0.3673,
+    "assumes": 0.2686,
+    "assumesIs": "share of the price paying for growth",
+    "evidence": {
+     "rev": 0.2202
+    }
+   },
+   "valueTrap": {
+    "why": "37% above its forward limit (epv_midcycle): the price assumes more than the filings show",
+    "vsLimit": 0.3673
    }
   },
   {
@@ -787,27 +1060,27 @@
    "floor": 11.5841,
    "floorDate": "2026-06-26",
    "p5": 12.5793,
-   "median": 20.4438,
+   "median": 20.427,
    "vsFloor": 0.0770099080800819,
    "cheapOn": "earnings",
    "cash": {
     "pocf": 9.64371,
-    "pctile": 0.5939,
+    "pctile": 0.59,
     "median": 8.15702,
     "weeks": 261,
     "window": "5y"
    },
    "ceiling": {
-    "price": 47.9,
+    "price": 47.5499,
     "on": "earnings",
-    "multiple": 12.9111,
-    "earnings": 47.9,
+    "multiple": 12.8167,
+    "earnings": 47.5499,
     "cash": 29.632
    },
    "denominatorDrift": {
     "why": "P/E is in the cheapest decile but P/OCF is at the 59th percentile",
     "pePctile": 0.07784,
-    "pocfPctile": 0.5939
+    "pocfPctile": 0.59
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
@@ -815,6 +1088,82 @@
     "recurringVsFloor": 0.0010725453466511325,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1002,
+    "limit": 38.81,
+    "limitOn": "earnings",
+    "vsLimit": 0.2151,
+    "cash": {
+     "on": "free cash flow",
+     "base": 3.93,
+     "assumes": 0.002489,
+     "evidence": -0.04678,
+     "limit": 33.15
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 4.6,
+     "assumes": -0.01934,
+     "evidence": -0.04678,
+     "limit": 38.81
+    }
+   },
+   "valueTrap": {
+    "why": "22% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 0.2151
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "6936.HK",
+   "where": "watchlist",
+   "pe": 11.79032258064516,
+   "pctile": 0.08411,
+   "window": "5y",
+   "weeks": 107,
+   "floor": 10.9158,
+   "floorDate": "2026-10-23",
+   "p5": 11.1074,
+   "median": 14.9988,
+   "vsFloor": 0.08011529898359804,
+   "cheapOn": "both",
+   "cash": {
+    "pocf": 4.52461,
+    "pctile": 0.09346,
+    "median": 4.99161,
+    "weeks": 107,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 29.42,
+    "on": "earnings",
+    "multiple": 11.2761,
+    "earnings": 29.42,
+    "cash": 29.2999
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 11.601241062997437,
+    "recurringVsFloor": 0.0801095880192757,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "epv_midcycle",
+    "r": 0.1,
+    "limit": 21.45,
+    "vsLimit": 0.3633,
+    "assumes": 0.2665,
+    "assumesIs": "share of the price paying for growth",
+    "evidence": {
+     "rev": 0.03805
+    }
+   },
+   "valueTrap": {
+    "why": "36% above its forward limit (epv_midcycle): the price assumes more than the filings show",
+    "vsLimit": 0.3633
    }
   },
   {
@@ -827,23 +1176,23 @@
    "weeks": 261,
    "floor": 7.76171,
    "floorDate": "2026-10-02",
-   "p5": 8.98492,
-   "median": 28.5744,
+   "p5": 8.8751,
+   "median": 28.297,
    "vsFloor": 0.08753770282250772,
    "cheapOn": "both",
    "cash": {
     "pocf": 7.62211,
-    "pctile": 0.04145,
+    "pctile": 0.04124,
     "median": 14.535,
-    "weeks": 193,
+    "weeks": 194,
     "window": "5y"
    },
    "ceiling": {
-    "price": 119.305,
+    "price": 119.049,
     "on": "earnings",
-    "multiple": 9.80324,
-    "earnings": 119.305,
-    "cash": 117.137
+    "multiple": 9.78219,
+    "earnings": 119.049,
+    "cash": 116.33
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
@@ -851,34 +1200,111 @@
     "recurringVsFloor": 0.26846283774925617,
     "epsBasis": "own",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "pe_growth",
+    "r": 0.1002,
+    "limit": 280,
+    "limitOn": "earnings",
+    "vsLimit": -0.6338,
+    "cash": {
+     "on": "free cash flow",
+     "base": 7.739,
+     "assumes": 0.01611,
+     "evidence": 0.1372,
+     "credited": 0.1002,
+     "limit": 190.9
+    },
+    "earnings": {
+     "on": "trailing own EPS",
+     "base": 11.35,
+     "assumes": -0.03705,
+     "evidence": 0.1372,
+     "credited": 0.1002,
+     "limit": 280
+    }
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "FUL",
+   "where": "watchlist",
+   "pe": 14.223796033994335,
+   "pctile": 0.03065,
+   "window": "5y",
+   "weeks": 261,
+   "floor": 12.9162,
+   "floorDate": "2026-11-20",
+   "p5": 15.3571,
+   "median": 23.9782,
+   "vsFloor": 0.10123689893268417,
+   "cheapOn": "earnings",
+   "cash": {
+    "pocf": 10.5302,
+    "pctile": 0.1921,
+    "median": 11.5955,
+    "weeks": 203,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 67.3913,
+    "on": "earnings",
+    "multiple": 18.8244,
+    "earnings": 67.3913,
+    "cash": 48.9458
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1002,
+    "limit": 35.36,
+    "limitOn": "earnings",
+    "vsLimit": 0.42,
+    "cash": {
+     "on": "free cash flow",
+     "base": 2.194,
+     "assumes": 0.09011,
+     "evidence": -0.02483,
+     "limit": 21.62
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 3.59,
+     "assumes": 0.02347,
+     "evidence": -0.02493,
+     "limit": 35.36
+    }
+   },
+   "valueTrap": {
+    "why": "42% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 0.42
    }
   },
   {
    "rule": "6.1 valuation",
    "ticker": "MWA",
    "where": "HELD",
-   "pe": 16.816901408450704,
+   "pe": 16.93617021276596,
    "pctile": 0.03831,
    "window": "5y",
    "weeks": 261,
    "floor": 15.2324,
    "floorDate": "2026-09-25",
-   "p5": 17.169,
-   "median": 26.7356,
-   "vsFloor": 0.10402178307100018,
+   "p5": 17.0423,
+   "median": 26.7333,
+   "vsFloor": 0.11185172479490801,
    "cheapOn": "earnings",
    "cash": {
     "pocf": 14.2949,
-    "pctile": 0.1916,
+    "pctile": 0.1877,
     "median": 18.1632,
     "weeks": 261,
     "window": "5y"
    },
    "ceiling": {
-    "price": 26.995,
+    "price": 26.9694,
     "on": "earnings",
-    "multiple": 19.1455,
-    "earnings": 26.995,
+    "multiple": 19.1273,
+    "earnings": 26.9694,
     "cash": 20.3676
    },
    "oneOff": {
@@ -887,42 +1313,135 @@
     "recurringVsFloor": 0.010094112414196,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "epv_midcycle",
+    "r": 0.1002,
+    "limit": 8.782,
+    "vsLimit": 1.719,
+    "assumes": 0.6322,
+    "assumesIs": "share of the price paying for growth",
+    "evidence": {
+     "rev": 0.04528
+    }
+   },
+   "valueTrap": {
+    "why": "172% above its forward limit (epv_midcycle): the price assumes more than the filings show",
+    "vsLimit": 1.719
    }
   },
   {
    "rule": "6.1 valuation",
-   "ticker": "EL.PA",
-   "where": "watchlist",
-   "pe": 32.09345794392523,
-   "pctile": 0.08808,
+   "ticker": "1211.HK",
+   "where": "HELD",
+   "pe": 14.497422680412372,
+   "pctile": 0.005155,
    "window": "5y",
-   "weeks": 193,
-   "floor": 27.9116,
-   "floorDate": "2026-09-18",
-   "p5": 32.7711,
-   "median": 41.3073,
-   "vsFloor": 0.14982508863430377,
-   "cheapOn": "both",
+   "weeks": 194,
+   "floor": 13.0128,
+   "floorDate": "2026-12-04",
+   "p5": 17.3082,
+   "median": 22.9239,
+   "vsFloor": 0.11408941045834653,
+   "cheapOn": "earnings",
    "cash": {
-    "pocf": 15.0853,
-    "pctile": 0.0829,
-    "median": 19.4512,
-    "weeks": 193,
+    "pocf": 7.38758,
+    "pctile": 0.768,
+    "median": 5.02462,
+    "weeks": 194,
     "window": "5y"
    },
    "ceiling": {
-    "price": 173.25,
-    "on": "cash",
-    "multiple": 15.2215,
-    "earnings": 172.699,
-    "cash": 173.25
+    "price": 76.616,
+    "on": "earnings",
+    "multiple": 18.2098,
+    "earnings": 76.616,
+    "cash": 26.6206
+   },
+   "denominatorDrift": {
+    "why": "P/E is in the cheapest decile but P/OCF is at the 77th percentile",
+    "pePctile": 0.005155,
+    "pocfPctile": 0.768
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 32.125282990626225,
-    "recurringVsFloor": 0.14982418996274882,
+    "recurringPe": 13.56663933240075,
+    "recurringVsFloor": 0.11409256012422708,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "epv_midcycle",
+    "r": 0.1,
+    "limit": 39.76,
+    "vsLimit": 0.4146,
+    "assumes": 0.2931,
+    "assumesIs": "share of the price paying for growth",
+    "evidence": {
+     "rev": 0.2202
+    }
+   },
+   "valueTrap": {
+    "why": "41% above its forward limit (epv_midcycle): the price assumes more than the filings show",
+    "vsLimit": 0.4146
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "6862.HK",
+   "where": "watchlist",
+   "pe": 11.66470588235294,
+   "pctile": 0.05155,
+   "window": "5y",
+   "weeks": 194,
+   "floor": 10.3013,
+   "floorDate": "2026-09-25",
+   "p5": 11.0558,
+   "median": 16.2783,
+   "vsFloor": 0.13235279841893166,
+   "cheapOn": "earnings",
+   "cash": {
+    "pocf": 8.03047,
+    "pctile": 0.2371,
+    "median": 9.13559,
+    "weeks": 194,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 11.0619,
+    "on": "earnings",
+    "multiple": 12.5499,
+    "earnings": 11.0619,
+    "cash": 9.22999
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 12.848923100847522,
+    "recurringVsFloor": 0.13235303300821544,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 19.07,
+    "limitOn": "earnings",
+    "vsLimit": -0.4801,
+    "cash": {
+     "on": "free cash flow",
+     "base": 0.8523,
+     "assumes": -0.002163,
+     "evidence": -0.09078,
+     "limit": 5.324
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 0.7717,
+     "assumes": 0.0115,
+     "evidence": 0.1234,
+     "credited": 0.1,
+     "limit": 19.07
+    }
    }
   },
   {
@@ -930,28 +1449,28 @@
    "ticker": "CWK.L",
    "where": "HELD",
    "pe": 18.251748251748253,
-   "pctile": 0.1556,
+   "pctile": 0.1547,
    "window": "5y",
-   "weeks": 180,
+   "weeks": 181,
    "floor": 15.7672,
    "floorDate": "2023-08-18",
    "p5": 16.5213,
-   "median": 21.0396,
+   "median": 21.0066,
    "vsFloor": 0.15757701124792312,
    "cheapOn": "cash",
    "cash": {
     "pocf": 10.3543,
-    "pctile": 0.03889,
-    "median": 12.4834,
-    "weeks": 180,
+    "pctile": 0.03867,
+    "median": 12.4713,
+    "weeks": 181,
     "window": "5y"
    },
    "ceiling": {
-    "price": 5470,
+    "price": 5466.28,
     "on": "cash",
-    "multiple": 10.8502,
+    "multiple": 10.8428,
     "earnings": 5030,
-    "cash": 5470
+    "cash": 5466.28
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
@@ -959,40 +1478,61 @@
     "recurringVsFloor": 0.09837683911760275,
     "epsBasis": "research",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 6586,
+    "limitOn": "earnings",
+    "vsLimit": -0.2074,
+    "cash": {
+     "on": "free cash flow",
+     "base": 199.6,
+     "assumes": 0.1076,
+     "evidence": 0.08057,
+     "limit": 4270
+    },
+    "earnings": {
+     "on": "trailing research EPS",
+     "base": 307.9,
+     "assumes": 0.04921,
+     "evidence": 0.08057,
+     "limit": 6586
+    }
    }
   },
   {
    "rule": "6.1 valuation",
    "ticker": "PDD",
    "where": "watchlist",
-   "pe": 8.818857267730168,
-   "pctile": 0.09524,
+   "pe": 8.81422709078003,
+   "pctile": 0.09474,
    "window": "5y",
-   "weeks": 189,
-   "floor": 7.61715,
+   "weeks": 190,
+   "floor": 7.61315,
    "floorDate": "2026-10-02",
-   "p5": 8.18202,
-   "median": 16.4529,
-   "vsFloor": 0.15776337182938094,
+   "p5": 8.17772,
+   "median": 16.4443,
+   "vsFloor": 0.157763486964007,
    "cheapOn": "both",
    "cash": {
-    "pocf": 7.76065,
+    "pocf": 7.75658,
     "pctile": 0.06513,
-    "median": 14.0492,
+    "median": 14.0289,
     "weeks": 261,
     "window": "5y"
    },
    "ceiling": {
-    "price": 87.5388,
+    "price": 85.9776,
     "on": "cash",
-    "multiple": 8.09338,
+    "multiple": 7.94487,
     "earnings": 83.9847,
-    "cash": 87.5388
+    "cash": 85.9776
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 8.280147965474724,
-    "recurringVsFloor": 0.10491249802837,
+    "recurringPe": 8.27582127223252,
+    "recurringVsFloor": 0.10491605770794643,
     "epsBasis": "research",
     "floorBasis": "vendor recurring"
    },
@@ -1002,97 +1542,42 @@
     "period": 91,
     "impliedLag": 85,
     "why": "the trailing EPS in use is summed to 2026-09-30; with the next results on 2027-03-25 and a 91-day cycle, that implies a 85-day reporting lag — about 1 period of earnings we do not have"
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "PLTR",
-   "where": "watchlist",
-   "pe": 117.05263157894736,
-   "pctile": 0.02469,
-   "window": "5y",
-   "weeks": 162,
-   "floor": 100.343,
-   "floorDate": "2026-11-20",
-   "p5": 142.461,
-   "median": 259.222,
-   "vsFloor": 0.16652513457787133,
-   "cheapOn": "earnings",
-   "cash": {
-    "pocf": 215.009,
-    "pctile": 0.704,
-    "median": 172.918,
-    "weeks": 250,
-    "window": "5y"
    },
-   "ceiling": {
-    "price": 215.287,
-    "on": "earnings",
-    "multiple": 150.551,
-    "earnings": 215.287,
-    "cash": 53.3217
-   },
-   "denominatorDrift": {
-    "why": "P/E is in the cheapest decile but P/OCF is at the 70th percentile",
-    "pePctile": 0.02469,
-    "pocfPctile": 0.704
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "7532.T",
-   "where": "HELD",
-   "pe": 21.799174690508938,
-   "pctile": 0.0274,
-   "window": "5y",
-   "weeks": 219,
-   "floor": 18.4066,
-   "floorDate": "2026-10-09",
-   "p5": 22.1389,
-   "median": 29.0806,
-   "vsFloor": 0.18431294701405676,
-   "cheapOn": "earnings",
-   "cash": {
-    "pocf": 14.7131,
-    "pctile": 0.1796,
-    "median": 17.0896,
-    "weeks": 167,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 863.24,
-    "on": "earnings",
-    "multiple": 23.4321,
-    "earnings": 863.24,
-    "cash": 771.359
-   },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 19.919006764518826,
-    "recurringVsFloor": 0.17596049027474825,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 250.7,
+    "limitOn": "earnings",
+    "vsLimit": -0.6651,
+    "earnings": {
+     "on": "trailing research EPS",
+     "base": 10.14,
+     "assumes": -0.04986,
+     "evidence": 0.4498,
+     "credited": 0.1,
+     "limit": 250.7
+    }
    }
   },
   {
    "rule": "6.1 valuation",
    "ticker": "BBCA.JK",
    "where": "watchlist",
-   "pe": 12.629399585921325,
-   "pctile": 0.07772,
+   "pe": 12.422360248447205,
+   "pctile": 0.0567,
    "window": "5y",
-   "weeks": 193,
+   "weeks": 194,
    "floor": 10.6638,
    "floorDate": "2026-10-30",
    "p5": 12.6338,
    "median": 23.4309,
-   "vsFloor": 0.18432449838906617,
+   "vsFloor": 0.16490934267777013,
    "cheapOn": "both",
    "cash": {
-    "pocf": 9.69642,
-    "pctile": 0.07772,
+    "pocf": 9.53746,
+    "pctile": 0.0567,
     "median": 20.1051,
-    "weeks": 193,
+    "weeks": 194,
     "window": "5y"
    },
    "ceiling": {
@@ -1104,39 +1589,296 @@
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 12.824825498276008,
-    "recurringVsFloor": 0.1843256407243654,
+    "recurringPe": 12.614582457320664,
+    "recurringVsFloor": 0.16491046628626105,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "pb_roe",
+    "r": 0.1,
+    "limit": 5699,
+    "vsLimit": 0.05276,
+    "assumes": 0.2138,
+    "assumesIs": "return on equity",
+    "evidence": {
+     "roe": 0.2046,
+     "years": 3
+    }
+   },
+   "valueTrap": {
+    "why": "5% above its forward limit (pb_roe): the price assumes more than the filings show",
+    "vsLimit": 0.05276
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "EL.PA",
+   "where": "watchlist",
+   "pe": 32.51893939393939,
+   "pctile": 0.08763,
+   "window": "5y",
+   "weeks": 194,
+   "floor": 27.9116,
+   "floorDate": "2026-09-18",
+   "p5": 32.7711,
+   "median": 41.3073,
+   "vsFloor": 0.16506898185483432,
+   "cheapOn": "both",
+   "cash": {
+    "pocf": 15.0853,
+    "pctile": 0.08247,
+    "median": 19.4512,
+    "weeks": 194,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 173.1,
+    "on": "cash",
+    "multiple": 15.2083,
+    "earnings": 172.3,
+    "cash": 173.1
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 32.551182326433185,
+    "recurringVsFloor": 0.16506792677100668,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 125.4,
+    "limitOn": "cash",
+    "vsLimit": 0.369,
+    "cash": {
+     "on": "free cash flow",
+     "base": 8.101,
+     "assumes": 0.07933,
+     "evidence": 0.0369,
+     "limit": 125.4
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 5.275,
+     "assumes": 0.1371,
+     "evidence": 0.01003,
+     "limit": 67.05
+    }
+   },
+   "valueTrap": {
+    "why": "37% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 0.369
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "7532.T",
+   "where": "HELD",
+   "pe": 21.449793672627237,
+   "pctile": 0.02727,
+   "window": "5y",
+   "weeks": 220,
+   "floor": 18.4066,
+   "floorDate": "2026-10-09",
+   "p5": 22.1389,
+   "median": 29.0806,
+   "vsFloor": 0.16533165672243855,
+   "cheapOn": "earnings",
+   "cash": {
+    "pocf": 14.4791,
+    "pctile": 0.125,
+    "median": 17.0896,
+    "weeks": 168,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 863.24,
+    "on": "earnings",
+    "multiple": 23.4321,
+    "earnings": 863.24,
+    "cash": 771.359
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 19.59975968487548,
+    "recurringVsFloor": 0.15711306697024408,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "pe_growth",
+    "r": 0.1,
+    "limit": 853.2,
+    "limitOn": "earnings",
+    "vsLimit": -0.0861,
+    "cash": {
+     "on": "free cash flow",
+     "base": 32.49,
+     "assumes": 0.09604,
+     "evidence": 0.07402,
+     "limit": 662
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 39.78,
+     "assumes": 0.06879,
+     "evidence": 0.08092,
+     "limit": 853.2
+    }
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "BBW",
+   "where": "watchlist",
+   "pe": 4.917737789203084,
+   "pctile": 0.02682,
+   "window": "5y",
+   "weeks": 261,
+   "floor": 4.20513,
+   "floorDate": "2022-09-23",
+   "p5": 5.0443,
+   "median": 7.95794,
+   "vsFloor": 0.16946153607690717,
+   "cheapOn": "both",
+   "cash": {
+    "pocf": 3.84748,
+    "pctile": 0,
+    "median": 7.7489,
+    "weeks": 261,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 28.2631,
+    "on": "cash",
+    "multiple": 5.68437,
+    "earnings": 24.322,
+    "cash": 28.2631
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 5.281612368856985,
+    "recurringVsFloor": 0.10160045570164611,
+    "epsBasis": "own",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "epv_midcycle",
+    "r": 0.1002,
+    "limit": 36.4,
+    "vsLimit": -0.4745,
+    "assumes": -0.9029,
+    "assumesIs": "share of the price paying for growth",
+    "evidence": {
+     "rev": 0.09647
+    }
    }
   },
   {
    "rule": "6.1 valuation",
    "ticker": "KWHIY",
    "where": "HELD",
-   "pe": 12.412348320822698,
-   "pctile": 0.2,
+   "pe": 12.420684655115242,
+   "pctile": 0.1989,
    "window": "5y",
-   "weeks": 180,
-   "floor": 10.4352,
+   "weeks": 181,
+   "floor": 10.4423,
    "floorDate": "2023-12-15",
-   "p5": 11.3851,
-   "median": 21.4441,
-   "vsFloor": 0.18946913531342924,
+   "p5": 11.3927,
+   "median": 21.405,
+   "vsFloor": 0.18945870690511124,
    "cheapOn": "cash",
    "cash": {
-    "pocf": 9.96463,
-    "pctile": 0.01111,
-    "median": 26.0465,
-    "weeks": 180,
+    "pocf": 9.97132,
+    "pctile": 0.01105,
+    "median": 25.9793,
+    "weeks": 181,
     "window": "5y"
    },
    "ceiling": {
-    "price": 5.386,
+    "price": 5.37799,
     "on": "cash",
-    "multiple": 12.1424,
+    "multiple": 12.1325,
     "earnings": 3.96902,
-    "cash": 5.386
+    "cash": 5.37799
+   },
+   "forward": {
+    "lens": "epv_midcycle",
+    "r": 0.1,
+    "limit": 2.04,
+    "vsLimit": 1.166,
+    "assumes": 0.5384,
+    "assumesIs": "share of the price paying for growth",
+    "evidence": {
+     "rev": 0.103
+    }
+   },
+   "valueTrap": {
+    "why": "117% above its forward limit (epv_midcycle): the price assumes more than the filings show",
+    "vsLimit": 1.166
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "PLTR",
+   "where": "watchlist",
+   "pe": 119.40939597315436,
+   "pctile": 0.02454,
+   "window": "5y",
+   "weeks": 163,
+   "floor": 100.343,
+   "floorDate": "2026-11-20",
+   "p5": 138.27,
+   "median": 255.941,
+   "vsFloor": 0.19001221782440592,
+   "cheapOn": "earnings",
+   "cash": {
+    "pocf": 215.009,
+    "pctile": 0.7012,
+    "median": 172.918,
+    "weeks": 251,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 213.07,
+    "on": "earnings",
+    "multiple": 149,
+    "earnings": 213.07,
+    "cash": 53.3217
+   },
+   "denominatorDrift": {
+    "why": "P/E is in the cheapest decile but P/OCF is at the 70th percentile",
+    "pePctile": 0.02454,
+    "pocfPctile": 0.7012
+   },
+   "forward": {
+    "lens": "pe_growth",
+    "r": 0.1002,
+    "limit": 20.09,
+    "limitOn": "cash",
+    "vsLimit": 7.855,
+    "cash": {
+     "on": "free cash flow",
+     "base": 0.8144,
+     "assumes": 0.4054,
+     "evidence": 0.2357,
+     "credited": 0.1002,
+     "limit": 20.09
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 1.43,
+     "assumes": 0.3231,
+     "evidence": null,
+     "why": "no eps per share three filed years apart",
+     "limit": null
+    }
+   },
+   "valueTrap": {
+    "why": "786% above its forward limit (pe_growth): the price assumes more than the filings show",
+    "vsLimit": 7.855
    }
   },
   {
@@ -1150,21 +1892,21 @@
    "floor": 18.19,
    "floorDate": "2026-06-19",
    "p5": 20.3452,
-   "median": 30.9169,
+   "median": 30.8864,
    "vsFloor": 0.2000428586735239,
    "cheapOn": "earnings",
    "cash": {
     "pocf": 19.3845,
-    "pctile": 0.1549,
-    "median": 26.3048,
-    "weeks": 226,
+    "pctile": 0.1542,
+    "median": 26.2861,
+    "weeks": 227,
     "window": "5y"
    },
    "ceiling": {
-    "price": 240.391,
+    "price": 239.679,
     "on": "earnings",
-    "multiple": 21.8936,
-    "earnings": 240.391,
+    "multiple": 21.8288,
+    "earnings": 239.679,
     "cash": 228.35
    },
    "oneOff": {
@@ -1173,150 +1915,133 @@
     "recurringVsFloor": 0.05692579488830063,
     "epsBasis": "research",
     "floorBasis": "vendor recurring"
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "PRU.L",
-   "where": "watchlist",
-   "pe": 9.052336448598131,
-   "pctile": 0.07143,
-   "window": "5y",
-   "weeks": 140,
-   "floor": 7.45266,
-   "floorDate": "2026-10-23",
-   "p5": 7.96879,
-   "median": 13.2897,
-   "vsFloor": 0.21464503259213918,
-   "cheapOn": "earnings",
-   "cash": {
-    "pocf": 13.3069,
-    "pctile": 0.3212,
-    "median": 25.0823,
-    "weeks": 193,
-    "window": "5y"
    },
-   "ceiling": {
-    "price": 1006.5,
-    "on": "earnings",
-    "multiple": 8.51624,
-    "earnings": 1006.5,
-    "cash": 662.294
-   },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 11.384779938527359,
-    "recurringVsFloor": 0.08297549950319705,
-    "epsBasis": "research",
-    "floorBasis": "vendor recurring"
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1002,
+    "limit": 284.5,
+    "limitOn": "earnings",
+    "vsLimit": -0.1575,
+    "cash": {
+     "on": "free cash flow",
+     "base": 11.29,
+     "assumes": 0.07992,
+     "evidence": 0.1054,
+     "credited": 0.1002,
+     "limit": 278.7
+    },
+    "earnings": {
+     "on": "trailing research EPS",
+     "base": 11.53,
+     "assumes": 0.07714,
+     "evidence": 0.1054,
+     "credited": 0.1002,
+     "limit": 284.5
+    }
    }
   },
   {
    "rule": "6.1 valuation",
    "ticker": "NOW",
    "where": "HELD",
-   "pe": 61.20289855072464,
+   "pe": 60.76258992805755,
    "pctile": 0.03831,
    "window": "5y",
    "weeks": 261,
    "floor": 49.7006,
    "floorDate": "2026-04-10",
-   "p5": 61.0778,
-   "median": 124.361,
-   "vsFloor": 0.2314317845403202,
+   "p5": 60.8036,
+   "median": 123.44,
+   "vsFloor": 0.2225725630688069,
    "cheapOn": "both",
    "cash": {
     "pocf": 16.2389,
     "pctile": 0.003831,
-    "median": 43.6397,
+    "median": 43.6006,
     "weeks": 261,
     "window": "5y"
    },
    "ceiling": {
-    "price": 111.23,
+    "price": 110.379,
     "on": "cash",
-    "multiple": 21.386,
-    "earnings": 97.3915,
-    "cash": 111.23
+    "multiple": 21.2225,
+    "earnings": 96.631,
+    "cash": 110.379
    },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 60.76258992805755,
-    "recurringVsFloor": 0.2225725630688069,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
+   "forward": {
+    "lens": "pe_growth",
+    "r": 0.1002,
+    "limit": 107.9,
+    "limitOn": "cash",
+    "vsLimit": -0.217,
+    "cash": {
+     "on": "free cash flow",
+     "base": 4.372,
+     "assumes": 0.06726,
+     "evidence": 0.2115,
+     "credited": 0.1002,
+     "limit": 107.9
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 1.39,
+     "assumes": 0.2225,
+     "evidence": 0.2115,
+     "credited": 0.1002,
+     "limit": 34.29
+    }
    }
   },
   {
    "rule": "6.1 valuation",
-   "ticker": "034230.KS",
+   "ticker": "PRU.L",
    "where": "watchlist",
-   "pe": 10.812641083521445,
-   "pctile": 0.02073,
+   "pe": 9.137735849056604,
+   "pctile": 0.07092,
    "window": "5y",
-   "weeks": 193,
-   "floor": 8.7194,
-   "floorDate": "2026-08-21",
-   "p5": 9.22787,
-   "median": 19.7561,
-   "vsFloor": 0.24006710135117615,
+   "weeks": 141,
+   "floor": 7.45323,
+   "floorDate": "2026-10-23",
+   "p5": 7.96941,
+   "median": 13.1729,
+   "vsFloor": 0.226010179352657,
    "cheapOn": "earnings",
    "cash": {
-    "pocf": 3.80213,
-    "pctile": 0.2124,
-    "median": 6.27471,
-    "weeks": 193,
+    "pocf": 13.3079,
+    "pctile": 0.3196,
+    "median": 25.0842,
+    "weeks": 194,
     "window": "5y"
    },
    "ceiling": {
-    "price": 11770,
+    "price": 981.2,
     "on": "earnings",
-    "multiple": 11.0829,
-    "earnings": 11770,
-    "cash": 8397.6
+    "multiple": 8.30281,
+    "earnings": 981.2,
+    "cash": 662.294
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 10.778214056681255,
-    "recurringVsFloor": 0.2400667833321739,
-    "epsBasis": "vendor",
+    "recurringPe": 11.385649802520218,
+    "recurringVsFloor": 0.08297583085427207,
+    "epsBasis": "research",
     "floorBasis": "vendor recurring"
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "BBW",
-   "where": "watchlist",
-   "pe": 5.226775956284152,
-   "pctile": 0.02682,
-   "window": "5y",
-   "weeks": 261,
-   "floor": 4.20513,
-   "floorDate": "2022-09-23",
-   "p5": 5.0538,
-   "median": 7.96275,
-   "vsFloor": 0.24295228834403515,
-   "cheapOn": "both",
-   "cash": {
-    "pocf": 3.84748,
-    "pctile": 0,
-    "median": 7.75531,
-    "weeks": 261,
-    "window": "5y"
    },
-   "ceiling": {
-    "price": 28.44,
-    "on": "cash",
-    "multiple": 5.71994,
-    "earnings": 24.44,
-    "cash": 28.44
+   "forward": {
+    "lens": "pb_roe",
+    "r": 0.1002,
+    "limit": 947.3,
+    "vsLimit": 0.02251,
+    "assumes": 0.1438,
+    "assumesIs": "return on equity",
+    "evidence": {
+     "roe": 0.1413,
+     "years": 3
+    }
    },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 5.281612368856985,
-    "recurringVsFloor": 0.10160045570164611,
-    "epsBasis": "own",
-    "floorBasis": "vendor recurring"
+   "valueTrap": {
+    "why": "2% above its forward limit (pb_roe): the price assumes more than the filings show",
+    "vsLimit": 0.02251
    }
   },
   {
@@ -1324,9 +2049,9 @@
    "ticker": "RHM.DE",
    "where": "watchlist",
    "pe": 28.156228008444756,
-   "pctile": 0.4663,
+   "pctile": 0.4639,
    "window": "5y",
-   "weeks": 193,
+   "weeks": 194,
    "floor": 22.6452,
    "floorDate": "2023-10-06",
    "p5": 24.1562,
@@ -1335,17 +2060,91 @@
    "cheapOn": "cash",
    "cash": {
     "pocf": 16.0636,
-    "pctile": 0.01554,
+    "pctile": 0.01546,
     "median": 43.2544,
-    "weeks": 193,
+    "weeks": 194,
     "window": "5y"
    },
    "ceiling": {
-    "price": 1140,
+    "price": 1120,
     "on": "cash",
-    "multiple": 22.8849,
+    "multiple": 22.4834,
     "earnings": 381.918,
-    "cash": 1140
+    "cash": 1120
+   },
+   "forward": {
+    "lens": "pe_growth",
+    "r": 0.1,
+    "limit": 1090,
+    "limitOn": "earnings",
+    "vsLimit": -0.2661,
+    "cash": {
+     "on": "free cash flow",
+     "base": 30.82,
+     "assumes": 0.1066,
+     "evidence": null,
+     "why": "no fcf per share three filed years apart",
+     "limit": null
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 44.12,
+     "assumes": 0.05834,
+     "evidence": 0.1351,
+     "credited": 0.1,
+     "limit": 1090
+    }
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "034230.KS",
+   "where": "watchlist",
+   "pe": 10.857787810383748,
+   "pctile": 0.03608,
+   "window": "5y",
+   "weeks": 194,
+   "floor": 8.7194,
+   "floorDate": "2026-08-21",
+   "p5": 9.13371,
+   "median": 19.7561,
+   "vsFloor": 0.24524483455097235,
+   "cheapOn": "earnings",
+   "cash": {
+    "pocf": 3.81801,
+    "pctile": 0.2268,
+    "median": 6.27471,
+    "weeks": 194,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 11300,
+    "on": "earnings",
+    "multiple": 10.6403,
+    "earnings": 11300,
+    "cash": 8397.6
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 10.823217038128776,
+    "recurringVsFloor": 0.2452445152041245,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "epv_midcycle",
+    "r": 0.1,
+    "limit": 7180,
+    "vsLimit": 0.3398,
+    "assumes": 0.2536,
+    "assumesIs": "share of the price paying for growth",
+    "evidence": {
+     "rev": 0.3342
+    }
+   },
+   "valueTrap": {
+    "why": "34% above its forward limit (epv_midcycle): the price assumes more than the filings show",
+    "vsLimit": 0.3398
    }
   },
   {
@@ -1353,28 +2152,28 @@
    "ticker": "ARM",
    "where": "watchlist",
    "pe": 185.50574712643677,
-   "pctile": 0.2273,
+   "pctile": 0.2256,
    "window": "5y",
-   "weeks": 132,
+   "weeks": 133,
    "floor": 141.482,
    "floorDate": "2026-01-30",
    "p5": 154.064,
-   "median": 314.341,
+   "median": 313.271,
    "vsFloor": 0.31116147019717544,
    "cheapOn": "cash",
    "cash": {
     "pocf": 112.627,
-    "pctile": 0.05303,
-    "median": 185.825,
-    "weeks": 132,
+    "pctile": 0.05263,
+    "median": 184.785,
+    "weeks": 133,
     "window": "5y"
    },
    "ceiling": {
-    "price": 171.55,
+    "price": 168.506,
     "on": "cash",
-    "multiple": 119.717,
+    "multiple": 117.593,
     "earnings": 145.473,
-    "cash": 171.55
+    "cash": 168.506
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
@@ -1382,6 +2181,94 @@
     "recurringVsFloor": 0.7359583672476071,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "pe_growth",
+    "r": 0.1002,
+    "limit": 22.71,
+    "limitOn": "cash",
+    "vsLimit": 6.106,
+    "cash": {
+     "on": "free cash flow",
+     "base": 0.9205,
+     "assumes": 0.3728,
+     "evidence": 0.1185,
+     "credited": 0.1002,
+     "limit": 22.71
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 0.8035,
+     "assumes": 0.3929,
+     "evidence": 0.154,
+     "credited": 0.1002,
+     "limit": 19.82
+    }
+   },
+   "valueTrap": {
+    "why": "611% above its forward limit (pe_growth): the price assumes more than the filings show",
+    "vsLimit": 6.106
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "ASIANPAINT.NS",
+   "where": "watchlist",
+   "pe": 50.5786761791518,
+   "pctile": 0.3315,
+   "window": "5y",
+   "weeks": 181,
+   "floor": 38.2776,
+   "floorDate": "2025-02-28",
+   "p5": 39.8624,
+   "median": 62.7799,
+   "vsFloor": 0.32136487604112585,
+   "cheapOn": "cash",
+   "cash": {
+    "pocf": 34.58,
+    "pctile": 0.07182,
+    "median": 52.5419,
+    "weeks": 181,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 2608.3,
+    "on": "cash",
+    "multiple": 35.2835,
+    "earnings": 1850.43,
+    "cash": 2608.3
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 49.4180474043036,
+    "recurringVsFloor": 0.24989370689071233,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 748.4,
+    "limitOn": "cash",
+    "vsLimit": 2.41,
+    "cash": {
+     "on": "free cash flow",
+     "base": 58.41,
+     "assumes": 0.1769,
+     "evidence": 0.0111,
+     "limit": 748.4
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 51.65,
+     "assumes": 0.1936,
+     "evidence": 0.0111,
+     "limit": 661.7
+    }
+   },
+   "valueTrap": {
+    "why": "241% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 2.41
    }
   },
   {
@@ -1389,35 +2276,58 @@
    "ticker": "XIACY",
    "where": "HELD",
    "pe": 15.736634639073664,
-   "pctile": 0.01653,
+   "pctile": 0.01639,
    "window": "5y",
-   "weeks": 121,
-   "floor": 11.8252,
+   "weeks": 122,
+   "floor": 11.819,
    "floorDate": "2026-06-26",
-   "p5": 14.1252,
-   "median": 36.4947,
-   "vsFloor": 0.33077111922620017,
+   "p5": 14.058,
+   "median": 36.4756,
+   "vsFloor": 0.3314692138991169,
    "cheapOn": "earnings",
    "cash": {
-    "pocf": 15.9875,
-    "pctile": 0.1488,
-    "median": 20.4785,
-    "weeks": 121,
+    "pocf": 15.9791,
+    "pctile": 0.1475,
+    "median": 20.4677,
+    "weeks": 122,
     "window": "5y"
    },
    "ceiling": {
-    "price": 16.87,
+    "price": 16.86,
     "on": "earnings",
-    "multiple": 14.4245,
-    "earnings": 16.87,
+    "multiple": 14.4084,
+    "earnings": 16.86,
     "cash": 14.4173
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
     "recurringPe": 21.48735077644605,
-    "recurringVsFloor": 0.3307745193352152,
+    "recurringVsFloor": 0.3314754477906834,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "pe_growth",
+    "r": 0.1,
+    "limit": 17.63,
+    "limitOn": "earnings",
+    "vsLimit": -0.1306,
+    "cash": {
+     "on": "free cash flow",
+     "base": 0.6006,
+     "assumes": 0.1043,
+     "evidence": null,
+     "why": "no fcf per share three filed years apart",
+     "limit": null
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 0.7134,
+     "assumes": 0.08118,
+     "evidence": 0.1481,
+     "credited": 0.1,
+     "limit": 17.63
+    }
    }
   },
   {
@@ -1425,27 +2335,27 @@
    "ticker": "AMSC",
    "where": "watchlist",
    "pe": 8.476510067114095,
-   "pctile": 0.0625,
+   "pctile": 0.06186,
    "window": "5y",
-   "weeks": 96,
+   "weeks": 97,
    "floor": 6.36304,
    "floorDate": "2026-11-20",
    "p5": 8.15584,
-   "median": 80.7105,
+   "median": 80.6579,
    "vsFloor": 0.3321478518309009,
    "cheapOn": "earnings",
    "cash": {
     "pocf": 47.8746,
-    "pctile": 0.1288,
-    "median": 81.4463,
-    "weeks": 132,
+    "pctile": 0.1278,
+    "median": 80.4071,
+    "weeks": 133,
     "window": "5y"
    },
    "ceiling": {
-    "price": 29.0323,
+    "price": 28.5479,
     "on": "earnings",
-    "multiple": 9.58163,
-    "earnings": 29.0323,
+    "multiple": 9.42177,
+    "earnings": 28.5479,
     "cash": 25.0261
    },
    "oneOff": {
@@ -1454,63 +2364,42 @@
     "recurringVsFloor": 0.4192367446149958,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "ASIANPAINT.NS",
-   "where": "watchlist",
-   "pe": 51.05628220372573,
-   "pctile": 0.3389,
-   "window": "5y",
-   "weeks": 180,
-   "floor": 38.2776,
-   "floorDate": "2025-02-28",
-   "p5": 39.8624,
-   "median": 63.3839,
-   "vsFloor": 0.33384230473503385,
-   "cheapOn": "cash",
-   "cash": {
-    "pocf": 34.8506,
-    "pctile": 0.07778,
-    "median": 52.6264,
-    "weeks": 180,
-    "window": "5y"
    },
-   "ceiling": {
-    "price": 2608.69,
-    "on": "cash",
-    "multiple": 35.2889,
-    "earnings": 1850.43,
-    "cash": 2608.69
+   "forward": {
+    "lens": "epv_midcycle",
+    "r": 0.1002,
+    "limit": 3.942,
+    "vsLimit": 5.408,
+    "assumes": 0.8439,
+    "assumesIs": "share of the price paying for growth",
+    "evidence": {
+     "rev": 0.214
+    }
    },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 49.884693804446115,
-    "recurringVsFloor": 0.2616962452247247,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
+   "valueTrap": {
+    "why": "541% above its forward limit (epv_midcycle): the price assumes more than the filings show",
+    "vsLimit": 5.408
    }
   },
   {
    "rule": "6.1 valuation",
    "ticker": "KWS.DE",
    "where": "watchlist",
-   "pe": 16.075949367088608,
-   "pctile": 0.05936,
+   "pe": 15.994962216624684,
+   "pctile": 0.05909,
    "window": "5y",
-   "weeks": 219,
+   "weeks": 220,
    "floor": 11.9891,
    "floorDate": "2024-02-23",
-   "p5": 12.8863,
+   "p5": 12.9123,
    "median": 16.5343,
-   "vsFloor": 0.34088041363310073,
+   "vsFloor": 0.33412534857701437,
    "cheapOn": "earnings",
    "cash": {
     "pocf": 12.152,
-    "pctile": 0.2511,
+    "pctile": 0.25,
     "median": 13.7604,
-    "weeks": 219,
+    "weeks": 220,
     "window": "5y"
    },
    "ceiling": {
@@ -1518,50 +2407,90 @@
     "on": "earnings",
     "multiple": 13.4715,
     "earnings": 65.606,
-    "cash": 59.0811
+    "cash": 59.3088
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 19.156105669302267,
-    "recurringVsFloor": 0.8300030254019246,
+    "recurringPe": 19.059625110680894,
+    "recurringVsFloor": 0.8207861356427228,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 42.99,
+    "limitOn": "earnings",
+    "vsLimit": 0.4772,
+    "cash": {
+     "on": "free cash flow",
+     "base": 1.911,
+     "assumes": 0.1399,
+     "evidence": 0.02692,
+     "limit": 27.49
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 3.332,
+     "assumes": 0.06503,
+     "evidence": 0.01207,
+     "limit": 42.99
+    }
+   },
+   "valueTrap": {
+    "why": "48% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 0.4772
    }
   },
   {
    "rule": "6.1 valuation",
    "ticker": "2681.T",
    "where": "watchlist",
-   "pe": 7.481730657696323,
-   "pctile": 0.3,
+   "pe": 7.504929822526389,
+   "pctile": 0.3039,
    "window": "5y",
-   "weeks": 180,
+   "weeks": 181,
    "floor": 5.19209,
    "floorDate": "2024-11-08",
    "p5": 5.6744,
-   "median": 13.3855,
-   "vsFloor": 0.4409863191308938,
+   "median": 13.3224,
+   "vsFloor": 0.4454544937638578,
    "cheapOn": "cash",
    "cash": {
-    "pocf": 3.95784,
-    "pctile": 0.01111,
-    "median": 8.35262,
-    "weeks": 180,
+    "pocf": 3.96807,
+    "pctile": 0.01657,
+    "median": 8.31285,
+    "weeks": 181,
     "window": "5y"
    },
    "ceiling": {
-    "price": 2357,
+    "price": 2352,
     "on": "cash",
-    "multiple": 4.821,
+    "multiple": 4.81077,
     "earnings": 1275.19,
-    "cash": 2357
+    "cash": 2352
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 6.045363659085229,
-    "recurringVsFloor": 0.26189305115217354,
+    "recurringPe": 6.064108972756811,
+    "recurringVsFloor": 0.26580589782241293,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "epv_midcycle",
+    "r": 0.1,
+    "limit": 1856,
+    "vsLimit": 0.04584,
+    "assumes": 0.04383,
+    "assumesIs": "share of the price paying for growth",
+    "evidence": {
+     "rev": 0.1035
+    }
+   },
+   "valueTrap": {
+    "why": "5% above its forward limit (epv_midcycle): the price assumes more than the filings show",
+    "vsLimit": 0.04584
    }
   },
   {
@@ -1569,28 +2498,28 @@
    "ticker": "GWRE",
    "where": "watchlist",
    "pe": 82.79166666666667,
-   "pctile": 0.25,
+   "pctile": 0.2473,
    "window": "5y",
-   "weeks": 92,
+   "weeks": 93,
    "floor": 53.371,
    "floorDate": "2026-04-10",
    "p5": 63.1493,
-   "median": 150.972,
+   "median": 149.991,
    "vsFloor": 0.5512481809721883,
    "cheapOn": "cash",
    "cash": {
     "pocf": 30.4971,
-    "pctile": 0.005952,
-    "median": 83.5211,
-    "weeks": 168,
+    "pctile": 0.005917,
+    "median": 83.2548,
+    "weeks": 169,
     "window": "5y"
    },
    "ceiling": {
-    "price": 167.32,
+    "price": 166.045,
     "on": "cash",
-    "multiple": 36.6868,
+    "multiple": 36.4074,
     "earnings": 110.637,
-    "cash": 167.32
+    "cash": 166.045
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
@@ -1598,42 +2527,80 @@
     "recurringVsFloor": 0.04093647911337284,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "pe_growth",
+    "r": 0.1002,
+    "limit": 109,
+    "limitOn": "cash",
+    "vsLimit": 0.2755,
+    "cash": {
+     "on": "free cash flow",
+     "base": 4.42,
+     "assumes": 0.133,
+     "evidence": 0.1618,
+     "credited": 0.1002,
+     "limit": 109
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 1.63,
+     "assumes": 0.2696,
+     "evidence": null,
+     "why": "no eps per share three filed years apart",
+     "limit": null
+    }
+   },
+   "valueTrap": {
+    "why": "28% above its forward limit (pe_growth): the price assumes more than the filings show",
+    "vsLimit": 0.2755
    }
   },
   {
    "rule": "6.1 valuation",
    "ticker": "1378.HK",
    "where": "watchlist",
-   "pe": 5.51006711409396,
-   "pctile": 0.3306,
+   "pe": 5.493548387096775,
+   "pctile": 0.3618,
    "window": "5y",
-   "weeks": 245,
-   "floor": 2.89406,
+   "weeks": 246,
+   "floor": 2.89277,
    "floorDate": "2022-10-28",
-   "p5": 3.62504,
-   "median": 7.01233,
-   "vsFloor": 0.9039229021146624,
+   "p5": 3.62341,
+   "median": 7.00918,
+   "vsFloor": 0.8990615870244696,
    "cheapOn": "cash",
    "cash": {
-    "pocf": 3.40315,
-    "pctile": 0.03627,
-    "median": 5.56041,
-    "weeks": 193,
+    "pocf": 3.53214,
+    "pctile": 0.08247,
+    "median": 5.55792,
+    "weeks": 194,
     "window": "5y"
    },
    "ceiling": {
-    "price": 17.3894,
+    "price": 17.372,
     "on": "cash",
-    "multiple": 3.60409,
+    "multiple": 3.59887,
     "earnings": 11.1974,
-    "cash": 17.3894
+    "cash": 17.372
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 4.758923706511785,
-    "recurringVsFloor": 0.15418491665719625,
+    "recurringPe": 4.744657732705542,
+    "recurringVsFloor": 0.15123872825786266,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "epv_midcycle",
+    "r": 0.1,
+    "limit": 18.3,
+    "vsLimit": -0.0692,
+    "assumes": -0.07434,
+    "assumesIs": "share of the price paying for growth",
+    "evidence": {
+     "rev": 0.06482
+    }
    }
   },
   {
@@ -1641,28 +2608,28 @@
    "ticker": "IBKR",
    "where": "watchlist",
    "pe": 28.641221374045802,
-   "pctile": 0.6475,
+   "pctile": 0.6437,
    "window": "5y",
    "weeks": 261,
    "floor": 14.2073,
    "floorDate": "2023-12-01",
    "p5": 16.332,
-   "median": 23.9905,
+   "median": 24.2559,
    "vsFloor": 1.0159510515049166,
    "cheapOn": "cash",
    "cash": {
     "pocf": 2.10366,
-    "pctile": 0.05556,
-    "median": 2.62433,
-    "weeks": 198,
+    "pctile": 0.05528,
+    "median": 2.62005,
+    "weeks": 199,
     "window": "5y"
    },
    "ceiling": {
-    "price": 76.6989,
+    "price": 76.6941,
     "on": "cash",
-    "multiple": 2.15017,
+    "multiple": 2.15003,
     "earnings": 47.27,
-    "cash": 76.6989
+    "cash": 76.6941
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
@@ -1670,6 +2637,76 @@
     "recurringVsFloor": 0.7167783876064606,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1002,
+    "limit": 61.57,
+    "limitOn": "earnings",
+    "vsLimit": 0.2188,
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 2.495,
+     "assumes": 0.1268,
+     "evidence": 0.2392,
+     "credited": 0.1002,
+     "limit": 61.57
+    }
+   },
+   "valueTrap": {
+    "why": "22% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 0.2188
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "7011.T",
+   "where": "watchlist",
+   "pe": 25.39414889132451,
+   "pctile": 0.674,
+   "window": "5y",
+   "weeks": 181,
+   "floor": 12.0632,
+   "floorDate": "2023-07-14",
+   "p5": 14.692,
+   "median": 26.9385,
+   "vsFloor": 1.1050922550670226,
+   "cheapOn": "cash",
+   "cash": {
+    "pocf": 14.105,
+    "pctile": 0.06077,
+    "median": 19.4547,
+    "weeks": 181,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 3211,
+    "on": "cash",
+    "multiple": 15.0319,
+    "earnings": 1567.31,
+    "cash": 3211
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 27.20449434142905,
+    "recurringVsFloor": 1.2551639980626246,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "epv_midcycle",
+    "r": 0.1,
+    "limit": 756.4,
+    "vsLimit": 2.982,
+    "assumes": 0.7489,
+    "assumesIs": "share of the price paying for growth",
+    "evidence": {
+     "rev": 0.1197
+    }
+   },
+   "valueTrap": {
+    "why": "298% above its forward limit (epv_midcycle): the price assumes more than the filings show",
+    "vsLimit": 2.982
    }
   },
   {
@@ -1677,28 +2714,28 @@
    "ticker": "METSO.HE",
    "where": "watchlist",
    "pe": 26.189655172413794,
-   "pctile": 0.6788,
+   "pctile": 0.6753,
    "window": "5y",
-   "weeks": 193,
+   "weeks": 194,
    "floor": 12.3786,
    "floorDate": "2024-11-22",
    "p5": 13.3592,
-   "median": 27.9706,
+   "median": 28.0462,
    "vsFloor": 1.115720289242224,
    "cheapOn": "cash",
    "cash": {
     "pocf": 16.173,
-    "pctile": 0.04145,
+    "pctile": 0.04124,
     "median": 29.0169,
-    "weeks": 193,
+    "weeks": 194,
     "window": "5y"
    },
    "ceiling": {
-    "price": 16.44,
+    "price": 16.4099,
     "on": "cash",
-    "multiple": 17.5039,
+    "multiple": 17.4719,
     "earnings": 7.14036,
-    "cash": 16.44
+    "cash": 16.4099
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
@@ -1706,42 +2743,21 @@
     "recurringVsFloor": 1.0671327369256494,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "7011.T",
-   "where": "watchlist",
-   "pe": 25.604923699519432,
-   "pctile": 0.7,
-   "window": "5y",
-   "weeks": 180,
-   "floor": 12.0632,
-   "floorDate": "2023-07-14",
-   "p5": 14.692,
-   "median": 26.9385,
-   "vsFloor": 1.1225648003448034,
-   "cheapOn": "cash",
-   "cash": {
-    "pocf": 14.2173,
-    "pctile": 0.06111,
-    "median": 19.4605,
-    "weeks": 180,
-    "window": "5y"
    },
-   "ceiling": {
-    "price": 3261.05,
-    "on": "cash",
-    "multiple": 15.2662,
-    "earnings": 1567.31,
-    "cash": 3261.05
+   "forward": {
+    "lens": "epv_midcycle",
+    "r": 0.1,
+    "limit": 4.825,
+    "vsLimit": 2.148,
+    "assumes": 0.6824,
+    "assumesIs": "share of the price paying for growth",
+    "evidence": {
+     "rev": 0.02052
+    }
    },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 27.430295257277564,
-    "recurringVsFloor": 1.273882158737115,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
+   "valueTrap": {
+    "why": "215% above its forward limit (epv_midcycle): the price assumes more than the filings show",
+    "vsLimit": 2.148
    }
   },
   {
@@ -1749,9 +2765,9 @@
    "ticker": "CTPNV.AS",
    "where": "watchlist",
    "pe": 11.963963963963963,
-   "pctile": 0.05699,
+   "pctile": 0.0567,
    "window": "5y",
-   "weeks": 193,
+   "weeks": 194,
    "floor": 5.38938,
    "floorDate": "2026-11-20",
    "p5": 5.84071,
@@ -1760,17 +2776,17 @@
    "cheapOn": "both",
    "cash": {
     "pocf": 16.6103,
-    "pctile": 0.05699,
+    "pctile": 0.0567,
     "median": 23.8134,
-    "weeks": 193,
+    "weeks": 194,
     "window": "5y"
    },
    "ceiling": {
-    "price": 15.46,
+    "price": 15.4399,
     "on": "cash",
-    "multiple": 19.337,
-    "earnings": 15.0655,
-    "cash": 15.46
+    "multiple": 19.312,
+    "earnings": 15.0455,
+    "cash": 15.4399
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
@@ -1778,58 +2794,71 @@
     "recurringVsFloor": 1.2199197668340034,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "pb_roe",
+    "r": 0.1,
+    "limit": 28.16,
+    "vsLimit": -0.5285,
+    "assumes": 0.08258,
+    "assumesIs": "return on equity",
+    "evidence": {
+     "roe": 0.1415,
+     "years": 3
+    }
    }
   },
   {
    "rule": "6.1 valuation",
    "ticker": "9961.HK",
    "where": "HELD",
-   "pe": 20.051813471502594,
-   "pctile": 0.02591,
+   "pe": 20.945595854922278,
+   "pctile": 0.0567,
    "window": "5y",
-   "weeks": 193,
-   "floor": 5.40008,
+   "weeks": 194,
+   "floor": 5.39766,
    "floorDate": "2026-10-02",
-   "p5": 5.62865,
-   "median": 22.4198,
-   "vsFloor": 2.713243780000036,
+   "p5": 5.62613,
+   "median": 22.4098,
+   "vsFloor": 2.8804955952991254,
    "cheapOn": "earnings",
    "cash": {
-    "pocf": 12.8014,
-    "pctile": 0.2021,
-    "median": 14.8339,
-    "weeks": 193,
+    "pocf": 13.3825,
+    "pctile": 0.2577,
+    "median": 14.8272,
+    "weeks": 194,
     "window": "5y"
    },
    "ceiling": {
-    "price": 350.399,
+    "price": 349.2,
     "on": "earnings",
-    "multiple": 6.25723,
-    "earnings": 350.399,
+    "multiple": 6.23301,
+    "earnings": 349.2,
     "cash": 260.735
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 1002,
+    "limitOn": "earnings",
+    "vsLimit": -0.6773,
+    "cash": {
+     "on": "free cash flow",
+     "base": 22.85,
+     "assumes": 0.02468,
+     "evidence": 0.4298,
+     "credited": 0.1,
+     "limit": 564.8
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 40.55,
+     "assumes": -0.05514,
+     "evidence": 0.4298,
+     "credited": 0.1,
+     "limit": 1002
+    }
    }
-  },
-  {
-   "rule": "6.2 drawdown",
-   "ticker": "NVDA",
-   "where": "HELD",
-   "hits": [
-    {
-     "window": "1m",
-     "move": -0.2563
-    }
-   ]
-  },
-  {
-   "rule": "6.2 drawdown",
-   "ticker": "BYDDY",
-   "where": "HELD",
-   "hits": [
-    {
-     "window": "1m",
-     "move": -0.2656
-    }
-   ]
   },
   {
    "rule": "6.2 drawdown",
@@ -1838,7 +2867,7 @@
    "hits": [
     {
      "window": "1m",
-     "move": -0.3224
+     "move": -0.329
     }
    ]
   },
@@ -1864,7 +2893,7 @@
     },
     {
      "window": "1m",
-     "move": -0.3575
+     "move": -0.349
     }
    ]
   },
@@ -1879,7 +2908,7 @@
     },
     {
      "window": "1m",
-     "move": -0.358
+     "move": -0.3491
     }
    ]
   },
@@ -1894,18 +2923,7 @@
     },
     {
      "window": "1m",
-     "move": -0.3559
-    }
-   ]
-  },
-  {
-   "rule": "6.2 drawdown",
-   "ticker": "034230.KS",
-   "where": "watchlist",
-   "hits": [
-    {
-     "window": "7d",
-     "move": -0.1582
+     "move": -0.3948
     }
    ]
   },
@@ -2392,7 +3410,7 @@
    "ticker": "GME",
    "state": "obsolete",
    "written": "2026-08-28",
-   "days": 100,
+   "days": 101,
    "supersededBy": null,
    "phase": "pre-live",
    "counts": false,
@@ -2408,7 +3426,7 @@
    "ticker": "EUZ.DE",
    "state": "expired",
    "written": "2026-09-20",
-   "days": 77,
+   "days": 78,
    "supersededBy": "2026-11-20-1825-EUZ.DE",
    "phase": "live",
    "counts": false,
@@ -2424,7 +3442,7 @@
    "ticker": "EUZ.DE",
    "state": "expired",
    "written": "2026-09-19",
-   "days": 78,
+   "days": 79,
    "supersededBy": "2026-11-20-1825-EUZ.DE",
    "phase": "live",
    "counts": false,
@@ -2440,7 +3458,7 @@
    "ticker": "EUZ.DE",
    "state": "expired",
    "written": "2026-09-17",
-   "days": 80,
+   "days": 81,
    "supersededBy": "2026-11-20-1825-EUZ.DE",
    "phase": "live",
    "counts": false,
@@ -2456,7 +3474,7 @@
    "ticker": "YUMC",
    "state": "rejected",
    "written": "2026-09-27",
-   "days": 70,
+   "days": 71,
    "supersededBy": "2026-09-29-0834-YUMC",
    "phase": "live",
    "counts": false,
@@ -2472,7 +3490,7 @@
    "ticker": "YUMC",
    "state": "rejected",
    "written": "2026-09-26",
-   "days": 71,
+   "days": 72,
    "supersededBy": "2026-09-29-0834-YUMC",
    "phase": "live",
    "counts": false,
@@ -2488,7 +3506,7 @@
    "ticker": "YUMC",
    "state": "rejected",
    "written": "2026-09-25",
-   "days": 72,
+   "days": 73,
    "supersededBy": "2026-09-29-0834-YUMC",
    "phase": "live",
    "counts": false,
@@ -2504,7 +3522,7 @@
    "ticker": "TW",
    "state": "expired",
    "written": "2026-09-13",
-   "days": 84,
+   "days": 85,
    "supersededBy": "2026-09-16-2049-TW",
    "phase": "live",
    "counts": false,
@@ -2520,7 +3538,7 @@
    "ticker": "TW",
    "state": "expired",
    "written": "2026-09-13",
-   "days": 84,
+   "days": 85,
    "supersededBy": "2026-09-16-2049-TW",
    "phase": "live",
    "counts": false,
@@ -2536,7 +3554,7 @@
    "ticker": "TW",
    "state": "expired",
    "written": "2026-09-11",
-   "days": 86,
+   "days": 87,
    "supersededBy": "2026-09-16-2049-TW",
    "phase": "live",
    "counts": false,
@@ -2552,7 +3570,7 @@
    "ticker": "TW",
    "state": "expired",
    "written": "2026-09-11",
-   "days": 86,
+   "days": 87,
    "supersededBy": "2026-09-16-2049-TW",
    "phase": "live",
    "counts": false,
@@ -2568,7 +3586,7 @@
    "ticker": "TW",
    "state": "expired",
    "written": "2026-09-11",
-   "days": 86,
+   "days": 87,
    "supersededBy": "2026-09-16-2049-TW",
    "phase": "live",
    "counts": false,
@@ -2584,7 +3602,7 @@
    "ticker": "YUMC",
    "state": "rejected",
    "written": "2026-09-29",
-   "days": 68,
+   "days": 69,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -2600,7 +3618,7 @@
    "ticker": "EUZ.DE",
    "state": "accepted",
    "written": "2026-09-21",
-   "days": 76,
+   "days": 77,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -2616,7 +3634,7 @@
    "ticker": "EUZ.DE",
    "state": "expired",
    "written": "2026-09-14",
-   "days": 83,
+   "days": 84,
    "supersededBy": "2026-11-20-1825-EUZ.DE",
    "phase": "live",
    "counts": false,
@@ -2632,7 +3650,7 @@
    "ticker": "YUMC",
    "state": "rejected",
    "written": "2026-09-23",
-   "days": 74,
+   "days": 75,
    "supersededBy": "2026-09-29-0834-YUMC",
    "phase": "live",
    "counts": false,
@@ -2648,7 +3666,7 @@
    "ticker": "YUMC",
    "state": "rejected",
    "written": "2026-09-23",
-   "days": 74,
+   "days": 75,
    "supersededBy": "2026-09-29-0834-YUMC",
    "phase": "live",
    "counts": false,
@@ -2664,7 +3682,7 @@
    "ticker": "TW",
    "state": "accepted",
    "written": "2026-09-14",
-   "days": 83,
+   "days": 84,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -2680,7 +3698,7 @@
    "ticker": "YUMC",
    "state": "rejected",
    "written": "2026-09-24",
-   "days": 73,
+   "days": 74,
    "supersededBy": "2026-09-29-0834-YUMC",
    "phase": "live",
    "counts": false,
@@ -2696,7 +3714,7 @@
    "ticker": "YUMC",
    "state": "rejected",
    "written": "2026-09-28",
-   "days": 69,
+   "days": 70,
    "supersededBy": "2026-09-29-0834-YUMC",
    "phase": "live",
    "counts": false,
@@ -2712,7 +3730,7 @@
    "ticker": "TW",
    "state": "expired",
    "written": "2026-09-16",
-   "days": 81,
+   "days": 82,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -2728,7 +3746,7 @@
    "ticker": "YUMC",
    "state": "rejected",
    "written": "2026-09-19",
-   "days": 78,
+   "days": 79,
    "supersededBy": "2026-09-29-0834-YUMC",
    "phase": "live",
    "counts": false,
@@ -2744,7 +3762,7 @@
    "ticker": "TW",
    "state": "expired",
    "written": "2026-09-10",
-   "days": 87,
+   "days": 88,
    "supersededBy": "2026-09-16-2049-TW",
    "phase": "live",
    "counts": false,
@@ -2760,7 +3778,7 @@
    "ticker": "TW",
    "state": "expired",
    "written": "2026-09-10",
-   "days": 87,
+   "days": 88,
    "supersededBy": "2026-09-16-2049-TW",
    "phase": "live",
    "counts": false,
@@ -2776,7 +3794,7 @@
    "ticker": "EUZ.DE",
    "state": "expired",
    "written": "2026-09-22",
-   "days": 75,
+   "days": 76,
    "supersededBy": "2026-11-20-1825-EUZ.DE",
    "phase": "live",
    "counts": false,
@@ -2792,7 +3810,7 @@
    "ticker": "TW",
    "state": "expired",
    "written": "2026-09-09",
-   "days": 88,
+   "days": 89,
    "supersededBy": "2026-09-16-2049-TW",
    "phase": "live",
    "counts": false,
@@ -2808,7 +3826,7 @@
    "ticker": "YUMC",
    "state": "rejected",
    "written": "2026-09-17",
-   "days": 80,
+   "days": 81,
    "supersededBy": "2026-09-29-0834-YUMC",
    "phase": "live",
    "counts": false,
@@ -2824,7 +3842,7 @@
    "ticker": "YUMC",
    "state": "rejected",
    "written": "2026-09-16",
-   "days": 81,
+   "days": 82,
    "supersededBy": "2026-09-29-0834-YUMC",
    "phase": "live",
    "counts": false,
@@ -2840,7 +3858,7 @@
    "ticker": "YUMC",
    "state": "rejected",
    "written": "2026-09-21",
-   "days": 76,
+   "days": 77,
    "supersededBy": "2026-09-29-0834-YUMC",
    "phase": "live",
    "counts": false,
@@ -2856,7 +3874,7 @@
    "ticker": "YUMC",
    "state": "rejected",
    "written": "2026-09-22",
-   "days": 75,
+   "days": 76,
    "supersededBy": "2026-09-29-0834-YUMC",
    "phase": "live",
    "counts": false,
@@ -2872,7 +3890,7 @@
    "ticker": "TW",
    "state": "expired",
    "written": "2026-09-14",
-   "days": 83,
+   "days": 84,
    "supersededBy": "2026-09-16-2049-TW",
    "phase": "live",
    "counts": false,
@@ -2888,7 +3906,7 @@
    "ticker": "TW",
    "state": "expired",
    "written": "2026-09-14",
-   "days": 83,
+   "days": 84,
    "supersededBy": "2026-09-16-2049-TW",
    "phase": "live",
    "counts": false,
@@ -2904,7 +3922,7 @@
    "ticker": "REL.L",
    "state": "expired",
    "written": "2026-09-07",
-   "days": 90,
+   "days": 91,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -2920,7 +3938,7 @@
    "ticker": "REL.L",
    "state": "expired",
    "written": "2026-09-07",
-   "days": 90,
+   "days": 91,
    "supersededBy": "2026-09-07-2038-REL.L",
    "phase": "live",
    "counts": false,
@@ -2936,7 +3954,7 @@
    "ticker": "REL.L",
    "state": "expired",
    "written": "2026-09-07",
-   "days": 90,
+   "days": 91,
    "supersededBy": "2026-09-07-2038-REL.L",
    "phase": "live",
    "counts": false,
@@ -2952,7 +3970,7 @@
    "ticker": "BVI.PA",
    "state": "accepted",
    "written": "2026-10-07",
-   "days": 60,
+   "days": 61,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -2968,7 +3986,7 @@
    "ticker": "BVI.PA",
    "state": "accepted",
    "written": "2026-10-08",
-   "days": 59,
+   "days": 60,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -2984,7 +4002,7 @@
    "ticker": "BVI.PA",
    "state": "expired",
    "written": "2026-10-07",
-   "days": 60,
+   "days": 61,
    "supersededBy": "2026-10-08-0459-BVI.PA",
    "phase": "live",
    "counts": false,
@@ -3000,7 +4018,7 @@
    "ticker": "BVI.PA",
    "state": "expired",
    "written": "2026-10-06",
-   "days": 61,
+   "days": 62,
    "supersededBy": "2026-10-08-0459-BVI.PA",
    "phase": "live",
    "counts": false,
@@ -3016,7 +4034,7 @@
    "ticker": "BVI.PA",
    "state": "expired",
    "written": "2026-10-05",
-   "days": 62,
+   "days": 63,
    "supersededBy": "2026-10-08-0459-BVI.PA",
    "phase": "live",
    "counts": false,
@@ -3032,7 +4050,7 @@
    "ticker": "TW",
    "state": "expired",
    "written": "2026-09-06",
-   "days": 91,
+   "days": 92,
    "supersededBy": "2026-09-16-2049-TW",
    "phase": "live",
    "counts": false,
@@ -3048,7 +4066,7 @@
    "ticker": "TW",
    "state": "expired",
    "written": "2026-09-05",
-   "days": 92,
+   "days": 93,
    "supersededBy": "2026-09-16-2049-TW",
    "phase": "live",
    "counts": false,
@@ -3064,7 +4082,7 @@
    "ticker": "TW",
    "state": "expired",
    "written": "2026-09-04",
-   "days": 93,
+   "days": 94,
    "supersededBy": "2026-09-16-2049-TW",
    "phase": "live",
    "counts": false,
@@ -3080,7 +4098,7 @@
    "ticker": "BVI.PA",
    "state": "expired",
    "written": "2026-10-04",
-   "days": 63,
+   "days": 64,
    "supersededBy": "2026-10-08-0459-BVI.PA",
    "phase": "live",
    "counts": false,
@@ -3096,7 +4114,7 @@
    "ticker": "BVI.PA",
    "state": "expired",
    "written": "2026-10-04",
-   "days": 63,
+   "days": 64,
    "supersededBy": "2026-10-08-0459-BVI.PA",
    "phase": "live",
    "counts": false,
@@ -3112,7 +4130,7 @@
    "ticker": "EXPN.L",
    "state": "expired",
    "written": "2026-09-24",
-   "days": 73,
+   "days": 74,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -3128,7 +4146,7 @@
    "ticker": "TW",
    "state": "obsolete",
    "written": "2026-09-01",
-   "days": 96,
+   "days": 97,
    "supersededBy": "2026-09-16-2049-TW",
    "phase": "pre-live",
    "counts": false,
@@ -3144,7 +4162,7 @@
    "ticker": "BVI.PA",
    "state": "expired",
    "written": "2026-09-30",
-   "days": 67,
+   "days": 68,
    "supersededBy": "2026-10-08-0459-BVI.PA",
    "phase": "live",
    "counts": false,
@@ -3160,7 +4178,7 @@
    "ticker": "TW",
    "state": "obsolete",
    "written": "2026-08-31",
-   "days": 97,
+   "days": 98,
    "supersededBy": "2026-09-16-2049-TW",
    "phase": "pre-live",
    "counts": false,
@@ -3176,7 +4194,7 @@
    "ticker": "TW",
    "state": "obsolete",
    "written": "2026-08-31",
-   "days": 97,
+   "days": 98,
    "supersededBy": "2026-09-16-2049-TW",
    "phase": "pre-live",
    "counts": false,
@@ -3192,7 +4210,7 @@
    "ticker": "CME",
    "state": "expired",
    "written": "2026-09-30",
-   "days": 67,
+   "days": 68,
    "supersededBy": "2026-10-05-1040-CME",
    "phase": "live",
    "counts": false,
@@ -3208,7 +4226,7 @@
    "ticker": "EXPN.L",
    "state": "accepted",
    "written": "2026-09-23",
-   "days": 74,
+   "days": 75,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -3224,7 +4242,7 @@
    "ticker": "CME",
    "state": "accepted",
    "written": "2026-10-04",
-   "days": 63,
+   "days": 64,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -3240,7 +4258,7 @@
    "ticker": "CME",
    "state": "expired",
    "written": "2026-10-04",
-   "days": 63,
+   "days": 64,
    "supersededBy": "2026-10-05-1040-CME",
    "phase": "live",
    "counts": false,
@@ -3256,7 +4274,7 @@
    "ticker": "CME",
    "state": "expired",
    "written": "2026-10-03",
-   "days": 64,
+   "days": 65,
    "supersededBy": "2026-10-05-1040-CME",
    "phase": "live",
    "counts": false,
@@ -3272,7 +4290,7 @@
    "ticker": "CME",
    "state": "expired",
    "written": "2026-10-02",
-   "days": 65,
+   "days": 66,
    "supersededBy": "2026-10-05-1040-CME",
    "phase": "live",
    "counts": false,
@@ -3288,7 +4306,7 @@
    "ticker": "EXPN.L",
    "state": "expired",
    "written": "2026-09-23",
-   "days": 74,
+   "days": 75,
    "supersededBy": "2026-09-24-0554-EXPN.L",
    "phase": "live",
    "counts": false,
@@ -3304,7 +4322,7 @@
    "ticker": "CME",
    "state": "expired",
    "written": "2026-10-01",
-   "days": 66,
+   "days": 67,
    "supersededBy": "2026-10-05-1040-CME",
    "phase": "live",
    "counts": false,
@@ -3320,7 +4338,7 @@
    "ticker": "AZN.L",
    "state": "expired",
    "written": "2026-09-16",
-   "days": 81,
+   "days": 82,
    "supersededBy": "2026-09-17-0557-AZN.L",
    "phase": "live",
    "counts": false,
@@ -3336,7 +4354,7 @@
    "ticker": "AZN.L",
    "state": "expired",
    "written": "2026-09-14",
-   "days": 83,
+   "days": 84,
    "supersededBy": "2026-09-17-0557-AZN.L",
    "phase": "live",
    "counts": false,
@@ -3352,7 +4370,7 @@
    "ticker": "AZN.L",
    "state": "expired",
    "written": "2026-09-14",
-   "days": 83,
+   "days": 84,
    "supersededBy": "2026-09-17-0557-AZN.L",
    "phase": "live",
    "counts": false,
@@ -3368,7 +4386,7 @@
    "ticker": "EXPN.L",
    "state": "expired",
    "written": "2026-09-20",
-   "days": 77,
+   "days": 78,
    "supersededBy": "2026-09-24-0554-EXPN.L",
    "phase": "live",
    "counts": false,
@@ -3384,7 +4402,7 @@
    "ticker": "CME",
    "state": "expired",
    "written": "2026-10-05",
-   "days": 62,
+   "days": 63,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -3400,7 +4418,7 @@
    "ticker": "BN.PA",
    "state": "expired",
    "written": "2026-10-11",
-   "days": 56,
+   "days": 57,
    "supersededBy": "2026-10-28-1017-BN.PA",
    "phase": "live",
    "counts": false,
@@ -3416,7 +4434,7 @@
    "ticker": "BN.PA",
    "state": "expired",
    "written": "2026-10-12",
-   "days": 55,
+   "days": 56,
    "supersededBy": "2026-10-28-1017-BN.PA",
    "phase": "live",
    "counts": false,
@@ -3432,7 +4450,7 @@
    "ticker": "EXPN.L",
    "state": "expired",
    "written": "2026-09-13",
-   "days": 84,
+   "days": 85,
    "supersededBy": "2026-09-24-0554-EXPN.L",
    "phase": "live",
    "counts": false,
@@ -3448,7 +4466,7 @@
    "ticker": "EXPN.L",
    "state": "expired",
    "written": "2026-09-13",
-   "days": 84,
+   "days": 85,
    "supersededBy": "2026-09-24-0554-EXPN.L",
    "phase": "live",
    "counts": false,
@@ -3464,7 +4482,7 @@
    "ticker": "AZN.L",
    "state": "accepted",
    "written": "2026-09-17",
-   "days": 80,
+   "days": 81,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -3480,7 +4498,7 @@
    "ticker": "HLN.L",
    "state": "expired",
    "written": "2026-10-30",
-   "days": 37,
+   "days": 38,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -3496,7 +4514,7 @@
    "ticker": "BN.PA",
    "state": "expired",
    "written": "2026-10-14",
-   "days": 53,
+   "days": 54,
    "supersededBy": "2026-10-28-1017-BN.PA",
    "phase": "live",
    "counts": false,
@@ -3512,7 +4530,7 @@
    "ticker": "BN.PA",
    "state": "expired",
    "written": "2026-10-14",
-   "days": 53,
+   "days": 54,
    "supersededBy": "2026-10-28-1017-BN.PA",
    "phase": "live",
    "counts": false,
@@ -3528,7 +4546,7 @@
    "ticker": "BN.PA",
    "state": "expired",
    "written": "2026-10-19",
-   "days": 48,
+   "days": 49,
    "supersededBy": "2026-10-28-1017-BN.PA",
    "phase": "live",
    "counts": false,
@@ -3544,7 +4562,7 @@
    "ticker": "BN.PA",
    "state": "expired",
    "written": "2026-10-21",
-   "days": 46,
+   "days": 47,
    "supersededBy": "2026-10-28-1017-BN.PA",
    "phase": "live",
    "counts": false,
@@ -3560,7 +4578,7 @@
    "ticker": "EXPN.L",
    "state": "expired",
    "written": "2026-09-14",
-   "days": 83,
+   "days": 84,
    "supersededBy": "2026-09-24-0554-EXPN.L",
    "phase": "live",
    "counts": false,
@@ -3576,7 +4594,7 @@
    "ticker": "BN.PA",
    "state": "expired",
    "written": "2026-10-20",
-   "days": 47,
+   "days": 48,
    "supersededBy": "2026-10-28-1017-BN.PA",
    "phase": "live",
    "counts": false,
@@ -3592,7 +4610,7 @@
    "ticker": "BN.PA",
    "state": "expired",
    "written": "2026-10-15",
-   "days": 52,
+   "days": 53,
    "supersededBy": "2026-10-28-1017-BN.PA",
    "phase": "live",
    "counts": false,
@@ -3608,7 +4626,7 @@
    "ticker": "BN.PA",
    "state": "expired",
    "written": "2026-10-18",
-   "days": 49,
+   "days": 50,
    "supersededBy": "2026-10-28-1017-BN.PA",
    "phase": "live",
    "counts": false,
@@ -3624,7 +4642,7 @@
    "ticker": "BN.PA",
    "state": "expired",
    "written": "2026-10-17",
-   "days": 50,
+   "days": 51,
    "supersededBy": "2026-10-28-1017-BN.PA",
    "phase": "live",
    "counts": false,
@@ -3640,7 +4658,7 @@
    "ticker": "BN.PA",
    "state": "expired",
    "written": "2026-10-16",
-   "days": 51,
+   "days": 52,
    "supersededBy": "2026-10-28-1017-BN.PA",
    "phase": "live",
    "counts": false,
@@ -3656,7 +4674,7 @@
    "ticker": "BN.PA",
    "state": "expired",
    "written": "2026-10-16",
-   "days": 51,
+   "days": 52,
    "supersededBy": "2026-10-28-1017-BN.PA",
    "phase": "live",
    "counts": false,
@@ -3672,7 +4690,7 @@
    "ticker": "HLMA.L",
    "state": "rejected",
    "written": "2026-10-24",
-   "days": 43,
+   "days": 44,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -3688,7 +4706,7 @@
    "ticker": "HLMA.L",
    "state": "rejected",
    "written": "2026-10-23",
-   "days": 44,
+   "days": 45,
    "supersededBy": "2026-10-24-0948-HLMA.L",
    "phase": "live",
    "counts": false,
@@ -3704,7 +4722,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-10-07",
-   "days": 60,
+   "days": 61,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -3720,7 +4738,7 @@
    "ticker": "BN.PA",
    "state": "expired",
    "written": "2026-10-24",
-   "days": 43,
+   "days": 44,
    "supersededBy": "2026-10-28-1017-BN.PA",
    "phase": "live",
    "counts": false,
@@ -3736,7 +4754,7 @@
    "ticker": "RSGN.SW",
    "state": "obsolete",
    "written": "2026-08-31",
-   "days": 97,
+   "days": 98,
    "supersededBy": null,
    "phase": "pre-live",
    "counts": false,
@@ -3752,7 +4770,7 @@
    "ticker": "BN.PA",
    "state": "expired",
    "written": "2026-10-22",
-   "days": 45,
+   "days": 46,
    "supersededBy": "2026-10-28-1017-BN.PA",
    "phase": "live",
    "counts": false,
@@ -3768,7 +4786,7 @@
    "ticker": "HLMA.L",
    "state": "rejected",
    "written": "2026-10-22",
-   "days": 45,
+   "days": 46,
    "supersededBy": "2026-10-24-0948-HLMA.L",
    "phase": "live",
    "counts": false,
@@ -3784,7 +4802,7 @@
    "ticker": "NVO",
    "state": "expired",
    "written": "2026-10-04",
-   "days": 63,
+   "days": 64,
    "supersededBy": "2026-11-07-1254-NVO",
    "phase": "live",
    "counts": false,
@@ -3800,7 +4818,7 @@
    "ticker": "NVO",
    "state": "expired",
    "written": "2026-10-03",
-   "days": 64,
+   "days": 65,
    "supersededBy": "2026-11-07-1254-NVO",
    "phase": "live",
    "counts": false,
@@ -3816,7 +4834,7 @@
    "ticker": "NVO",
    "state": "expired",
    "written": "2026-10-02",
-   "days": 65,
+   "days": 66,
    "supersededBy": "2026-11-07-1254-NVO",
    "phase": "live",
    "counts": false,
@@ -3832,7 +4850,7 @@
    "ticker": "EUZ.DE",
    "state": "expired",
    "written": "2026-11-20",
-   "days": 16,
+   "days": 17,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -3848,7 +4866,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-10-19",
-   "days": 48,
+   "days": 49,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -3864,7 +4882,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-10-18",
-   "days": 49,
+   "days": 50,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -3880,7 +4898,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-10-17",
-   "days": 50,
+   "days": 51,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -3896,7 +4914,7 @@
    "ticker": "BN.PA",
    "state": "expired",
    "written": "2026-10-28",
-   "days": 39,
+   "days": 40,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -3912,7 +4930,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-10-21",
-   "days": 46,
+   "days": 47,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -3928,7 +4946,7 @@
    "ticker": "MWA",
    "state": "accepted",
    "written": "2026-10-06",
-   "days": 61,
+   "days": 62,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -3944,7 +4962,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-10-20",
-   "days": 47,
+   "days": 48,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -3960,7 +4978,7 @@
    "ticker": "CTPNV.AS",
    "state": "withdrawn",
    "written": "2026-11-24",
-   "days": 12,
+   "days": 13,
    "supersededBy": null,
    "phase": "live",
    "counts": false,
@@ -3976,7 +4994,7 @@
    "ticker": "NVO",
    "state": "expired",
    "written": "2026-09-29",
-   "days": 68,
+   "days": 69,
    "supersededBy": "2026-11-07-1254-NVO",
    "phase": "live",
    "counts": false,
@@ -3992,7 +5010,7 @@
    "ticker": "RSGN.SW",
    "state": "obsolete",
    "written": "2026-08-30",
-   "days": 98,
+   "days": 99,
    "supersededBy": "2026-08-31-1217-RSGN.SW",
    "phase": "pre-live",
    "counts": false,
@@ -4008,7 +5026,7 @@
    "ticker": "RSGN.SW",
    "state": "obsolete",
    "written": "2026-08-30",
-   "days": 98,
+   "days": 99,
    "supersededBy": "2026-08-31-1217-RSGN.SW",
    "phase": "pre-live",
    "counts": false,
@@ -4024,7 +5042,7 @@
    "ticker": "RSGN.SW",
    "state": "obsolete",
    "written": "2026-08-30",
-   "days": 98,
+   "days": 99,
    "supersededBy": "2026-08-31-1217-RSGN.SW",
    "phase": "pre-live",
    "counts": false,
@@ -4040,7 +5058,7 @@
    "ticker": "RSGN.SW",
    "state": "obsolete",
    "written": "2026-08-29",
-   "days": 99,
+   "days": 100,
    "supersededBy": "2026-08-31-1217-RSGN.SW",
    "phase": "pre-live",
    "counts": false,
@@ -4056,7 +5074,7 @@
    "ticker": "RSGN.SW",
    "state": "obsolete",
    "written": "2026-08-29",
-   "days": 99,
+   "days": 100,
    "supersededBy": "2026-08-31-1217-RSGN.SW",
    "phase": "pre-live",
    "counts": false,
@@ -4072,7 +5090,7 @@
    "ticker": "RSGN.SW",
    "state": "obsolete",
    "written": "2026-08-29",
-   "days": 99,
+   "days": 100,
    "supersededBy": "2026-08-31-1217-RSGN.SW",
    "phase": "pre-live",
    "counts": false,
@@ -4088,7 +5106,7 @@
    "ticker": "NVO",
    "state": "expired",
    "written": "2026-10-09",
-   "days": 58,
+   "days": 59,
    "supersededBy": "2026-11-07-1254-NVO",
    "phase": "live",
    "counts": false,
@@ -4104,7 +5122,7 @@
    "ticker": "HLMA.L",
    "state": "rejected",
    "written": "2026-10-16",
-   "days": 51,
+   "days": 52,
    "supersededBy": "2026-10-24-0948-HLMA.L",
    "phase": "live",
    "counts": false,
@@ -4120,7 +5138,7 @@
    "ticker": "HLMA.L",
    "state": "rejected",
    "written": "2026-10-16",
-   "days": 51,
+   "days": 52,
    "supersededBy": "2026-10-24-0948-HLMA.L",
    "phase": "live",
    "counts": false,
@@ -4136,7 +5154,7 @@
    "ticker": "HLN.L",
    "state": "expired",
    "written": "2026-10-11",
-   "days": 56,
+   "days": 57,
    "supersededBy": "2026-10-30-0705-HLN.L",
    "phase": "live",
    "counts": false,
@@ -4152,7 +5170,7 @@
    "ticker": "HLN.L",
    "state": "expired",
    "written": "2026-10-10",
-   "days": 57,
+   "days": 58,
    "supersededBy": "2026-10-30-0705-HLN.L",
    "phase": "live",
    "counts": false,
@@ -4168,7 +5186,7 @@
    "ticker": "PDD",
    "state": "withdrawn",
    "written": "2026-11-03",
-   "days": 33,
+   "days": 34,
    "supersededBy": null,
    "phase": "live",
    "counts": false,
@@ -4184,7 +5202,7 @@
    "ticker": "RMD",
    "state": "accepted",
    "written": "2026-10-31",
-   "days": 36,
+   "days": 37,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -4200,7 +5218,7 @@
    "ticker": "EUZ.DE",
    "state": "expired",
    "written": "2026-11-13",
-   "days": 23,
+   "days": 24,
    "supersededBy": "2026-11-20-1825-EUZ.DE",
    "phase": "live",
    "counts": false,
@@ -4216,7 +5234,7 @@
    "ticker": "HLN.L",
    "state": "expired",
    "written": "2026-10-12",
-   "days": 55,
+   "days": 56,
    "supersededBy": "2026-10-30-0705-HLN.L",
    "phase": "live",
    "counts": false,
@@ -4232,7 +5250,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-09-14",
-   "days": 83,
+   "days": 84,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -4248,7 +5266,7 @@
    "ticker": "PDD",
    "state": "rejected",
    "written": "2026-10-09",
-   "days": 58,
+   "days": 59,
    "supersededBy": "2026-11-03-0010-PDD",
    "phase": "live",
    "counts": false,
@@ -4264,7 +5282,7 @@
    "ticker": "CWK.L",
    "state": "open",
    "written": "2026-11-25",
-   "days": 11,
+   "days": 12,
    "supersededBy": "2026-12-03-0657-CWK.L",
    "phase": "live",
    "counts": false,
@@ -4280,7 +5298,7 @@
    "ticker": "NVO",
    "state": "withdrawn",
    "written": "2026-11-07",
-   "days": 29,
+   "days": 30,
    "supersededBy": null,
    "phase": "live",
    "counts": false,
@@ -4296,7 +5314,7 @@
    "ticker": "CWK.L",
    "state": "open",
    "written": "2026-12-03",
-   "days": 3,
+   "days": 4,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -4312,7 +5330,7 @@
    "ticker": "MWA",
    "state": "obsolete",
    "written": "2026-09-01",
-   "days": 96,
+   "days": 97,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "pre-live",
    "counts": false,
@@ -4328,7 +5346,7 @@
    "ticker": "MWA",
    "state": "obsolete",
    "written": "2026-09-01",
-   "days": 96,
+   "days": 97,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "pre-live",
    "counts": false,
@@ -4344,7 +5362,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-09-10",
-   "days": 87,
+   "days": 88,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -4360,7 +5378,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-09-10",
-   "days": 87,
+   "days": 88,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -4376,7 +5394,7 @@
    "ticker": "CWK.L",
    "state": "accepted",
    "written": "2026-11-26",
-   "days": 10,
+   "days": 11,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -4392,7 +5410,7 @@
    "ticker": "MWA",
    "state": "accepted",
    "written": "2026-09-08",
-   "days": 89,
+   "days": 90,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -4408,7 +5426,7 @@
    "ticker": "MWA",
    "state": "obsolete",
    "written": "2026-09-02",
-   "days": 95,
+   "days": 96,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "pre-live",
    "counts": false,
@@ -4424,7 +5442,7 @@
    "ticker": "MWA",
    "state": "obsolete",
    "written": "2026-09-02",
-   "days": 95,
+   "days": 96,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "pre-live",
    "counts": false,
@@ -4440,7 +5458,7 @@
    "ticker": "MWA",
    "state": "obsolete",
    "written": "2026-09-02",
-   "days": 95,
+   "days": 96,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "pre-live",
    "counts": false,
@@ -4456,7 +5474,7 @@
    "ticker": "RMD",
    "state": "accepted",
    "written": "2026-11-14",
-   "days": 22,
+   "days": 23,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -4468,11 +5486,27 @@
    "currency": "USD"
   },
   {
+   "id": "2026-12-06-0932-RMD",
+   "ticker": "RMD",
+   "state": "withdrawn",
+   "written": "2026-12-06",
+   "days": 1,
+   "supersededBy": null,
+   "phase": "live",
+   "counts": false,
+   "entry": 239.68,
+   "now": 239.68,
+   "move": 0,
+   "basis": "close on the day it was written",
+   "limit": 240.39,
+   "currency": "USD"
+  },
+  {
    "id": "2026-12-05-1401-STVN",
    "ticker": "STVN",
    "state": "withdrawn",
    "written": "2026-12-05",
-   "days": 1,
+   "days": 2,
    "supersededBy": null,
    "phase": "live",
    "counts": false,
@@ -4488,7 +5522,7 @@
    "ticker": "MWA",
    "state": "obsolete",
    "written": "2026-09-03",
-   "days": 94,
+   "days": 95,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "pre-live",
    "counts": false,
@@ -4504,7 +5538,7 @@
    "ticker": "MWA",
    "state": "obsolete",
    "written": "2026-09-03",
-   "days": 94,
+   "days": 95,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "pre-live",
    "counts": false,
@@ -4520,7 +5554,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-09-11",
-   "days": 86,
+   "days": 87,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -4536,7 +5570,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-09-11",
-   "days": 86,
+   "days": 87,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -4552,7 +5586,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-09-11",
-   "days": 86,
+   "days": 87,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -4568,7 +5602,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-09-07",
-   "days": 90,
+   "days": 91,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -4584,7 +5618,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-09-07",
-   "days": 90,
+   "days": 91,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -4600,7 +5634,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-09-07",
-   "days": 90,
+   "days": 91,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -4616,7 +5650,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-09-06",
-   "days": 91,
+   "days": 92,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -4632,7 +5666,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-09-05",
-   "days": 92,
+   "days": 93,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -4648,7 +5682,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-09-04",
-   "days": 93,
+   "days": 94,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -4664,7 +5698,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-09-04",
-   "days": 93,
+   "days": 94,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -4680,7 +5714,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-09-04",
-   "days": 93,
+   "days": 94,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -4696,7 +5730,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-09-04",
-   "days": 93,
+   "days": 94,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -4712,7 +5746,7 @@
    "ticker": "MWA",
    "state": "accepted",
    "written": "2026-09-13",
-   "days": 84,
+   "days": 85,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -4728,7 +5762,7 @@
    "ticker": "MWA",
    "state": "expired",
    "written": "2026-09-09",
-   "days": 88,
+   "days": 89,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "live",
    "counts": false,
@@ -4744,7 +5778,7 @@
    "ticker": "EL.PA",
    "state": "withdrawn",
    "written": "2026-11-29",
-   "days": 7,
+   "days": 8,
    "supersededBy": null,
    "phase": "live",
    "counts": false,
@@ -4760,7 +5794,7 @@
    "ticker": "MWA",
    "state": "obsolete",
    "written": "2026-08-31",
-   "days": 97,
+   "days": 98,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "pre-live",
    "counts": false,
@@ -4776,7 +5810,7 @@
    "ticker": "MWA",
    "state": "obsolete",
    "written": "2026-08-31",
-   "days": 97,
+   "days": 98,
    "supersededBy": "2026-10-21-1818-MWA",
    "phase": "pre-live",
    "counts": false,
@@ -4792,7 +5826,7 @@
    "ticker": "NVO",
    "state": "expired",
    "written": "2026-09-12",
-   "days": 85,
+   "days": 86,
    "supersededBy": "2026-11-07-1254-NVO",
    "phase": "live",
    "counts": false,
@@ -4808,7 +5842,7 @@
    "ticker": "NVO",
    "state": "expired",
    "written": "2026-09-12",
-   "days": 85,
+   "days": 86,
    "supersededBy": "2026-11-07-1254-NVO",
    "phase": "live",
    "counts": false,
@@ -4824,7 +5858,7 @@
    "ticker": "STVN",
    "state": "open",
    "written": "2026-11-27",
-   "days": 9,
+   "days": 10,
    "supersededBy": "2026-12-05-1401-STVN",
    "phase": "live",
    "counts": false,
@@ -4840,7 +5874,7 @@
    "ticker": "NFLX",
    "state": "expired",
    "written": "2026-11-13",
-   "days": 23,
+   "days": 24,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -4856,7 +5890,7 @@
    "ticker": "STVN",
    "state": "expired",
    "written": "2026-11-21",
-   "days": 15,
+   "days": 16,
    "supersededBy": "2026-12-05-1401-STVN",
    "phase": "live",
    "counts": false,
@@ -4872,7 +5906,7 @@
    "ticker": "NFLX",
    "state": "expired",
    "written": "2026-11-05",
-   "days": 31,
+   "days": 32,
    "supersededBy": "2026-11-13-0426-NFLX",
    "phase": "live",
    "counts": false,
@@ -4888,7 +5922,7 @@
    "ticker": "INTU",
    "state": "expired",
    "written": "2026-09-04",
-   "days": 93,
+   "days": 94,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -4904,7 +5938,7 @@
    "ticker": "INTU",
    "state": "expired",
    "written": "2026-09-04",
-   "days": 93,
+   "days": 94,
    "supersededBy": "2026-09-04-2033-INTU",
    "phase": "live",
    "counts": false,
@@ -4920,7 +5954,7 @@
    "ticker": "INTU",
    "state": "expired",
    "written": "2026-09-04",
-   "days": 93,
+   "days": 94,
    "supersededBy": "2026-09-04-2033-INTU",
    "phase": "live",
    "counts": false,
@@ -4936,7 +5970,7 @@
    "ticker": "INTU",
    "state": "obsolete",
    "written": "2026-09-02",
-   "days": 95,
+   "days": 96,
    "supersededBy": "2026-09-04-2033-INTU",
    "phase": "pre-live",
    "counts": false,
@@ -4952,7 +5986,7 @@
    "ticker": "INTU",
    "state": "obsolete",
    "written": "2026-09-02",
-   "days": 95,
+   "days": 96,
    "supersededBy": "2026-09-04-2033-INTU",
    "phase": "pre-live",
    "counts": false,
@@ -4968,7 +6002,7 @@
    "ticker": "INTU",
    "state": "obsolete",
    "written": "2026-09-02",
-   "days": 95,
+   "days": 96,
    "supersededBy": "2026-09-04-2033-INTU",
    "phase": "pre-live",
    "counts": false,
@@ -4984,7 +6018,7 @@
    "ticker": "INTU",
    "state": "obsolete",
    "written": "2026-09-03",
-   "days": 94,
+   "days": 95,
    "supersededBy": "2026-09-04-2033-INTU",
    "phase": "pre-live",
    "counts": false,
@@ -5000,7 +6034,7 @@
    "ticker": "INTU",
    "state": "obsolete",
    "written": "2026-09-03",
-   "days": 94,
+   "days": 95,
    "supersededBy": "2026-09-04-2033-INTU",
    "phase": "pre-live",
    "counts": false,
@@ -5016,7 +6050,7 @@
    "ticker": "INTU",
    "state": "obsolete",
    "written": "2026-09-01",
-   "days": 96,
+   "days": 97,
    "supersededBy": "2026-09-04-2033-INTU",
    "phase": "pre-live",
    "counts": false,
@@ -5032,7 +6066,7 @@
    "ticker": "NFLX",
    "state": "expired",
    "written": "2026-09-09",
-   "days": 88,
+   "days": 89,
    "supersededBy": "2026-11-13-0426-NFLX",
    "phase": "live",
    "counts": false,
@@ -5048,7 +6082,7 @@
    "ticker": "NFLX",
    "state": "expired",
    "written": "2026-09-08",
-   "days": 89,
+   "days": 90,
    "supersededBy": "2026-11-13-0426-NFLX",
    "phase": "live",
    "counts": false,
@@ -5064,7 +6098,7 @@
    "ticker": "NVDA",
    "state": "obsolete",
    "written": "2026-08-30",
-   "days": 98,
+   "days": 99,
    "supersededBy": "2026-08-31-1526-NVDA",
    "phase": "pre-live",
    "counts": false,
@@ -5080,7 +6114,7 @@
    "ticker": "NVDA",
    "state": "obsolete",
    "written": "2026-08-30",
-   "days": 98,
+   "days": 99,
    "supersededBy": "2026-08-31-1526-NVDA",
    "phase": "pre-live",
    "counts": false,
@@ -5096,7 +6130,7 @@
    "ticker": "NVDA",
    "state": "obsolete",
    "written": "2026-08-30",
-   "days": 98,
+   "days": 99,
    "supersededBy": "2026-08-31-1526-NVDA",
    "phase": "pre-live",
    "counts": false,
@@ -5112,7 +6146,7 @@
    "ticker": "NVDA",
    "state": "obsolete",
    "written": "2026-08-29",
-   "days": 99,
+   "days": 100,
    "supersededBy": "2026-08-31-1526-NVDA",
    "phase": "pre-live",
    "counts": false,
@@ -5128,7 +6162,7 @@
    "ticker": "NVDA",
    "state": "obsolete",
    "written": "2026-08-29",
-   "days": 99,
+   "days": 100,
    "supersededBy": "2026-08-31-1526-NVDA",
    "phase": "pre-live",
    "counts": false,
@@ -5144,7 +6178,7 @@
    "ticker": "NVDA",
    "state": "obsolete",
    "written": "2026-08-28",
-   "days": 100,
+   "days": 101,
    "supersededBy": "2026-08-31-1526-NVDA",
    "phase": "pre-live",
    "counts": false,
@@ -5160,7 +6194,7 @@
    "ticker": "NVDA",
    "state": "obsolete",
    "written": "2026-08-31",
-   "days": 97,
+   "days": 98,
    "supersededBy": null,
    "phase": "pre-live",
    "counts": false,
@@ -5176,7 +6210,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-12-02",
-   "days": 4,
+   "days": 5,
    "supersededBy": null,
    "phase": "live",
    "counts": true,
@@ -5192,7 +6226,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-12-01",
-   "days": 5,
+   "days": 6,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5208,7 +6242,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-30",
-   "days": 6,
+   "days": 7,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5224,7 +6258,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-25",
-   "days": 11,
+   "days": 12,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5240,7 +6274,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-23",
-   "days": 13,
+   "days": 14,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5256,7 +6290,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-22",
-   "days": 14,
+   "days": 15,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5272,7 +6306,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-19",
-   "days": 17,
+   "days": 18,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5288,7 +6322,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-19",
-   "days": 17,
+   "days": 18,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5304,7 +6338,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-19",
-   "days": 17,
+   "days": 18,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5320,7 +6354,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-19",
-   "days": 17,
+   "days": 18,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5336,7 +6370,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-18",
-   "days": 18,
+   "days": 19,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5352,7 +6386,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-17",
-   "days": 19,
+   "days": 20,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5368,7 +6402,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-17",
-   "days": 19,
+   "days": 20,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5384,7 +6418,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-16",
-   "days": 20,
+   "days": 21,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5400,7 +6434,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-15",
-   "days": 21,
+   "days": 22,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5416,7 +6450,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-13",
-   "days": 23,
+   "days": 24,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5432,7 +6466,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-12",
-   "days": 24,
+   "days": 25,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5448,7 +6482,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-12",
-   "days": 24,
+   "days": 25,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5464,7 +6498,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-11",
-   "days": 25,
+   "days": 26,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5480,7 +6514,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-10",
-   "days": 26,
+   "days": 27,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5496,7 +6530,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-09",
-   "days": 27,
+   "days": 28,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5512,7 +6546,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-06",
-   "days": 30,
+   "days": 31,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5528,7 +6562,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-04",
-   "days": 32,
+   "days": 33,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5544,7 +6578,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-04",
-   "days": 32,
+   "days": 33,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5560,7 +6594,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-11-01",
-   "days": 35,
+   "days": 36,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5576,7 +6610,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-10-29",
-   "days": 38,
+   "days": 39,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5592,7 +6626,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-10-26",
-   "days": 41,
+   "days": 42,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5608,7 +6642,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-10-25",
-   "days": 42,
+   "days": 43,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5624,7 +6658,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-10-25",
-   "days": 42,
+   "days": 43,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5640,7 +6674,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-09-08",
-   "days": 89,
+   "days": 90,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5656,7 +6690,7 @@
    "ticker": "none",
    "state": "open",
    "written": "2026-09-08",
-   "days": 89,
+   "days": 90,
    "supersededBy": "2026-12-02-0855-none",
    "phase": "live",
    "counts": false,
@@ -5669,7 +6703,7 @@
   }
  ],
  "reportedSinceDeepDive": {
-  "since": "2026-12-05T14:01:00Z",
+  "since": "2026-12-06T09:32:00Z",
   "names": []
  },
  "book": {
@@ -5694,15 +6728,15 @@
    },
    {
     "name": "NVDA",
-    "weight": 0.0479
+    "weight": 0.048
    },
    {
     "name": "1211.HK",
-    "weight": 0.0416
+    "weight": 0.0428
    },
    {
     "name": "1113.HK",
-    "weight": 0.0375
+    "weight": 0.0372
    },
    {
     "name": "AMD",
@@ -5714,7 +6748,7 @@
    },
    {
     "name": "000660.KS",
-    "weight": 0.0282
+    "weight": 0.0278
    },
    {
     "name": "0001.HK",
@@ -5738,7 +6772,7 @@
    },
    {
     "name": "5332.T",
-    "weight": 0.02
+    "weight": 0.0197
    },
    {
     "name": "MC.PA",
@@ -5746,7 +6780,7 @@
    },
    {
     "name": "6288.HK",
-    "weight": 0.0177
+    "weight": 0.0173
    },
    {
     "name": "BRK-B",
@@ -5766,11 +6800,11 @@
    },
    {
     "name": "7532.T",
-    "weight": 0.0147
+    "weight": 0.0144
    },
    {
     "name": "9961.HK",
-    "weight": 0.0118
+    "weight": 0.0123
    },
    {
     "name": "IAU",
@@ -5794,7 +6828,7 @@
    },
    {
     "name": "8001.T",
-    "weight": 0.0087
+    "weight": 0.0086
    },
    {
     "name": "2800.HK",
@@ -5826,7 +6860,7 @@
    },
    {
     "name": "3067.HK",
-    "weight": 0.0055
+    "weight": 0.0056
    },
    {
     "name": "NOW",
@@ -5861,15 +6895,15 @@
    },
    {
     "name": "Nvidia",
-    "weight": 0.0479
+    "weight": 0.048
    },
    {
     "name": "BYD",
-    "weight": 0.0433
+    "weight": 0.0444
    },
    {
     "name": "CKA",
-    "weight": 0.0375
+    "weight": 0.0372
    },
    {
     "name": "AMD",
@@ -5881,7 +6915,7 @@
    },
    {
     "name": "SK Hynix",
-    "weight": 0.0282
+    "weight": 0.0278
    },
    {
     "name": "CKH",
@@ -5901,7 +6935,7 @@
    },
    {
     "name": "Toto",
-    "weight": 0.02
+    "weight": 0.0197
    },
    {
     "name": "LVMH",
@@ -5909,7 +6943,7 @@
    },
    {
     "name": "Uniqlo",
-    "weight": 0.0177
+    "weight": 0.0173
    },
    {
     "name": "Berkshire Hathaway",
@@ -5933,11 +6967,11 @@
    },
    {
     "name": "Donki",
-    "weight": 0.0147
+    "weight": 0.0144
    },
    {
     "name": "Trip.com",
-    "weight": 0.0118
+    "weight": 0.0123
    },
    {
     "name": "Gold ETF",
@@ -5961,7 +6995,7 @@
    },
    {
     "name": "ITOCHU Corporation",
-    "weight": 0.0087
+    "weight": 0.0086
    },
    {
     "name": "HSI",
@@ -5985,7 +7019,7 @@
    },
    {
     "name": "iShs Hang Seng TECH ETF",
-    "weight": 0.0055
+    "weight": 0.0056
    },
    {
     "name": "SERVICENOW, INC.",
@@ -6004,15 +7038,15 @@
   "byGeography": [
    {
     "name": "US",
-    "weight": 0.631
+    "weight": 0.6311
    },
    {
     "name": "Old Hongkong",
-    "weight": 0.0888
+    "weight": 0.0885
    },
    {
     "name": "Japan",
-    "weight": 0.0876
+    "weight": 0.0865
    },
    {
     "name": "Europe",
@@ -6020,11 +7054,11 @@
    },
    {
     "name": "China",
-    "weight": 0.063
+    "weight": 0.0647
    },
    {
     "name": "Korea",
-    "weight": 0.0282
+    "weight": 0.0278
    },
    {
     "name": "Alternative",
@@ -6039,31 +7073,31 @@
   "bySector": [
    {
     "name": "Technology",
-    "weight": 0.3753
+    "weight": 0.3749
    },
    {
     "name": "Communication Services",
-    "weight": 0.1814
+    "weight": 0.1815
    },
    {
     "name": "Consumer Cyclical",
-    "weight": 0.1414
+    "weight": 0.1427
    },
    {
     "name": "Financial Services",
-    "weight": 0.0862
+    "weight": 0.0863
    },
    {
     "name": "Industrials",
-    "weight": 0.0722
+    "weight": 0.0717
    },
    {
     "name": "Real Estate",
-    "weight": 0.0415
+    "weight": 0.0412
    },
    {
     "name": "Consumer Defensive",
-    "weight": 0.0352
+    "weight": 0.035
    },
    {
     "name": "Unclassified",
@@ -6075,7 +7109,7 @@
    },
    {
     "name": "Utilities",
-    "weight": 0.0124
+    "weight": 0.0123
    },
    {
     "name": "2 smaller",
@@ -6158,13 +7192,21 @@
   ],
   "says": "2 of 43 country markets are within 5% of their own all-time high and 13 still need 50% or more to regain theirs; the median market must rise 23%"
  },
+ "forward": {
+  "updated": "2026-12-07T06:21:55.011Z",
+  "usdRate": {
+   "r": 0.1002,
+   "basis": "US 10-year 5.022% on 2026-12-04 + 5",
+   "on": "2026-12-04"
+  }
+ },
  "macro": [
   {
    "sym": "^GSPC",
    "name": "S&P 500",
    "group": "Equity",
    "mixed": true,
-   "inGBP": 0.0911
+   "inGBP": 0.091
   },
   {
    "sym": "^IXIC",
@@ -6173,46 +7215,46 @@
    "cooling": -0.0846,
    "says": "3% over a year but -8% over three months — cooling",
    "mixed": true,
-   "inGBP": 0.0525
+   "inGBP": 0.0524
   },
   {
    "sym": "^N225",
    "name": "Nikkei 225",
    "group": "Equity",
-   "cooling": -0.0972,
-   "says": "19% over a year but -10% over three months — cooling",
+   "cooling": -0.0868,
+   "says": "18% over a year but -9% over three months — cooling",
    "mixed": true,
-   "inGBP": 0.17589999999999997
+   "inGBP": 0.1682
   },
   {
    "sym": "^STOXX50E",
    "name": "Euro Stoxx 50",
    "group": "Equity",
    "mixed": true,
-   "inGBP": 0.0388
+   "inGBP": 0.0387
   },
   {
    "sym": "GC=F",
    "name": "Gold",
    "group": "Commodity",
-   "real": -0.1621,
+   "real": -0.1619,
    "says": "-16% net of the dollar — a real move, not currency"
   },
   {
    "sym": "CL=F",
    "name": "Crude (WTI)",
    "group": "Commodity",
-   "real": 0.3531,
-   "says": "41% over a year but -11% over three months — cooling",
-   "cooling": -0.1062,
+   "real": 0.3722,
+   "says": "43% over a year but -9% over three months — cooling",
+   "cooling": -0.0938,
    "mixed": true
   },
   {
    "sym": "BTC-USD",
    "name": "Bitcoin",
    "group": "Commodity",
-   "real": -0.5735,
-   "says": "-57% net of the dollar — a real move, not currency"
+   "real": -0.5282,
+   "says": "-53% net of the dollar — a real move, not currency"
   }
  ],
  "dryPowderAlerted": 0
