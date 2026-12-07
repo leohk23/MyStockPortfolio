@@ -1,5 +1,13 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 7 December 2026, 11:18 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-12-07 | Brent in the macro block, again. | Sweep 2026-12-07-1118. Inpex's full-year guidance is struck on Brent ($90), and the block still holds only WTI ($83.67). The only Brent figure found was SARI Global's $96.57 for late November, through the press. This is at least the fourth reach; 9 November already met the three-sweep bar. Free from EIA. Wanted daily, beside WTI. |
+| 2026-12-07 | Hormuz transit counts. | Sweep 2026-12-07-1118. The only count found was SARI Global's (44 a day against 120 to 140 before the war), reported by Cyprus Shipping News. No official series was found. Wanted weekly while the strait is disrupted, because it decides whether Inpex's crude volume, down 33.2% in nine months, comes back. |
+| 2026-12-07 | Off-universe P/E for a candidate, again. | Sweep 2026-12-07-1118. Inpex's 7.8× was worked out by hand from Yahoo's quarterly net income and share count. Wanted only until the name is fetched; first asked on 29 August. |
+
 ## Sweep additions, 7 December 2026, 06:30 UTC
 
 | Date | Data wanted | Why and cadence |
