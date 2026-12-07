@@ -1,5 +1,14 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 7 December 2026, 06:30 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-12-07 | Late-filing notices (NT 10-Q, NT 10-K) for held US names. | Sweep 2026-12-07-0630. Nvidia (4.80% of the book) filed an [NT 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm) on 4 December disclosing two material weaknesses, and the lane learned of it from the press. EDGAR's submissions feed, which `fetch-filing-dates.js` already reads, lists the form. Free. Wanted on every run, as a Scan line. |
+| 2026-12-07 | EPS or share count where Yahoo carries income but no EPS. | Sweep 2026-12-07-0630. Hengrui (1276.HK, added today) has no EPS on either listing (1276.HK or 600276.SS), so its row will show no P/E, trough or percentile, and the "no EPS in any year" fund test may file it as a fund. Wanted once, as a fix. |
+| 2026-12-07 | A–H share premium for dual-listed Chinese companies. | Sweep 2026-12-07-0630. Hengrui's H shares were about 19% below its A shares, worked out by hand from two Yahoo charts and HKDCNY=X. Wanted weekly for BYD (held, with an A share in Shenzhen) and any watched H share. |
+| 2026-12-07 | Japanese issuer documents, again. | Sweep 2026-12-07-0630. nitorihd.co.jp timed out for the fifth time in two runs. EDINET's API is the route asked for on 7 November. Wanted on results dates. |
+
 ## Sweep additions, 6 December 2026, 09:00 UTC
 
 | Date | Data wanted | Why and cadence |
