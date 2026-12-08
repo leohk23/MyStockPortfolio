@@ -1,5 +1,13 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 8 December 2026, 12:45 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-12-08 | USD/CNY history, not just today's level. | Sweep 2026-12-08-1245. `rates.CNY` (0.15011, so 6.662) is a level with no move beside it. The yuan's 5.0% gain this year came from Yahoo's `CNY=X` month-end closes. Shenzhou (2313.HK, added today) names the yuan as the first cause of a 40% fall in its profit, and BYD and every Chinese exporter carry the same exposure. Free, since the bot already fetches the rate. Wanted weekly, as a `macro` line with 1m, 3m and YTD moves. |
+| 2026-12-08 | China's monthly customs trade: exports, imports and exports by destination. | Sweep 2026-12-08-1245. November's figures (exports +30.2%, imports +41.8%, exports to the US +40.2%) came from AP's report, not from the customs release. The 11:18 sweep on 7 December used China Daily for the ten-month figures, so this is the second reach in two days. Wanted monthly, on release. |
+| 2026-12-08 | Off-universe P/E for a candidate, again. | Sweep 2026-12-08-1245. Shenzhou's 12.1× trailing figure was worked out by hand from two HKEX filings and the repo's HKD and CNY rates. Wanted only until the name is fetched. First asked on 29 August. |
+
 ## BBW ad hoc deep-dive additions, 7 December 2026, 21:25 UTC
 
 | Date | Data wanted | Why and cadence |
