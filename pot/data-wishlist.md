@@ -1,5 +1,12 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## BBW ad hoc deep-dive additions, 7 December 2026, 21:25 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-12-07 | BBW Q3 operating cash flow and the tariff-refund cash/tax bridge. | The [3 December release](https://www.sec.gov/Archives/edgar/data/1113809/000143774926038742/ex_1053397.htm) has no cash-flow statement, and the [issuer SEC list](https://ir.buildabear.com/financial-information/sec-filings) showed no Q3 10-Q when checked. Cash conversion excluding the refund is unverified. Read the 10-Q on publication, identifying actual refund receipt and associated cash tax; do not infer OCF from cash balances and buybacks. This does not overturn the failed Q3 revenue test or create another D127 booking. |
+| 2026-12-07 | BBW post-results quote, recurring EPS and historical ceiling on consistent dates and bases. | Extends the 5 December coverage gap: the 21:21 snapshot has quote EPS 3.66, but normEps 4.03 through July and normEpsOwn 3.622; peCeiling 24.322 divided by peHistory.5y.p10 6.03526 implies 4.03, not 3.66. Stored quarterly accounts still stop at July. Reconcile consumers on results dates and label each denominator; do not attach the historical percentile to a newly hand-adjusted TTM. No generated files were changed by this lane. |
+
 ## Sweep additions, 7 December 2026, 11:18 UTC
 
 | Date | Data wanted | Why and cadence |
