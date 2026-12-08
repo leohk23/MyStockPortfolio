@@ -864,3 +864,10 @@ every report run. Do not hand-edit between the markers.
 | 2026-08-29 | US inflation, payroll revisions and the goods/services spending split. | Fetched from the Federal Reserve, Bureau of Labor Statistics and Bureau of Economic Analysis. Wanted monthly; this was the second sweep to need the labour and spending set, and the inflation context determined whether weak employment could safely be read as imminent rate relief. |
 | 2026-08-29 | US payrolls, real earnings and real consumer spending. | Fetched from the Bureau of Labor Statistics and the Bureau of Economic Analysis. Wanted monthly, with the latest release carried into each weekly Sweep. Drove the value-retail read. |
 <!-- entries:end -->
+
+## Second-reader additions, 8 December 2026, 13:14 ranking
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-12-08 | Wiley Q2 FY2027 issuer release and consistent cash-flow definitions | The draft's syndicated results URL could not be retrieved independently and the accessible issuer results page exposed no documents. Do not treat that as proof of non-publication. Read the 8-K on arrival under the amended WLY booking. [FY2026 issuer reconciliation](https://newsroom.wiley.com/press-releases/press-release-details/2026/Research-and-AI-Momentum-Record-Margins-and-Cash-Flow-Growth-Highlight-Wileys-Fourth-Quarter-and-Fiscal-2026-Results/default.aspx) subtracts USD14.012m product-development spending from local `capital.fcf` USD209.353m to give USD195.341m; compare guidance on that basis. Wanted on results dates. |
+| 2026-12-08 | Wiley reported versus adjusted operating-income provenance | Local FY2026 `earnings.eps.WLY.years[].opinc` is USD296.062m, while the same issuer release labels approximately USD296m adjusted operating income and USD277m GAAP. Q1 FY2027 local operating income likewise resembles the adjusted figure in the [3 September release](https://www.sec.gov/Archives/edgar/data/107140/000162828026060252/ex991earningsrelease.htm). Audit the source-field mapping and downstream margin/ROIC basis before calling them GAAP. The examiner changed no generated data; this is disclosure, not a §7.2a veto. |
