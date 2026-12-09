@@ -1,5 +1,12 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## LULU ad hoc deep-dive additions, 9 December 2026, 06:42 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-12-09 | LULU post-results EPS freshness and basis reconciliation. | At 06:36 UTC, prices.json has eps 12.21, epsReported 12.05, normEps 12.21 and both dated earnings bases still through July; earnings.json ends 2026-07-31 despite the [8 December Q3 release](https://www.sec.gov/Archives/edgar/data/1397187/000139718726000149/lulu-20261101xex991.htm). normEpsOwn 10.79 already subtracts Q3's 0.56 although that quarter is absent. Also peCeiling 110.734 / stored p10 9.78219 implies about 11.32, matching neither spot EPS field. Needed each post-results refresh: identify the basis and through-date used by spot P/E, historical percentile and ceiling; gate adjustments on inclusion of their period. No producer diagnosis or replacement ceiling is assumed by this lane. |
+| 2026-12-09 | LULU cumulative versus quarterly tariff EPS reconciliation. | The [Q3 release](https://www.sec.gov/Archives/edgar/data/1397187/000139718726000149/lulu-20261101xex991.htm) states 1.43 in FY2026 guidance, versus recorded Q2 0.86 and Q3 0.56. Do not infer a further quarter's 0.01 or add the cumulative amount to those quarterly deductions. Reconcile weighted-average shares and rounding; cumulative evidence was appended with arithmetic:false. Needed before presenting an exact refund-free annual/TTM basis, not a reason to discard the sourced quarterly amounts. |
+
 ## Sweep additions, 8 December 2026, 12:45 UTC
 
 | Date | Data wanted | Why and cadence |
