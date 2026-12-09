@@ -271,7 +271,7 @@ it is approximate and deliberately conservative — a near-miss phrasing is unde
 |---|---:|---|
 | volume / units | 82 | **earns a feed** |
 | margin | 76 | **earns a feed** |
-| cash conversion | 52 | **earns a feed** |
+| cash conversion | 53 | **earns a feed** |
 | return on capital | 37 | **earns a feed** |
 | leverage / net debt | 30 | **earns a feed** |
 | inventory | 27 | **earns a feed** |
@@ -280,7 +280,7 @@ it is approximate and deliberately conservative — a near-miss phrasing is unde
 | same-store / comparable sales | 13 | **earns a feed** |
 | pricing / realisation | 2 | – |
 
-676 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
+680 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
 <!-- tally:end -->
 
 ## Entries
@@ -291,6 +291,10 @@ every report run. Do not hand-edit between the markers.
 <!-- entries:start -->
 | date | wanted | detail |
 |---|---|---|
+| 2026-12-09 | Bilfinger order extensions, contract call-offs, settlement receipts and cash conversion. | The [issuer Q3 release](https://www.bilfinger.com/en/news/press-releases/details/financial-results-q3-2026-1/) was available through indexed text, but full page/PDF retrieval and a direct network fallback failed. A large extension can flatter orders while organic revenue contracts, and settlement receipts can flatter quarterly cash. Wanted on results dates while GBF.DE is watched, with event-driven contract updates. Returns on capital and underlying conversion were not estimated. |
+| 2026-12-09 | Bilfinger price and comparable valuation history. | [Yahoo](https://uk.finance.yahoo.com/quote/GBF.DE/) confirmed the Xetra symbol, but the indexed quote was stale and no price or multiple was used. Added GBF.DE to watchlist.json so the normal independent fetch supplies it. Wanted through the existing pipeline, not a separate weekly lookup. |
+| 2026-12-09 | Food commodity outlook and edible-oil versus grain supply conditions. | Consulted the [World Bank November–December Global Monthly](https://thedocs.worldbank.org/en/doc/399f7262c01cf21e4918b6b22627ac19-0050012026/related/Global-Monthly-November-December-2026.pdf). Food-cost pressure bears on held food businesses and is not captured by WTI. Wanted on outlook publication, with forecasts clearly labelled; no need to regenerate a forecast weekly. |
+| 2026-12-09 | German industrial production, energy-intensive production and three-month comparisons. | Sweep 2026-12-09-0013 used [Destatis release 426](https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_426_421.html?nn=206104). The energy-intensive split helps test industrial-efficiency demand, while the three-month comparison prevents treating a volatile monthly fall as a new collapse. Wanted monthly on release, carried into weekly sweeps. |
 | 2026-12-08 | Wiley Q2 FY2027 issuer release and consistent cash-flow definitions | The draft's syndicated results URL could not be retrieved independently and the accessible issuer results page exposed no documents. Do not treat that as proof of non-publication. Read the 8-K on arrival under the amended WLY booking. [FY2026 issuer reconciliation](https://newsroom.wiley.com/press-releases/press-release-details/2026/Research-and-AI-Momentum-Record-Margins-and-Cash-Flow-Growth-Highlight-Wileys-Fourth-Quarter-and-Fiscal-2026-Results/default.aspx) subtracts USD14.012m product-development spending from local `capital.fcf` USD209.353m to give USD195.341m; compare guidance on that basis. Wanted on results dates. |
 | 2026-12-08 | Wiley reported versus adjusted operating-income provenance | Local FY2026 `earnings.eps.WLY.years[].opinc` is USD296.062m, while the same issuer release labels approximately USD296m adjusted operating income and USD277m GAAP. Q1 FY2027 local operating income likewise resembles the adjusted figure in the [3 September release](https://www.sec.gov/Archives/edgar/data/107140/000162828026060252/ex991earningsrelease.htm). Audit the source-field mapping and downstream margin/ROIC basis before calling them GAAP. The examiner changed no generated data; this is disclosure, not a §7.2a veto. |
 | 2026-12-07 | BBCA.JK alternative PBCRY: local coverage, broker access and annual costs. | BCA's nine-month issuer profit reconciles with local quarterly income. BNY confirms PBCRY is an OTC receipt over 25 ordinary shares (https://www.adrbny.com/directory/dr-details.69368G105.html); Citi's interim notice has a distribution fee (https://depositaryreceipts.citi.com/adr/guides/viewDocument.aspx?annid=1&divid=028&secid=PBCRY&type=P), but not a certified full-year fee schedule. Need local price/EPS/bands/ceiling, actual broker availability, IDX route/lot and full annual receipt charges before an executable order. No provisional price used or watchlist edit made by this lane. |
@@ -866,12 +870,3 @@ every report run. Do not hand-edit between the markers.
 | 2026-08-29 | US inflation, payroll revisions and the goods/services spending split. | Fetched from the Federal Reserve, Bureau of Labor Statistics and Bureau of Economic Analysis. Wanted monthly; this was the second sweep to need the labour and spending set, and the inflation context determined whether weak employment could safely be read as imminent rate relief. |
 | 2026-08-29 | US payrolls, real earnings and real consumer spending. | Fetched from the Bureau of Labor Statistics and the Bureau of Economic Analysis. Wanted monthly, with the latest release carried into each weekly Sweep. Drove the value-retail read. |
 <!-- entries:end -->
-
-## Sweep additions, 9 December 2026, 00:13 UTC
-
-| Date | Data wanted | Why and cadence |
-|---|---|---|
-| 2026-12-09 | German industrial production, energy-intensive production and three-month comparisons. | Sweep 2026-12-09-0013 used [Destatis release 426](https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_426_421.html?nn=206104). The energy-intensive split helps test industrial-efficiency demand, while the three-month comparison prevents treating a volatile monthly fall as a new collapse. Wanted monthly on release, carried into weekly sweeps. |
-| 2026-12-09 | Food commodity outlook and edible-oil versus grain supply conditions. | Consulted the [World Bank November–December Global Monthly](https://thedocs.worldbank.org/en/doc/399f7262c01cf21e4918b6b22627ac19-0050012026/related/Global-Monthly-November-December-2026.pdf). Food-cost pressure bears on held food businesses and is not captured by WTI. Wanted on outlook publication, with forecasts clearly labelled; no need to regenerate a forecast weekly. |
-| 2026-12-09 | Bilfinger order extensions, contract call-offs, settlement receipts and cash conversion. | The [issuer Q3 release](https://www.bilfinger.com/en/news/press-releases/details/financial-results-q3-2026-1/) was available through indexed text, but full page/PDF retrieval and a direct network fallback failed. A large extension can flatter orders while organic revenue contracts, and settlement receipts can flatter quarterly cash. Wanted on results dates while GBF.DE is watched, with event-driven contract updates. Returns on capital and underlying conversion were not estimated. |
-| 2026-12-09 | Bilfinger price and comparable valuation history. | [Yahoo](https://uk.finance.yahoo.com/quote/GBF.DE/) confirmed the Xetra symbol, but the indexed quote was stale and no price or multiple was used. Added GBF.DE to watchlist.json so the normal independent fetch supplies it. Wanted through the existing pipeline, not a separate weekly lookup. |
