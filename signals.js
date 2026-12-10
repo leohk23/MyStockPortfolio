@@ -196,10 +196,13 @@ function thesisTagged(watch, forward, quotes) {
     });
 }
 
-// §5.1a — played out, in steps (D136). One pot holding against its reference: the forward limit, or
-// the average price paid where that is higher, so a name bought above its limit (MWA on §6.1) is not
-// sold the day it is bought. Returns what is due today, in whole shares rounded down, or null.
-const SELL_STEPS = { doubled: 2, half: 0.5, rest: 1.0 };
+// §5.1a — played out, in steps (D136, D139). Step 1 gets the cost back when the holding is worth 50%
+// more than it cost in pounds (Leo, 10 Dec: "+50% on what I paid"). Steps 2 and 3 are measured from
+// the reference: the forward limit, or the average price paid where that is higher, so a name bought
+// above its limit (MWA on §6.1) is not sold the day it is bought. Where the reference IS the price
+// paid, step 2 would come at step 1's moment and is skipped: the rest waits for step 3. Returns what
+// is due today, in whole shares rounded down, or null.
+const SELL_STEPS = { costBack: 1.5, half: 0.5, rest: 1.0 };
 function sellSteps(h, quote, fwd, rates) {
     const ccy = c => (c === 'Gbpence' ? 'GBp' : c);
     const px = quote?.price;
@@ -217,22 +220,19 @@ function sellSteps(h, quote, fwd, rates) {
     const limit = fwd?.limit > 0 ? fwd.limit : null;
     const ref = limit ? Math.max(limit, paid || 0) : null;
     const vsRef = ref ? px / ref - 1 : null;
-    const doubled = costGBP > 0 && h.qty * pxGBP >= SELL_STEPS.doubled * costGBP;
-    // Which step comes next: none sold, step 1; one sale, step 2 if it returned at least twice its
-    // shares' cost (step 1 came at doubling), else step 3; two or more, step 3.
-    let next = 1;
-    if (sales.length === 1) {
-        const s = sales[0], before = buys.filter(t => t.date <= s.date);
-        const per = before.reduce((a, t) => a + (t.gbp || 0), 0) / before.reduce((a, t) => a + t.qty, 0);
-        next = s.gbp / s.qty >= SELL_STEPS.doubled * per ? 2 : 3;
-    } else if (sales.length > 1) next = 3;
+    const gain = costGBP > 0 ? h.qty * pxGBP / costGBP : null;
+    // Step 2 is a moment of its own only when the reference is the forward limit, above the price paid.
+    const twoSteps = limit > (paid || 0);
+    // Which step comes next: none sold, step 1; one sale, step 2 where it is its own moment, else 3;
+    // two or more, step 3.
+    let next = sales.length === 0 ? 1 : sales.length === 1 && twoSteps ? 2 : 3;
     let left = h.qty;
     const steps = [];
-    if (next === 1 && (doubled || vsRef >= SELL_STEPS.half)) {
+    if (next === 1 && gain >= SELL_STEPS.costBack) {
         const n = Math.min(left, Math.floor(costGBP / pxGBP));
-        steps.push({ step: 1, shares: n, why: doubled ? 'worth twice its cost in pounds' : `${(vsRef * 100).toFixed(0)}% above its reference` });
+        steps.push({ step: 1, shares: n, why: `worth ${((gain - 1) * 100).toFixed(0)}% more than it cost in pounds` });
         left -= n;
-        next = doubled ? 2 : 3;
+        next = twoSteps ? 2 : 3;
     }
     if (next === 2 && vsRef >= SELL_STEPS.half) {
         const n = Math.floor(left / 2);
@@ -1085,25 +1085,31 @@ function selftest() {
         const h = (trades, currency = 'USD') => ({ qty: trades.reduce((a, t) => a + (t.side === 'SELL' ? -t.qty : t.qty), 0), currency, trades });
         const q = price => ({ price, currency: 'USD' });
         const lim = limit => ({ lens: 'reverse_dcf', limit });
-        // +60% over a limit equal to the price paid: step 1 at +50%, the cost back in whole shares.
+        // D139: step 1 at +50% on the cost in pounds, the cost back in whole shares.
         let s = sellSteps(h([buy(4, 100)]), q(160), lim(100), rates);
         assert.deepStrictEqual([s.shares, s.steps.map(x => x.step)], [2, [1]], 'floor(£320 / £128) = 2');
-        // Doubled and +110%: cost back, half of the rest, then the rest. All of it, as one sale.
-        s = sellSteps(h([buy(4, 100)]), q(210), lim(100), rates);
+        assert.strictEqual(sellSteps(h([buy(4, 100)]), q(149), lim(100), rates), null, '+49% is not yet');
+        // A limit above the price paid: step 1 at +50% on cost, step 2 at +50% on the limit, step 3 at +100%.
+        s = sellSteps(h([buy(4, 100)]), q(160), lim(120), rates);
+        assert.deepStrictEqual(s.steps.map(x => [x.step, x.shares]), [[1, 2]], 'step 2 waits for $180');
+        s = sellSteps(h([buy(4, 100)]), q(250), lim(120), rates);
         assert.deepStrictEqual(s.steps.map(x => [x.step, x.shares]), [[1, 1], [2, 1], [3, 2]]);
-        // Bought above its limit (MWA): measured from the price paid, so nothing fires at +2%.
+        // The reference is the price paid (limit at or under it): step 2 would be step 1's moment, so the
+        // rest waits for +100%.
+        s = sellSteps(h([buy(4, 100)]), q(210), lim(100), rates);
+        assert.deepStrictEqual(s.steps.map(x => [x.step, x.shares]), [[1, 1], [3, 3]]);
+        // MWA: bought above its limit, so nothing at +2%; at +50% the cost back, 6 of 10 shares.
         assert.strictEqual(sellSteps(h([buy(10, 23.48)]), q(23.95), lim(8.83), rates), null);
+        assert.deepStrictEqual(sellSteps(h([buy(10, 23.48)]), q(35.3), lim(8.83), rates).steps.map(x => [x.step, x.shares]), [[1, 6]]);
         // One share: step 1 rounds to none and is skipped; held until +100%.
         assert.strictEqual(sellSteps(h([buy(1, 100)]), q(160), lim(100), rates), null);
-        assert.deepStrictEqual(sellSteps(h([buy(1, 100)]), q(205), lim(100), rates).steps.map(x => x.shares), [0, 0, 1]);
-        // After a step 1 that came at doubling, step 2 is next; after one at +50%, step 3.
-        const atDouble = h([buy(4, 100), { date: '2026-06-01', side: 'SELL', qty: 2, price: 200, gbp: 320 }]);
-        assert.deepStrictEqual(sellSteps(atDouble, q(160), lim(100), rates).steps.map(x => [x.step, x.shares]), [[2, 1]]);
-        const atHalf = h([buy(4, 100), { date: '2026-06-01', side: 'SELL', qty: 2, price: 160, gbp: 256 }]);
-        assert.strictEqual(sellSteps(atHalf, q(160), lim(100), rates), null, 'step 2 was the +50% sale; step 3 waits for +100%');
-        // No forward limit: doubling only.
-        assert.strictEqual(sellSteps(h([buy(4, 100)]), q(190), null, rates), null);
-        assert.deepStrictEqual(sellSteps(h([buy(4, 100)]), q(201), null, rates).steps.map(x => x.step), [1]);
+        assert.deepStrictEqual(sellSteps(h([buy(1, 100)]), q(205), lim(100), rates).steps.map(x => [x.step, x.shares]), [[1, 0], [3, 1]]);
+        // After step 1: step 2 next where the limit is above the price paid, else step 3.
+        const sold = h([buy(4, 100), { date: '2026-06-01', side: 'SELL', qty: 2, price: 160, gbp: 256 }]);
+        assert.deepStrictEqual(sellSteps(sold, q(190), lim(120), rates).steps.map(x => [x.step, x.shares]), [[2, 1]]);
+        assert.strictEqual(sellSteps(sold, q(190), lim(100), rates), null, 'reference is the price paid: step 3 at +100%');
+        // No forward limit: step 1 only, which needs no reference.
+        assert.deepStrictEqual(sellSteps(h([buy(4, 100)]), q(250), null, rates).steps.map(x => [x.step, x.shares]), [[1, 1]]);
         // Pence: the Tradelog's Gbpence is the quote's GBp.
         s = sellSteps(h([{ date: '2026-01-05', side: 'BUY', qty: 3, price: 1000, gbp: 30 }], 'Gbpence'),
             { price: 1600, currency: 'GBp' }, lim(1000), { USD: 1, GBP: 1.25 });

@@ -31,7 +31,7 @@ Derived from the answers below; **the sections are authoritative** and this tabl
 | 4.5  | May top up an existing position          | Yes                                                                                                                 |
 | 4.5a | **A top-up ranks behind a fresh name**    | At comparable merit cash goes to a name the pot does not hold; taking one holding to the 50% cap must be argued |
 | 5.1  | Valid sell reasons                       | falsifier tripped, played out (§5.1a), or a §4 limit breached                                                      |
-| 5.1a | **Played out, in steps**                 | Every holding. First sale gets its cost back, when it has doubled in pounds or its price is **50%** above its reference, whichever comes first; then half of what is left at +50%, the rest at **+100%**. Reference: the forward limit, or the price paid if higher. Whole shares rounded down; a step that rounds to none is skipped (D136) |
+| 5.1a | **Played out, in steps**                 | Every holding. First sale gets its cost back when the holding is worth **50%** more than it cost in pounds; then half of what is left at **+50%** above its reference, the rest at **+100%**. Reference: the forward limit, or the price paid if higher; where it is the price paid, the half step is skipped. Whole shares rounded down; a step that rounds to none is skipped (D136, D139) |
 | 5.2  | Minimum holding period                   | None                                                                                                                |
 | 5.3  | Trim or all-or-nothing                   | Trim                                                                                                                |
 | 6.1  | Valuation signal                         | in the **cheapest 10%** of its own **5-year** history on **P/E or P/OCF**, saying which; P/E-only cheapness with P/OCF above the 40th percentile is flagged `denominatorDrift` |
@@ -485,7 +485,7 @@ stops is the pot arriving at a 50% single position because nobody chose to.
 
 **A** — Trim.
 
-### 5.1a Played out, in steps `[auto]` (10 Dec 2026, D136)
+### 5.1a Played out, in steps `[auto]` (10 Dec 2026, D136, D139)
 
 "Played out" named no target, so nothing could ever reach it. Leo, 10 Dec, for every pot holding
 and not only the thesis-led ones: *"one way to make me feel better mentally is to at least 'zero
@@ -494,18 +494,22 @@ the price against its forward limit.
 
 | Step | When | Sell |
 |---|---|---|
-| 1. Cost back | the holding is worth **twice** what it cost in pounds, or its price is **50%** above its reference, whichever comes first | enough whole shares to get back what the holding cost |
-| 2. Half | its price is **50%** above its reference, after a step 1 that came at doubling | half of the shares left |
+| 1. Cost back | the holding is worth **50%** more than it cost in pounds (Leo, 10 Dec: *"+50% on what I paid"*) | enough whole shares to get back what the holding cost |
+| 2. Half | its price is **50%** above its reference, where the reference is the forward limit | half of the shares left |
 | 3. The rest | its price is **100%** above its reference | everything left |
 
 - **The reference** is the forward limit (§6.7), or the average price paid where that is higher.
   MWA was bought on §6.1 at $23.48 while its no-growth limit was $8.83: measured from the limit
   alone, every step would fire at once and sell the holding at a 2% gain, which is a price, not a
-  thesis playing out. A holding with no forward limit has step 1's doubling and its falsifier.
+  thesis playing out. A holding with no forward limit has step 1 and its falsifier.
+- **Step 2 needs the limit to be the reference.** Where the price paid is the reference, +50% on it
+  is step 1's moment, so selling half of the rest too would take five sixths of the holding at once;
+  the rest waits for step 3 instead. Step 1 is in pounds, so a currency move counts as the cost
+  does; steps 2 and 3 are on the price.
 - **Whole shares, rounded down** (§4.2a). A step that rounds to no shares is skipped, so a single
   share is held until step 3 (Leo, 10 Dec). Steps due on the same day are one sale.
 - **Each step fires once.** The holding's pot sales say which comes next: none, step 1; one, step 2
-  if that sale returned at least twice its shares' cost, else step 3; two or more, step 3. A
+  where the reference is the forward limit, else step 3; two or more, step 3. A
   falsifier's sale ends the holding; a §4 trim, rare at the pot's size, would count as a step, and
   the Review says which step comes next when one happens.
 - **The Scan works it out** every run (`5.1 sell step` in `signals.json`, with the step, the

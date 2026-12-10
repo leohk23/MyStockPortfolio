@@ -111,7 +111,19 @@ function perShareYears(entry, cap, toQuote) {
             shares: c.shares, c, edgar: true };
     }) : [];
     const filled = yahoo.map(r => (r.shares || !ok.shares || !(r.c.shares > 0) ? r : { ...r, shares: r.c.shares, edgar: true }));
-    return [...older, ...filled].map(({ y, inc, shares, c, edgar }) => {
+    // Only the unbroken run back from Yahoo's oldest year: an older year whose share count or revenue
+    // per share is under half or over twice the next newer one's ends the run there. MWA tags
+    // `Revenues` for FY2011 to FY2013 at about $0.05 a share, a different line from the $7 either side,
+    // and agreement on the recent years cannot see that.
+    const jump = (a, b) => a > 0 && b > 0 && (a / b > 2 || a / b < 0.5);
+    const revPs = x => (Number.isFinite(x?.y?.rev) && x.shares ? x.y.rev / x.shares : null);
+    const run = [];
+    for (const r of [...older].reverse()) {
+        const next = run[0] || filled[0];
+        if (next && (jump(r.shares, next.shares) || jump(revPs(r), revPs(next)))) break;
+        run.unshift(r);
+    }
+    return [...run, ...filled].map(({ y, inc, shares, c, edgar }) => {
         const ps = v => (shares && Number.isFinite(v) ? v / shares * toQuote : null);
         const fcf = Number.isFinite(c.cfo) && Number.isFinite(c.capex) ? c.cfo - Math.abs(c.capex) : null;
         return {
@@ -405,6 +417,9 @@ if (require.main === module && process.argv.includes('--selftest')) {
     const noRev = perShareYears(yEntry, offRev, 1);
     assert.strictEqual(noRev[0].rev, null); assert.ok(noRev[0].fcf > 0);
     assert.strictEqual(evidenced(noRev, 'fcf').years, 3, 'with revenue three apart, three years with both beat five without');
+    // A year whose revenue per share is a different line ends the run: it and everything older go.
+    const gap = structuredClone(eCap); gap['2020-12-31'].rev = 8;
+    assert.deepStrictEqual(perShareYears(yEntry, gap, 1).map(y => y.fy.slice(0, 4)), ['2021', '2022', '2023', '2024', '2025']);
 
     // pb_roe: at P/B 1 the price implies ROE = r; the limit pays book × (ROE − g)/(r − g).
     const bank = [{ fy: '2024-12-31', bv: 50, roe: 0.13 }, { fy: '2025-12-31', bv: 50, roe: 0.13 }];

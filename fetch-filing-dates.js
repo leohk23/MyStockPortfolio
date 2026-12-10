@@ -99,6 +99,7 @@ const DURATION = {
         'RevenueFromContractWithCustomerIncludingAssessedTax'],
     nic: ['NetIncomeLossAvailableToCommonStockholdersBasic', 'NetIncomeLoss'],
 };
+const RESTATED = new Set(['rev', 'nic']);   // the newest filing of a year wins for these (capitalFacts)
 
 // D138: diluted shares per fiscal year, every year on the basis of the NEWEST annual filing. A 10-K
 // restates its comparative years after a split, so two filings that share a year show the split as
@@ -139,12 +140,19 @@ function capitalFacts(facts) {
     // figure the market actually saw. EDGAR does not list a year's rows in filing order (Netflix's
     // restated FY2024 EPS comes before the original), so the date decides, not the position. Across
     // tags the order of the list decides, as before.
+    //
+    // Except revenue and income to common (D138), which exist to measure growth: there the NEWEST
+    // filing of a year wins, as backfill-earnings.js has it, because a restatement puts an old year on
+    // the newer one's footing. MWA's FY2015 as first filed carries Anvil, sold in FY2017, and reads
+    // 46% above FY2016; restated it is continuing operations like every later year.
     const take = (key, tags, keep) => {
+        const newest = RESTATED.has(key);
         for (const tag of tags) {
             const first = {};
             for (const x of Object.values(facts?.facts?.['us-gaap']?.[tag]?.units || {}).flat()) {
                 if (typeof x.val !== 'number' || !/^(10-K|20-F)$/.test(x.form || '') || x.fp !== 'FY' || !keep(x)) continue;
-                if (!first[x.end] || (x.filed || '') < (first[x.end].filed || '')) first[x.end] = x;
+                const was = first[x.end]?.filed || '', is = x.filed || '';
+                if (!first[x.end] || (newest ? is > was : is < was)) first[x.end] = x;
             }
             for (const [end, x] of Object.entries(first)) {
                 byYear[end] = byYear[end] || {};
@@ -549,13 +557,16 @@ function selftest() {
     const bad = structuredClone(shares);
     bad.facts['us-gaap'].WeightedAverageNumberOfDilutedSharesOutstanding.units.shares[4].val = 80;
     assert.deepStrictEqual(Object.keys(dilutedShares(bad)), ['2024-12-31', '2023-12-31', '2022-12-31']);
-    // The earliest filing of a year wins whatever the row order, and the list order picks the tag.
+    // The earliest filing of a year wins whatever the row order; for revenue and income the newest
+    // (restated) one does; and the list order picks the tag.
     const cf = { facts: { 'us-gaap': {
         Assets: { units: { USD: [{ form: '10-K', fp: 'FY', end: '2024-12-31', filed: '2025-02-01', val: 9 }] } },
-        Revenues: { units: { USD: [y('2024-01-01', '2024-12-31', '2026-02-01', 120), y('2024-01-01', '2024-12-31', '2025-02-01', 100)] } },
-        RevenueFromContractWithCustomerExcludingAssessedTax: { units: { USD: [y('2024-01-01', '2024-12-31', '2025-01-01', 90)] } },
+        GrossProfit: { units: { USD: [y('2024-01-01', '2024-12-31', '2026-02-01', 60), y('2024-01-01', '2024-12-31', '2025-02-01', 50)] } },
+        Revenues: { units: { USD: [y('2024-01-01', '2024-12-31', '2025-02-01', 100), y('2024-01-01', '2024-12-31', '2026-02-01', 120)] } },
+        RevenueFromContractWithCustomerExcludingAssessedTax: { units: { USD: [y('2024-01-01', '2024-12-31', '2027-01-01', 90)] } },
     } } };
-    assert.strictEqual(capitalFacts(cf)['2024-12-31'].rev, 100);
+    assert.strictEqual(capitalFacts(cf)['2024-12-31'].grossProfit, 50, 'as first filed');
+    assert.strictEqual(capitalFacts(cf)['2024-12-31'].rev, 120, 'as restated, from the first tag that has it');
 
     console.log('selftest ok');
 }
