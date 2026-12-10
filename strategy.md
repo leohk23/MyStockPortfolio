@@ -30,7 +30,8 @@ Derived from the answers below; **the sections are authoritative** and this tabl
 | 4.4  | May hold cash                            | Yes, no ceiling                                                                                                     |
 | 4.5  | May top up an existing position          | Yes                                                                                                                 |
 | 4.5a | **A top-up ranks behind a fresh name**    | At comparable merit cash goes to a name the pot does not hold; taking one holding to the 50% cap must be argued |
-| 5.1  | Valid sell reasons                       | falsifier tripped · thesis played out · breached a §4 limit                                                      |
+| 5.1  | Valid sell reasons                       | falsifier tripped, played out (§5.1a), or a §4 limit breached                                                      |
+| 5.1a | **Played out, in steps**                 | Every holding. First sale gets its cost back, when it has doubled in pounds or its price is **50%** above its reference, whichever comes first; then half of what is left at +50%, the rest at **+100%**. Reference: the forward limit, or the price paid if higher. Whole shares rounded down; a step that rounds to none is skipped (D136) |
 | 5.2  | Minimum holding period                   | None                                                                                                                |
 | 5.3  | Trim or all-or-nothing                   | Trim                                                                                                                |
 | 6.1  | Valuation signal                         | in the **cheapest 10%** of its own **5-year** history on **P/E or P/OCF**, saying which; P/E-only cheapness with P/OCF above the 40th percentile is flagged `denominatorDrift` |
@@ -39,9 +40,10 @@ Derived from the answers below; **the sections are authoritative** and this tabl
 | 6.4  | Dry-powder signal                        | at**£750** uninvested, then every **£250**                                                            |
 | 6.5  | Thesis review                            | sweep them**all, every week**                                                                                 |
 | 6.6  | Breaking news                            | both — weekly Sweep*and* a market-reaction proxy the Scan can see                                                |
-| 6.7  | **What the price assumes** (annotation)  | Each name's lens gives a **forward limit**: the price at which what the price assumes meets what the filings show. Rides on every §6.1 hit; above its limit is flagged `valueTrap`, never vetoed. **Decides nothing yet** (D134) |
+| 6.7  | **What the price assumes** (annotation)  | Each name's lens gives a **forward limit**: the price at which what the price assumes meets what the filings show. Rides on every §6.1 hit; above its limit is flagged `valueTrap`, never vetoed there. It sets §6.8's ceiling and §5.1a's reference (D134, D136) |
+| 6.8  | **Thesis-led route**                     | A name tagged with a thesis in `watchlist.json`, that thesis not `broken` in the newest Review, at or under its forward limit. **Half** the allocation; thesis-led holdings together at most **30%** of contributed capital; the ceiling is the forward limit (D136) |
 | 7.1  | Maximum buys per quarter                 | No limit                                                                                                            |
-| 8.1  | **A buy's limit is its ceiling**         | The highest price at which the name is still in the cheapest 10% (§6.1) on P/E or P/OCF, the higher of the two; above it the proposal ends (D124) |
+| 8.1  | **A buy's limit is its ceiling**         | The highest price at which the name is still in the cheapest 10% (§6.1) on P/E or P/OCF, the higher of the two; above it the proposal ends (D124). A thesis-led buy's ceiling is its forward limit (§6.8) |
 | 7.2  | Local fact-check before execution        | **Mandatory**                                                                                                 |
 | 7.2a | **Uncertified earnings size, never veto**| Say which basis and how many years are adjusted; halve the allocation if material. "The data is incomplete" is not a reason to decline |
 | 7.3  | Unsourced figures                        | Not permitted                                                                                                       |
@@ -483,6 +485,34 @@ stops is the pot arriving at a 50% single position because nobody chose to.
 
 **A** — Trim.
 
+### 5.1a Played out, in steps `[auto]` (10 Dec 2026, D136)
+
+"Played out" named no target, so nothing could ever reach it. Leo, 10 Dec, for every pot holding
+and not only the thesis-led ones: *"one way to make me feel better mentally is to at least 'zero
+cost' it, i.e. selling enough gains to cover the cost of the stocks, as the very first step"*, then
+the price against its forward limit.
+
+| Step | When | Sell |
+|---|---|---|
+| 1. Cost back | the holding is worth **twice** what it cost in pounds, or its price is **50%** above its reference, whichever comes first | enough whole shares to get back what the holding cost |
+| 2. Half | its price is **50%** above its reference, after a step 1 that came at doubling | half of the shares left |
+| 3. The rest | its price is **100%** above its reference | everything left |
+
+- **The reference** is the forward limit (§6.7), or the average price paid where that is higher.
+  MWA was bought on §6.1 at $23.48 while its no-growth limit was $8.83: measured from the limit
+  alone, every step would fire at once and sell the holding at a 2% gain, which is a price, not a
+  thesis playing out. A holding with no forward limit has step 1's doubling and its falsifier.
+- **Whole shares, rounded down** (§4.2a). A step that rounds to no shares is skipped, so a single
+  share is held until step 3 (Leo, 10 Dec). Steps due on the same day are one sale.
+- **Each step fires once.** The holding's pot sales say which comes next: none, step 1; one, step 2
+  if that sale returned at least twice its shares' cost, else step 3; two or more, step 3. A
+  falsifier's sale ends the holding; a §4 trim, rare at the pot's size, would count as a step, and
+  the Review says which step comes next when one happens.
+- **The Scan works it out** every run (`5.1 sell step` in `signals.json`, with the step, the
+  shares and why), and the Review issues it as a `played-out` verdict, which emails Leo. He
+  records the sale in the Tradelog's `Pot` column like any pot trade.
+- A tripped falsifier still sells everything, at any time.
+
 ---
 
 ## 6. Signals — what wakes the agent
@@ -650,16 +680,37 @@ the filings show; below it, less. On a §6.1 hit, a price above its forward limi
 `valueTrap`: cheap against its own history, yet still assuming more than the evidence. **Flagged,
 never suppressed**, exactly as `oneOff` and `denominatorDrift` are.
 
-**What it does not do yet: decide anything.** No buy, sell or sizing rule reads it, and a proposal's
-limit stays §8.1's ceiling. The thesis-led route that will act on it is designed but not open
-(pot-design.md, O8). A Deep dive may cite a reading in P5 or P6 as evidence, with its base, its rate
-and its date, and should say where the base year is not normal for the company: each reading carries
-the base's mean over the evidence years beside it.
+**What it decides (D136).** The thesis-led route (§6.8): who is eligible and the order's ceiling.
+The sell steps (§5.1a): their reference. On a §6.1 hit it is still an annotation, and a
+cheapness-route proposal's limit stays §8.1's ceiling. A Deep dive may cite a reading in P5 or P6
+as evidence, with its base, its rate and its date, and should say where the base year is not normal
+for the company: each reading carries the base's mean over the evidence years beside it.
 
 **Known limits.** One filed year is the cash base. Stock pay comes off it only where it is on file
 (above). Yahoo's normalized earnings can still carry a one-off, and a recurring EPS taken from the
 company's own adjusted figure usually leaves stock pay out. A bank's book can include its
 preference or AT1 capital. Four or five filed years may not span a cycle.
+
+### 6.8 The thesis-led route `[agent]` (10 Dec 2026, D136)
+
+§6.1 admits only a name in the cheapest tenth of its own five years, and a thesis's winners leave
+that tenth just as the evidence arrives: PANW and SAIL joined the watchlist for T3 on 12 Sep and
+rose 25% and 32% by 4 Dec while every ranking excluded them (pot-design.md, O8). This is the second
+way in. The evidence test sits in the price: the forward limit is built from filed growth, so the
+route buys when the filings have caught up with a thesis, not on the headline.
+
+| Part | Rule |
+|---|---|
+| Eligible | a name tagged with a thesis in `watchlist.json` (`"theses": ["T3"]`), that thesis not `broken` in the newest Review, and the price at or under its forward limit (§6.7). The Scan lists each as `6.8 thesis-led` |
+| Tags | a tag means the thesis is a **tailwind** for the name; one it hurts is never tagged. The Sweep tags a name it adds because a thesis points at it, and may tag one already listed, saying why. Leo may tag by hand |
+| The thesis check | each thesis in `pot/theses.md` names what would break it. The Review grades each `standing` or `broken` every run, from any dated public source. **Nothing has to confirm a thesis first** (Leo, 10 Dec): it may be his own view, and a filing that confirms it arrives too late to act on |
+| Ceiling | the forward limit, copied from `signals.json` onto P1's `**Ceiling:**` line; above it the proposal ends, as §8.1's does |
+| Size | **half** the allocation §4 would give. Thesis-led holdings together at most **30%** of contributed capital, at cost; this cap binds strictly, §4.2a's one share included |
+| P1 | a `**Route:** thesis-led (T3)` line |
+| P2 | states the growth the price assumes and the growth the filings show, on the base that sets the limit |
+| Falsifier | P3's break includes the filed growth falling below what the price assumed when written, or the thesis turning `broken` |
+| Selling | §5.1a, as every holding |
+| Scoring | the paper record and the second reader's calls are split by route, so the two can be compared |
 
 ---
 
@@ -762,6 +813,9 @@ at the market whenever the market is below it, and the proposal ends when the pr
   passes the filter that admitted it.
 - **Caveats, stated then.** Today's names chosen with hindsight, mostly 2023 to 2026, prices
   without dividends, weekly closes.
+
+**A thesis-led buy's ceiling is its forward limit (§6.8, D136)**, for the same reason: the order
+stands while the name passes the test that admitted it, and ends when the price leaves it.
 
 ---
 

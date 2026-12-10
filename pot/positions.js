@@ -100,6 +100,9 @@ function parseProposal(file) {
         // written when present: this file is resent on every Deep dive turn.
         ...(c => c != null ? { ceiling: c } : {})(labelledPrice(order, 'Ceiling')),
         ...(c => c != null ? { pricedAt: c } : {})(labelledPrice(order, 'Price when written')),
+        // D136: P1's `**Route:** thesis-led (T3)`. Absent is §6.1's route; only the other is written.
+        ...(m => m ? { route: 'thesis', theses: m[1].match(/\bT\d+\b/g) || [] } : {})(
+            order.match(/\*\*Route:?\*\*[:\s]*thesis-led\b([^\n]*)/i)),
         // Two tiers since 30 Aug. Older proposals carry one unlabelled paragraph; keep it as the
         // break, because that is what a single-threshold falsifier always meant.
         warning: line(falsifier, 'Warning'),
@@ -283,7 +286,11 @@ function orderIssues(p, seen) {
     if (p.pricedAt == null) issues.push('P1 has no **Price when written:** line');
     if (p.limit == null) issues.push('the order has no limit');
     else if (p.ceiling != null && p.limit > p.ceiling) issues.push(`its limit ${p.limit} is above its ceiling ${p.ceiling}`);
-    if (p.ceiling != null && (seen.earnings || seen.cash) && !near(p.ceiling, seen.earnings, CEILING_MATCH) && !near(p.ceiling, seen.cash, CEILING_MATCH))
+    // D136: a thesis-led buy's ceiling is its forward limit, not §6.1's decile edge.
+    if (p.route === 'thesis') {
+        if (p.ceiling != null && seen.forward > 0 && !near(p.ceiling, seen.forward, CEILING_MATCH))
+            issues.push(`its ceiling ${p.ceiling} is not the forward limit the bot published on ${seen.on} (${seen.forward})`);
+    } else if (p.ceiling != null && (seen.earnings || seen.cash) && !near(p.ceiling, seen.earnings, CEILING_MATCH) && !near(p.ceiling, seen.cash, CEILING_MATCH))
         issues.push(`its ceiling ${p.ceiling} matches neither ceiling the bot published on ${seen.on} (P/E ${seen.earnings ?? '–'}, P/OCF ${seen.cash ?? '–'})`);
     if (p.pricedAt != null && seen.price > 0 && !near(p.pricedAt, seen.price, PRICE_MATCH))
         issues.push(`its price when written, ${p.pricedAt}, is far from the quote's ${seen.price} on ${seen.on}`);
@@ -325,6 +332,24 @@ function potHoldings(trades) {
         else if (book[k].costGBP != null) book[k].costGBP = Math.round(book[k].costGBP * 100) / 100;
     }
     return book;
+}
+
+// D136, §6.8: the thesis-led share of the pot. A holding is thesis-led for the buys a thesis-led
+// proposal names, and is marked so (`route`, `theses`); its cost is those buys' pounds. Together they
+// may be at most 30% of contributed capital, at cost, and `roomGBP` is what is left under that.
+const THESIS_CAP = 0.30;
+function thesisShare(book, proposals, paidIn) {
+    const led = new Map(proposals.filter(x => x.route === 'thesis').map(x => [x.id, x.theses || []]));
+    let costGBP = 0;
+    for (const b of Object.values(book)) {
+        const buys = b.trades.filter(t => t.side === 'BUY' && led.has(t.pot));
+        if (!buys.length) continue;
+        b.route = 'thesis';
+        b.theses = [...new Set(buys.flatMap(t => led.get(t.pot)))];
+        costGBP += buys.reduce((a, t) => a + (t.gbp || 0), 0);
+    }
+    const capGBP = Math.round(THESIS_CAP * paidIn * 100) / 100;
+    return { costGBP: Math.round(costGBP * 100) / 100, capGBP, roomGBP: Math.round((capGBP - costGBP) * 100) / 100, cap: THESIS_CAP };
 }
 
 // Through rateFor, not rates[ccy]: prices.json has no GBp key — pence is GBP/100, and only that
@@ -408,6 +433,7 @@ function build({ today = new Date().toISOString().slice(0, 10) } = {}) {
     if (!vaulted.full) throw new Error('holdings.json is sealed and no passphrase is available (.holdings-key or HOLDINGS_KEY)');
     const holdings = vaulted.holdings;
     const quotes = read('prices.json')?.quotes || {};
+    const forwardNames = read('forward.json', {})?.names || {};      // D136: a thesis-led ceiling
     const prev = read('pot/positions.json', {});
     const prevById = new Map((prev.proposals || []).map(x => [x.id, x]));
 
@@ -445,8 +471,9 @@ function build({ today = new Date().toISOString().slice(0, 10) } = {}) {
         let check = {};
         if (parsed.side === 'BUY' && parsed.ticker !== NO_ORDER && parsed.written >= CEILING_FROM && state !== 'withdrawn') {
             const q = quotes[parsed.ticker], was = prevById.get(id)?.ceilingSeen;
-            const ceilingSeen = was && (was.earnings || was.cash) ? was
-                : { on: today, price: q?.price ?? null, earnings: q?.peCeiling ?? null, cash: q?.pocfCeiling ?? null };
+            const ceilingSeen = was && (was.earnings || was.cash || was.forward) ? was
+                : { on: today, price: q?.price ?? null, earnings: q?.peCeiling ?? null, cash: q?.pocfCeiling ?? null,
+                    ...(parsed.route === 'thesis' ? { forward: forwardNames[parsed.ticker]?.limit ?? null } : {}) };
             const issues = orderIssues(parsed, ceilingSeen);
             check = { ceilingSeen, ...(issues.length ? { orderIssues: issues } : {}) };
         }
@@ -523,6 +550,7 @@ function build({ today = new Date().toISOString().slice(0, 10) } = {}) {
     if (unconverted.length) {
         console.log(`  cash carried forward: no rate for ${[...new Set(unconverted)].join(', ')}`);
     }
+    const thesisLed = thesisShare(book, proposals, paidIn);
 
     return {
         note: 'Derived by `npm run pot-book` from Tradelog.xlsx (via holdings.json) and '
@@ -531,6 +559,8 @@ function build({ today = new Date().toISOString().slice(0, 10) } = {}) {
         cashGBP,
         contributions,
         holdings: book,
+        // D136, §6.8: thesis-led holdings together at most 30% of contributed capital, at cost.
+        thesisLed,
         proposals,
         open: proposals.filter(x => x.state === 'accepted').map(x => x.id),
         // D93: names proposed in the last two weeks. Proposing one again needs today's price at or
@@ -816,6 +846,26 @@ if (require.main === module && process.argv.includes('--selftest')) {
         assert.deepStrictEqual(orderIssues({ ...euz, ceiling: undefined, pricedAt: undefined }, seen),
             ['P1 has no **Ceiling:** line', 'P1 has no **Price when written:** line']);
         assert.deepStrictEqual(orderIssues(euz, { on: '2026-11-15', price: null, earnings: null, cash: null }), [], 'nothing published: nothing to compare');
+
+        // D136: a thesis-led proposal names its route, and its ceiling is checked against the forward limit.
+        fs.readFileSync = () => '# PANW\n\n## 1. Order\nBUY **1 share of PANW**, limit @ $132.90.\n**Route:** thesis-led (T3), §6.8.\n'
+            + '**Ceiling:** $132.90: the forward limit, pe_growth on free cash flow less stock pay.\n**Price when written:** $130.10, Nasdaq close.\n\n## 2. Thesis\nx';
+        let panw;
+        try { panw = parseProposal('2026-12-11-0630-PANW.md'); } finally { fs.readFileSync = orig; }
+        assert.deepStrictEqual([panw.route, panw.theses, panw.ceiling], ['thesis', ['T3'], 132.9]);
+        assert.strictEqual(euz.route, undefined, 'no Route line: §6.1, and nothing written');
+        const fseen = { on: '2026-12-11', price: 130, earnings: 300, cash: 280, forward: 132.9 };
+        assert.deepStrictEqual(orderIssues(panw, fseen), [], 'matches the forward limit, not the decile edges');
+        assert.ok(/not the forward limit/.test(orderIssues({ ...panw, ceiling: 300, limit: 300 }, fseen)[0]), 'a decile edge is not its ceiling');
+    }
+
+    // D136: the thesis-led share, at cost against contributed capital, and the holding marked.
+    {
+        const book = { PANW: { trades: [{ side: 'BUY', pot: '2026-12-11-0630-PANW', gbp: 100 }] },
+            TW: { trades: [{ side: 'BUY', pot: '2026-09-14-0906-TW', gbp: 75 }] } };
+        const s = thesisShare(book, [{ id: '2026-12-11-0630-PANW', route: 'thesis', theses: ['T3'] }, { id: '2026-09-14-0906-TW' }], 1500);
+        assert.deepStrictEqual(s, { costGBP: 100, capGBP: 450, roomGBP: 350, cap: 0.3 });
+        assert.deepStrictEqual([book.PANW.route, book.PANW.theses, book.TW.route], ['thesis', ['T3'], undefined]);
     }
 
     // D95: a withdrawn proposal is recognised, opens no two-week window, and is not scored.

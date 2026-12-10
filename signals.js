@@ -181,6 +181,74 @@ const valueTrap = r => (r?.vsLimit > 0
     ? { why: `${(r.vsLimit * 100).toFixed(0)}% above its forward limit (${r.lens}): the price assumes more than the filings show`, vsLimit: r.vsLimit }
     : null);
 
+// §6.8 — the thesis-led route (D136). Every name tagged with a thesis in watchlist.json, with its
+// forward reading; `hit` where the price is at or under the forward limit, which is then its
+// ceiling. Whether the thesis still stands is the Review's call, not this file's (A8): the Deep dive
+// reads it from the newest Review. The names not yet eligible are listed too, with how far each is
+// from its limit, so a quiet route can be told from a dead one.
+function thesisTagged(watch, forward, quotes) {
+    return (watch || []).filter(w => w.theses?.length).map(w => {
+        const q = quotes[w.yahoo] || {}, r = forward?.names?.[w.yahoo];
+        const out = { ticker: w.yahoo, theses: w.theses, price: q.price ?? null, currency: q.currency || null };
+        if (!r || r.limit == null) return { ...out, why: r?.why || r?.limitWhy || (r ? 'no forward limit' : 'no forward reading') };
+        return { ...out, limit: r.limit, limitOn: r.limitOn || null, lens: r.lens, vsLimit: r.vsLimit,
+            hit: q.price > 0 && q.price <= r.limit };
+    });
+}
+
+// §5.1a — played out, in steps (D136). One pot holding against its reference: the forward limit, or
+// the average price paid where that is higher, so a name bought above its limit (MWA on §6.1) is not
+// sold the day it is bought. Returns what is due today, in whole shares rounded down, or null.
+const SELL_STEPS = { doubled: 2, half: 0.5, rest: 1.0 };
+function sellSteps(h, quote, fwd, rates) {
+    const ccy = c => (c === 'Gbpence' ? 'GBp' : c);
+    const px = quote?.price;
+    if (!(h?.qty > 0) || !(px > 0) || !rates?.GBP) return null;
+    const rate = ccy(quote.currency) === 'GBp' ? rates.GBP / 100 : rates[quote.currency];
+    if (!rate) return null;
+    const pxGBP = px * rate / rates.GBP;
+    const buys = (h.trades || []).filter(t => t.side === 'BUY'), sales = (h.trades || []).filter(t => t.side === 'SELL');
+    const boughtQty = buys.reduce((a, t) => a + t.qty, 0);
+    const costGBP = buys.every(t => t.gbp > 0) ? buys.reduce((a, t) => a + t.gbp, 0) : null;
+    // The price paid is in the trade's currency; it can only be a reference in the quote's own units.
+    const paid = boughtQty > 0 && buys.every(t => ccy(t.currency || h.currency) === ccy(quote.currency))
+        ? buys.reduce((a, t) => a + t.qty * t.price, 0) / boughtQty : null;
+    // No forward limit, no reference: such a holding has step 1's doubling and its falsifier.
+    const limit = fwd?.limit > 0 ? fwd.limit : null;
+    const ref = limit ? Math.max(limit, paid || 0) : null;
+    const vsRef = ref ? px / ref - 1 : null;
+    const doubled = costGBP > 0 && h.qty * pxGBP >= SELL_STEPS.doubled * costGBP;
+    // Which step comes next: none sold, step 1; one sale, step 2 if it returned at least twice its
+    // shares' cost (step 1 came at doubling), else step 3; two or more, step 3.
+    let next = 1;
+    if (sales.length === 1) {
+        const s = sales[0], before = buys.filter(t => t.date <= s.date);
+        const per = before.reduce((a, t) => a + (t.gbp || 0), 0) / before.reduce((a, t) => a + t.qty, 0);
+        next = s.gbp / s.qty >= SELL_STEPS.doubled * per ? 2 : 3;
+    } else if (sales.length > 1) next = 3;
+    let left = h.qty;
+    const steps = [];
+    if (next === 1 && (doubled || vsRef >= SELL_STEPS.half)) {
+        const n = Math.min(left, Math.floor(costGBP / pxGBP));
+        steps.push({ step: 1, shares: n, why: doubled ? 'worth twice its cost in pounds' : `${(vsRef * 100).toFixed(0)}% above its reference` });
+        left -= n;
+        next = doubled ? 2 : 3;
+    }
+    if (next === 2 && vsRef >= SELL_STEPS.half) {
+        const n = Math.floor(left / 2);
+        steps.push({ step: 2, shares: n, why: `${(vsRef * 100).toFixed(0)}% above its reference` });
+        left -= n;
+        next = 3;
+    }
+    if (vsRef >= SELL_STEPS.rest) steps.push({ step: 3, shares: left, why: `${(vsRef * 100).toFixed(0)}% above its reference` });
+    const shares = steps.reduce((a, s) => a + s.shares, 0);
+    if (!shares) return null;
+    return { shares, of: h.qty, steps, price: px, currency: quote.currency,
+        reference: ref, referenceIs: limit && limit >= (paid || 0) ? `forward limit (${fwd.lens})` : 'average price paid',
+        vsReference: vsRef == null ? null : Number(vsRef.toFixed(4)), valueGBP: Math.round(h.qty * pxGBP * 100) / 100,
+        costGBP: costGBP == null ? null : Math.round(costGBP * 100) / 100 };
+}
+
 // §6.2 — fell hard, fast. Either window qualifies on its own.
 function fellHard(quote, r = RULES) {
     const hits = [];
@@ -610,6 +678,15 @@ function scan(state, today) {
     valuation.sort((a, b) => a.vsFloor - b.vsFloor);
     valuation.length ? fired.push(...valuation) : quiet.push('6.1 valuation');
 
+    // §6.8 (D136): a tagged name at or under its forward limit. The limit is the order's ceiling.
+    const tagged = thesisTagged(state.watch, state.forward, quotes);
+    const led = tagged.filter(x => x.hit).map(x => ({ rule: '6.8 thesis-led', ticker: x.ticker, where: label(x.ticker),
+        theses: x.theses, price: x.price, ceiling: { price: x.limit, on: x.limitOn, lens: x.lens },
+        forward: forwardView(state.forward.names[x.ticker]) }));
+    if (!state.forward) blocked.push({ rule: '6.8 thesis-led', why: 'no forward reading' });
+    else if (!tagged.length) blocked.push({ rule: '6.8 thesis-led', why: 'no name in watchlist.json carries a thesis tag' });
+    else led.length ? fired.push(...led) : quiet.push('6.8 thesis-led');
+
     const drops = [];
     for (const [t, q] of Object.entries(quotes)) {
         const hit = fellHard(q);
@@ -639,6 +716,17 @@ function scan(state, today) {
         shadow = shadowBook(potPositions, quotes, history, today);
         const rev = reviewDue(potPositions, quotes, today);
         rev.length ? fired.push(...rev) : quiet.push('6.5 thesis review');
+        // §5.1a (D136): the reference needs the forward limit, so a missing reading blocks the rule
+        // rather than measuring every holding from the price paid alone.
+        if (!state.forward) blocked.push({ rule: '5.1 sell step', why: 'no forward reading' });
+        else {
+            const sells = [];
+            for (const [t, h] of Object.entries(potPositions.holdings || {})) {
+                const s = sellSteps(h, quotes[t], state.forward.names?.[t], prices.rates);
+                if (s) sells.push({ rule: '5.1 sell step', ticker: t, where: 'pot', ...s });
+            }
+            sells.length ? fired.push(...sells) : quiet.push('5.1 sell step');
+        }
     }
 
     const vix = quotes['^VIX'];
@@ -672,6 +760,8 @@ function scan(state, today) {
         // §6.7: when the readings were struck and the dollar rate they used, so a reader can tell a
         // fresh reading from a carried one. The readings themselves are in forward.json.
         forward: state.forward ? { updated: state.forward.updated, usdRate: state.forward.usdRate } : null,
+        // §6.8: every tagged name, eligible or not, and how far it sits from its forward limit.
+        thesisTagged: tagged,
         macro: macroNotes(prices.macro, prices.macro?.['GBPUSD=X']?.['1y']),
         dryPowderAlerted: fired.find(f => f.rule === '6.4 dry powder')?.level
             ?? previous?.dryPowderAlerted ?? 0,
@@ -702,6 +792,8 @@ function main() {
         // Sealed since D67; without the passphrase there is no book rather than a book of zeros.
         holdings: (() => { const h = require('./vault').readHoldings(); return h.full ? h.holdings : []; })(),
         potPositions: read('pot/positions.json'),
+        // §6.8: only the thesis tags are read from it here.
+        watch: read('watchlist.json', []),
         previous: read('signals.json'),
         // D122: when the newest full Deep dive ran, from its ranking's stamp, in whichever folder
         // holds it (D99, D128).
@@ -728,6 +820,8 @@ function main() {
         for (const f of list.slice(0, 8)) {
             if (f.pctile != null) console.log(`     ${(f.ticker + ' ').padEnd(10)} [${f.cheapOn}] PE ${f.pe.toFixed(1)} = ${ordinal(Math.round(f.pctile*100))} pctile${f.cash?.pctile != null ? `, P/OCF ${f.cash.pocf.toFixed(1)} = ${ordinal(Math.round(f.cash.pctile*100))}` : ', no P/OCF'} (low ${f.floor.toFixed(1)} ${f.floorDate}, median ${f.median.toFixed(1)})${f.ceiling ? `, ceiling ${f.ceiling.price} on ${f.ceiling.on}` : ''}  ${f.where}${f.denominatorDrift ? '  DRIFT?' : ''}${f.oneOff ? '  ONE-OFF? ' + f.oneOff.why : ''}${f.epsStale ? '  STALE EPS' : ''}${f.forward?.vsLimit != null ? `  fwd ${pct(f.forward.vsLimit)} vs limit ${f.forward.limit} (${f.forward.lens})` : ''}${f.valueTrap ? '  VALUE TRAP?' : ''}`);
             else if (f.hits) console.log(`     ${(f.ticker || '').padEnd(10)} ${f.hits.map(h => `${h.window || h.what} ${pct(h.move)}`).join(', ')}  ${f.where || ''}`);
+            else if (f.rule === '6.8 thesis-led') console.log(`     ${(f.ticker + ' ').padEnd(10)} [${f.theses.join(', ')}] ${f.price} at or under its forward limit ${f.ceiling.price} (${f.ceiling.lens}, on ${f.ceiling.on})  ${f.where}`);
+            else if (f.rule === '5.1 sell step') console.log(`     ${(f.ticker + ' ').padEnd(10)} SELL ${f.shares} of ${f.of}: ${f.steps.map(s => `step ${s.step} ${s.shares} (${s.why})`).join(', ')}; reference ${f.reference}, ${f.referenceIs}`);
             else console.log(`     ${JSON.stringify(f)}`);
         }
         if (list.length > 8) console.log(`     …and ${list.length - 8} more`);
@@ -737,6 +831,8 @@ function main() {
     const rd = out.reportedSinceDeepDive;
     console.log(`  reported since the Deep dive of ${rd.since ? rd.since.slice(0, 16).replace('T', ' ') : '–'}: `
         + (rd.names.length ? rd.names.map(r => `${r.ticker} ${r.reported} (${r.where})`).join(', ') : 'none'));
+    if (out.thesisTagged.length) console.log(`  thesis-tagged: ` + out.thesisTagged.map(x => `${x.ticker} [${x.theses.join(', ')}] `
+        + (x.vsLimit != null ? `${pct(x.vsLimit)} vs limit ${x.limit}` : x.why)).join(', '));
     console.log(`\nwrote signals.json (${out.fired.length} fired, ${out.instructions.length} instruction${out.instructions.length === 1 ? '' : 's'})`);
 }
 
@@ -966,9 +1062,62 @@ function selftest() {
         assert.ok(readForward({ names: {}, updated: '2026-12-06T09:59Z' }, '2026-12-06T10:00Z').forward);
         assert.ok(readForward(null, 'x').why.startsWith('no forward.json'));
     }
+    // §6.8 (D136): a tagged name at or under its forward limit fires, with the limit as its ceiling;
+    // every tagged name is listed with how far it is from its limit.
+    {
+        const fwd = { names: { X: { lens: 'reverse_dcf', limit: 150, limitOn: 'cash', vsLimit: -0.0667 },
+            Z: { lens: 'pe_growth', limit: 100, limitOn: 'earnings', vsLimit: 1.5 } } };
+        const watch = [{ yahoo: 'X', theses: ['T3'] }, { yahoo: 'Y' }, { yahoo: 'Z', theses: ['T1'] }, { yahoo: 'W', theses: ['T2'] }];
+        const quotes = { X: { price: 140, currency: 'USD' }, Z: { price: 250, currency: 'USD' }, W: { price: 9 } };
+        const s = scan({ prices: { quotes }, history: null, held: new Set(), holdings: [], potPositions: null,
+            previous: null, forward: fwd, watch }, T);
+        const led = s.fired.filter(f => f.rule === '6.8 thesis-led');
+        assert.deepStrictEqual(led.map(f => [f.ticker, f.ceiling.price, f.theses[0]]), [['X', 150, 'T3']]);
+        assert.deepStrictEqual(s.thesisTagged.map(x => x.ticker), ['X', 'Z', 'W'], 'untagged names are not listed');
+        assert.strictEqual(s.thesisTagged[2].why, 'no forward reading');
+        assert.ok(scan({ prices: { quotes }, history: null, held: new Set(), holdings: [], potPositions: null,
+            previous: null, forward: fwd, watch: [] }, T).blocked.some(b => b.rule === '6.8 thesis-led'), 'no tags: blocked, not quiet');
+    }
+    // §5.1a (D136): the sell steps, from the trades alone. $1 = £0.80 here.
+    {
+        const rates = { USD: 1, GBP: 1.25 };
+        const buy = (qty, price, date = '2026-01-05') => ({ date, side: 'BUY', qty, price, gbp: qty * price * 0.8 });
+        const h = (trades, currency = 'USD') => ({ qty: trades.reduce((a, t) => a + (t.side === 'SELL' ? -t.qty : t.qty), 0), currency, trades });
+        const q = price => ({ price, currency: 'USD' });
+        const lim = limit => ({ lens: 'reverse_dcf', limit });
+        // +60% over a limit equal to the price paid: step 1 at +50%, the cost back in whole shares.
+        let s = sellSteps(h([buy(4, 100)]), q(160), lim(100), rates);
+        assert.deepStrictEqual([s.shares, s.steps.map(x => x.step)], [2, [1]], 'floor(£320 / £128) = 2');
+        // Doubled and +110%: cost back, half of the rest, then the rest. All of it, as one sale.
+        s = sellSteps(h([buy(4, 100)]), q(210), lim(100), rates);
+        assert.deepStrictEqual(s.steps.map(x => [x.step, x.shares]), [[1, 1], [2, 1], [3, 2]]);
+        // Bought above its limit (MWA): measured from the price paid, so nothing fires at +2%.
+        assert.strictEqual(sellSteps(h([buy(10, 23.48)]), q(23.95), lim(8.83), rates), null);
+        // One share: step 1 rounds to none and is skipped; held until +100%.
+        assert.strictEqual(sellSteps(h([buy(1, 100)]), q(160), lim(100), rates), null);
+        assert.deepStrictEqual(sellSteps(h([buy(1, 100)]), q(205), lim(100), rates).steps.map(x => x.shares), [0, 0, 1]);
+        // After a step 1 that came at doubling, step 2 is next; after one at +50%, step 3.
+        const atDouble = h([buy(4, 100), { date: '2026-06-01', side: 'SELL', qty: 2, price: 200, gbp: 320 }]);
+        assert.deepStrictEqual(sellSteps(atDouble, q(160), lim(100), rates).steps.map(x => [x.step, x.shares]), [[2, 1]]);
+        const atHalf = h([buy(4, 100), { date: '2026-06-01', side: 'SELL', qty: 2, price: 160, gbp: 256 }]);
+        assert.strictEqual(sellSteps(atHalf, q(160), lim(100), rates), null, 'step 2 was the +50% sale; step 3 waits for +100%');
+        // No forward limit: doubling only.
+        assert.strictEqual(sellSteps(h([buy(4, 100)]), q(190), null, rates), null);
+        assert.deepStrictEqual(sellSteps(h([buy(4, 100)]), q(201), null, rates).steps.map(x => x.step), [1]);
+        // Pence: the Tradelog's Gbpence is the quote's GBp.
+        s = sellSteps(h([{ date: '2026-01-05', side: 'BUY', qty: 3, price: 1000, gbp: 30 }], 'Gbpence'),
+            { price: 1600, currency: 'GBp' }, lim(1000), { USD: 1, GBP: 1.25 });
+        assert.deepStrictEqual([s.shares, s.referenceIs], [1, 'forward limit (reverse_dcf)'], 'floor(£30 / £16) = 1');
+        // Wired into the scan for pot holdings, and blocked without a forward reading.
+        const pot = { cashGBP: 0, proposals: [], holdings: { X: h([buy(4, 100)]) } };
+        const run = forward => scan({ prices: { quotes: { X: q(160) }, rates }, history: null, held: new Set(), holdings: [],
+            potPositions: pot, previous: null, forward, watch: [] }, T);
+        assert.strictEqual(run({ names: { X: lim(100) } }).fired.find(f => f.rule === '5.1 sell step').shares, 2);
+        assert.ok(run(null).blocked.some(b => b.rule === '5.1 sell step'));
+    }
     console.log('selftest ok');
 }
 
 if (process.argv.includes('--selftest')) selftest();
 else if (require.main === module) main();
-module.exports = { nearOwnFloor, oneOffRisk, epsStale, macroNotes, worldBreadth, fellHard, dryPowder, vixStandingOrder, marketShock, reportedSince, reportedForDeepDive, lastFullDeepDive, forwardView, valueTrap, readForward, scan, RULES };
+module.exports = { nearOwnFloor, oneOffRisk, epsStale, macroNotes, worldBreadth, fellHard, dryPowder, vixStandingOrder, marketShock, reportedSince, reportedForDeepDive, lastFullDeepDive, forwardView, valueTrap, readForward, thesisTagged, sellSteps, scan, RULES };

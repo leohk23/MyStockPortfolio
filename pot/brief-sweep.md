@@ -171,7 +171,10 @@ and yen depreciation carefully."* Ask of every candidate: **is this the 7532.T m
   a day while testing, and a date alone makes the second run overwrite the first. Never reuse a
   filename that exists. Append any data gaps to `pot/data-wishlist.md`; and if you
   have candidates, add them to `watchlist.json` (`{"yahoo": "...", "name": "...",
-  "geography": "..."}`), keeping the file valid JSON.
+  "geography": "..."}`), keeping the file valid JSON. Where a thesis is a **tailwind** for a name
+  you add, add `"theses": ["T3"]` to its entry and say so in section 3: that makes it eligible for
+  the thesis-led route (strategy.md §6.8). Never tag a name a thesis hurts. You may tag a name
+  already listed, for the same reason, saying why in section 3.
 - Touch nothing else.
 - **Subagents — Claude runs only (D76).** If a `scout` subagent is available, you may use it for
   single web lookups: **at most 3 per run, at most 3 at once**, one thing each. It runs on a small

@@ -67,6 +67,11 @@ function decide({ names, md = '', signals = null, holdings = [], now = Date.now(
     const scanAt = Date.parse(signals?.generated);
     for (const f of signals?.fired || []) {
         if (f.rule === '6.3 results' && landed(scanAt)) reasons.push(`${f.ticker} reported ${f.reported} (6.3)`);
+        // D136: a sell step the newest Review has not already called played out. Once it has, the
+        // step keeps firing until Leo sells, and must not start a Review on every scan meanwhile.
+        const called = new RegExp('^## ' + String(f.ticker).replace(/[.^$*+?()[\]{}|\\]/g, '\\$&') + ' — played-out', 'm');
+        if (f.rule === '5.1 sell step' && landed(scanAt) && !called.test(md))
+            reasons.push(`${f.ticker} sell step ${(f.steps || []).map(s => s.step).join('+')} (5.1a)`);
     }
 
     const unread = bad.length ? `; ${bad.length} Next checks row(s) with no YYYY-MM-DD date, ignored` : '';
@@ -151,6 +156,11 @@ function selftest() {
     const s63 = { generated: '2026-11-12T06:30:05Z', resultsDue: {}, fired: [{ rule: '6.3 results', ticker: 'AZN.L', reported: '2026-11-12' }] };
     assert.strictEqual(decide({ names: fresh, signals: s63, holdings: ['AZN.L'], now: at('2026-11-12T06:31:00Z') }).due, true);
     assert.strictEqual(decide({ names: ['2026-11-12-0700.md'], signals: s63, holdings: ['AZN.L'], now: at('2026-11-12T08:00:00Z') }).due, false);
+    // D136: a sell step starts a Review once, and not again while the newest Review has called it.
+    const s51 = { generated: '2026-11-12T06:30:05Z', resultsDue: {}, fired: [{ rule: '5.1 sell step', ticker: 'EXPN.L', steps: [{ step: 1 }] }] };
+    r = decide({ names: fresh, signals: s51, now: at('2026-11-12T06:31:00Z') });
+    assert.ok(r.due && /EXPN\.L sell step 1 \(5\.1a\)/.test(r.why), r.why);
+    assert.strictEqual(decide({ names: fresh, md: '## EXPN.L — played-out\n', signals: s51, now: at('2026-11-12T06:31:00Z') }).due, false);
     // nextDue: the earliest of the floor, the night after a booked check, the night after results.
     let n = nextDue({ names: fresh, md, now: at('2026-11-11T08:00:00Z') });
     assert.deepStrictEqual([n.date, n.why], ['2026-11-13', ['two days after the last Review (2026-11-11-0031)', 'EUZ.DE 2026-11-12, booked']]);

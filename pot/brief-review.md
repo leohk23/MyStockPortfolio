@@ -19,7 +19,7 @@ thorough, it is to stop re-reading the repo to reach the same verdicts.
 | `pot/positions.json` | what the pot holds, its cash, and every paper record you are judging |
 | the accepted proposals | the open theses, the subject of the verdicts. A proposal's id is its file name, and it sits in a folder under `pot/proposals/` by its state (D99, D128): today an accepted one is in `pot/proposals/bought/`. Find each by its id anywhere under `pot/proposals/`, so a change of folders cannot hide one; `pot/positions.json` carries every state |
 | `prices.json` | marks and `epsStale`, for the paper record and for checking a thesis's numbers |
-| `pot/theses.md` | Leo's standing views, where one bears on a thesis you are judging |
+| `pot/theses.md` | Leo's standing views, where one bears on a thesis you are judging, and each one's **Would break it** line, which you grade every run |
 | `pot/calls.md` | the second reader's dated tests. Its **Due** table is what you score (D106) |
 
 `AGENTS.md` is already in your context before you start — you do not need to open it, and reading
@@ -64,7 +64,7 @@ be the last one.
 | `hold` | neither tier tripped | nothing. Say what you checked and what would change it |
 | `warned` | warning tripped | **no sale.** Name what to watch and by when |
 | `broken` | break tripped | a SELL instruction, §5.1(1) |
-| `played-out` | the thesis's own target has been reached | a SELL instruction, §5.1(2) |
+| `played-out` | `signals.json` fired `5.1 sell step` for it (§5.1a) | a SELL instruction for exactly the shares it gives, §5.1(2) |
 | `breach` | the position broke a §4 limit | a TRIM instruction, §5.1(3) |
 
 **§5.1 is deliberately tight, and you will want to break it.** "It has fallen a long way", "it has
@@ -72,6 +72,20 @@ run up", "the multiple has re-rated", "it would be prudent to take some off" —
 sell reason, and Leo wrote the rule specifically to exclude them. With roughly a dozen decisions a
 year, churn is the enemy. If you believe a position should go for a reason not in the table, say so
 in prose and produce **no instruction**; that is a proposal for Leo to change §5.1, not a trade.
+
+**Played out is arithmetic now (§5.1a, D136).** The Scan works out the steps for every holding,
+and a `5.1 sell step` entry gives the shares, the step and why: getting the cost back, half of the
+rest, or the rest. Copy it into the Instruction with a day limit at its `price`; do not recompute
+it. If you think it is wrong, issue it anyway and say why beside it: Leo decides. No entry, no
+`played-out`.
+
+## The theses — standing or broken, every run (D136)
+
+Grade each thesis in `pot/theses.md` against its **Would break it** line: `broken` only on dated
+public evidence that the line has happened, from any source `pot/sources.md` allows; otherwise
+`standing`. Nothing has to confirm a thesis. One search per thesis is enough, and "nothing new" is
+a full answer. A `broken` thesis closes the thesis-led route (strategy.md §6.8) to new buys, and
+is a `broken` verdict for any holding whose proposal carries `**Route:** thesis-led` with it.
 
 ## The paper record — always, funded or not
 
@@ -180,6 +194,12 @@ model: pending, lane: review, date: <today>, tokens: pending
 
 ## Instruction        <only if broken, played-out or breach>
 **SELL <qty> <TICKER> ... day limit @ <price>.** <costs, and the §5.1 clause invoked>
+
+## Theses             <always, headed exactly so>
+
+| thesis | standing or broken | evidence | source |
+|---|---|---|---|
+| T1 | standing | <what you checked, or "nothing new"> | <link, or –> |
 
 ## Calls              <only if any were due, headed exactly so>
 

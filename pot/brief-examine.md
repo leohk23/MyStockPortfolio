@@ -46,7 +46,10 @@ All of it, provided the evidence is cited and the change is visible:
 - **Amend** any part of a proposal: its thesis, falsifier, review date, numbers, size or limit. A
   buy's limit is its ceiling, copied from `signals.json` with the price when written on P1's
   `**Ceiling:**` and `**Price when written:**` lines (D124). You may lower the limit, never raise it
-  above the ceiling, and a proposal of your own carries both lines.
+  above the ceiling, and a proposal of your own carries both lines. A `**Route:** thesis-led`
+  proposal's ceiling is its forward limit, from the `6.8 thesis-led` hit (§6.8, D136); its thesis
+  must not be `broken` in the newest Review, and its size is half the allocation within
+  `thesisLed.roomGBP`.
 - **Change a verdict** in the ranking: PROPOSE, STANDS, WAIT or EXCLUDE. Raising a name to PROPOSE
   means writing its proposal, to the full §8 contract, under the **same `<stamp>`**, headed exactly
   `model: pending, lane: examine, date: <today>, tokens: pending` so the report credits it to you.

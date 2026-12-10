@@ -261,6 +261,29 @@ today's price as below, and §4.2 is judged there, but the run's orders together
 cash at their ceilings, since the pot does not borrow. Where they do not, the last order takes one
 share fewer.
 
+## The thesis-led route — `6.8 thesis-led` in `signals.json` (§6.8, D136)
+
+The second way in. A name tagged with a thesis in `watchlist.json` whose price is at or under its
+**forward limit** fires `6.8 thesis-led`. Rank it like a §6.1 hit, with a verdict: for it, the
+forward limit is §2.4's valuation filter in place of the cheapest decile, so it is never excluded
+for being outside that decile. `signals.json` → `thesisTagged` lists every tagged name and how far
+each sits from its limit.
+
+- **The thesis must not be `broken`** in the newest Review's `## Theses` table. Not yet graded
+  counts as standing. Nothing has to confirm it first.
+- **P1 carries `**Route:** thesis-led (T<n>)`**, and its `**Ceiling:**` is the hit's
+  `ceiling.price`, written as "the forward limit, <lens> on <cash or earnings>". Copy it, never
+  derive it; the second reader may lower it, never raise it.
+- **Size: half the allocation §4 would give**, and at its ceiling no more than
+  `pot/positions.json` → `thesisLed.roomGBP`, the room left under the route's 30% of contributed
+  capital. That cap is strict, §4.2a's one share included: one that does not fit is WAIT.
+- **P2 adds `**What the price assumes:**`**, from the hit's `forward`: the growth a year the price
+  assumes, the growth the filings show, the base, r and its date.
+- **P3's break includes** the filed growth falling below what the price assumed today, or the
+  thesis turning `broken`.
+- A name that is both a §6.1 hit and a 6.8 hit goes through §6.1, at the full allocation, and the
+  thesis is a reason, not the route. Everything else here applies to both routes unchanged.
+
 ## Size in whole shares
 
 Leo does not buy fractional shares. So a position is `floor(allocation ÷ price in GBP)` and the

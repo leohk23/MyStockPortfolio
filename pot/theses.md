@@ -3,28 +3,37 @@
 Directional priors the lanes carry into their reading. Not rules, not signals, not orders: a thesis
 changes what you go looking for and what you weigh, never what you must conclude.
 
-Read by two lanes:
+Read by three lanes:
 
 - **Sweep**, as a bias in *What to bias towards, and against*. The pay-off is second-order — not
   the obvious name the thesis points at, which is already priced, but who gets cheaper inputs and
-  whose pricing power goes.
+  whose pricing power goes. It also **tags** a name a thesis is a tailwind for (below).
+- **Review**, which grades each thesis `standing` or `broken` against its **Would break it** line,
+  every run (D136).
 - **Deep dive**, as a standing list of where to look under Rule 3, which already sends
-  `competitive` and `secular` risks outside the company's own filings.
+  `competitive` and `secular` risks outside the company's own filings, and for the thesis-led route.
 
 **Not** read by the Scan. `signals.json` holds machine-checkable state; a thesis is interpretation,
-and A8 keeps those apart. There is nothing here for `signals.js` to compute.
+and A8 keeps those apart. The Scan reads only the tags in `watchlist.json`.
 
 A thesis is a prior, not a conclusion. It earns a mention in the output only where it actually
 bears on the name — a candidate that touches no thesis here is not worse for it, and no thesis is
 on its own an argument for buying anything.
 
+**The thesis-led route (strategy.md §6.8, D136).** A name tagged in `watchlist.json` with
+`"theses": ["T3"]` may be bought on the thesis while that thesis is not `broken`, if its price is at
+or under its forward limit, which is built from filed growth. A tag means the thesis is a
+**tailwind** for the name; a name it hurts is never tagged. Nothing has to confirm a thesis before
+the route may use it (Leo, 10 Dec): it may be his own view, and a filing that confirms it comes too
+late to act on. What a thesis must carry instead is what would break it.
+
 > **Two guards were designed and parked** (7 Sep 2026), by Leo, deliberately, while the shape is
 > tested: a required dated falsifier on every thesis with the Review lane checking it, and a
 > requirement that the Sweep name what each thesis argues *against*, including inside Leo's own
-> book. Without them this file can become a confirmation-bias engine — the Sweep goes and finds
-> the evidence. `brief-deepdive.md` Rule 4 is unaffected and still bites on its own: a dominant
-> risk whose earliest observable is undated or more than two quarters out halves the order,
-> whatever a thesis says about it.
+> book. **The first is now built, lightly (D136):** each thesis has a **Would break it** line, from
+> any dated public source, undated, which the Review checks. `brief-deepdive.md` Rule 4 is
+> unaffected and still bites on its own: a dominant risk whose earliest observable is undated or
+> more than two quarters out halves the order, whatever a thesis says about it.
 
 ---
 
@@ -44,6 +53,10 @@ majority of production work rather than only for benchmarks.
 
 **Where it already touches Leo** — the book is ~66% US with megacap tech in the four largest
 positions, so this is a headwind to what he already owns before it is an opportunity anywhere else.
+
+**Would break it** — the gap between the best open-weight Chinese model and the best US frontier
+model widens for two quarters running on the public leaderboards; or the Chinese labs stop releasing
+open weights. (Approved by Leo, 10 Dec 2026.)
 
 **Confidence** — medium. This is Leo's own view and not the consensus one; treat it as a place to
 look, not as settled.
@@ -78,6 +91,9 @@ the buyer needs fewer seats, or pays for an outcome instead of a seat.
 model; T2 attacks the margin of whoever sells the application on top. Cheap open weights are one
 mechanism by which T2 arrives, so evidence for T1 raises the prior on T2, but each has its own
 victims and they can be right independently.
+
+**Would break it** — seat counts at the large seat-priced vendors keep growing through two years of
+agent roll-outs, with no move to usage or outcome pricing. (Approved by Leo, 10 Dec 2026.)
 
 **Confidence** — medium, and specifically *not* a verdict on any name. This thesis is a place to
 look, not a conclusion to reach: a company can be inside it and still win, and a proposal that
@@ -125,6 +141,11 @@ and T3 (AI Control Tower). A proposal on NOW must weigh both, not pick the one i
 
 **Relationship to T1 and T2** — T1 and T2 say who loses margin as agents spread; T3 says who is paid
 to keep them under control. A name can be hurt by T2 and helped by T3 at the same time.
+
+**Would break it** — the large platforms give agent identity and governance away inside what
+customers already pay for, so no independent vendor reports revenue from it. A slipping regulatory
+deadline does not break it: the security case stands without regulation. (Approved by Leo, 10 Dec
+2026.)
 
 **Confidence** — medium on the need, low on regulation as the driver. The regulatory calendar is
 contested and may slip; the security case does not depend on it.

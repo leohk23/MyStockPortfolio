@@ -273,12 +273,13 @@ function callsPage(rows, bad, today) {
     const open = c => [c.id, c.name, c.test, c.by, c.expect, c.ifFails];
     const openHead = ['id', 'name', 'test', 'by', 'expected', 'if it fails'];
     const models = [...new Set(rows.map(c => c.model))].sort();
-    const tally = m => {
-        const mine = rows.filter(c => c.model === m);
-        return [m, mine.filter(c => c.right === true).length, mine.filter(c => c.right === false).length,
-            mine.filter(c => c.state === 'scored' && c.right === null).length,
-            mine.filter(c => c.state !== 'scored').length];
-    };
+    const count = (label, mine) => [label, mine.filter(c => c.right === true).length, mine.filter(c => c.right === false).length,
+        mine.filter(c => c.state === 'scored' && c.right === null).length,
+        mine.filter(c => c.state !== 'scored').length];
+    const tally = m => count(m, rows.filter(c => c.model === m));
+    // D136: by route too, once a thesis-led proposal has drawn a call.
+    const routes = rows.some(c => c.route === 'thesis') ? ['thesis-led', 'cheapness'] : [];
+    const routeTally = r => count(r, rows.filter(c => (c.route === 'thesis') === (r === 'thesis-led')));
     return `# Second reader's calls
 
 _${today}. Each dated test the second reader set (D106), with what it expected, scored by the Review
@@ -286,6 +287,7 @@ against the company's own figure. Right means what it expected happened. This me
 judgement; what its research found is in the proposals._
 
 ${models.length ? table(['examiner', 'right', 'wrong', 'void', 'not scored yet'], models, tally) : '_No calls yet._'}
+${routes.length ? '\n' + table(["route", "right", "wrong", "void", "not scored yet"], routes, routeTally) + '\n' : ''}
 ${bad.length ? `\n**Could not be read, so not counted:** ${bad.join(', ')}. A row needs five cells, a date as YYYY-MM-DD, and pass or fail.\n` : ''}
 ## Due
 
@@ -305,11 +307,15 @@ function writeCalls(today) {
     const rankings = require('./proposal-files').list().filter(x => x.file.endsWith('-ranking.md')).map(x => x.rel)
         .sort((a, b) => path.basename(a).localeCompare(path.basename(b)));
     const calls = [], bad = [];
+    // D136: a call on a name the same run proposed through the thesis-led route counts to that route.
+    const led = new Set((read('pot/positions.json', {}).proposals || []).filter(p => p.route === 'thesis').map(p => p.id));
     for (const rel of rankings) {
         const md = fs.readFileSync(rel, 'utf8');
-        const parsed = parseCalls(md, path.basename(rel).replace(/-ranking\.md$/, ''));
+        const stamp = path.basename(rel).replace(/-ranking\.md$/, '');
+        const parsed = parseCalls(md, stamp);
         const model = md.match(/^examined: `([^`]+)`/m)?.[1] || 'unknown';
-        calls.push(...parsed.calls.map(c => ({ ...c, model })));
+        calls.push(...parsed.calls.map(c => ({ ...c, model,
+            route: led.has(`${stamp}-${c.name.replace(/[`*]/g, '').trim()}`) ? 'thesis' : 'cheapness' })));
         bad.push(...parsed.bad);
     }
     let reviews = [];
@@ -533,6 +539,20 @@ function paperTable(rows, dateHeader) {
 ${rows.map(line).join('\n')}`;
 }
 
+// D136: the two ways into the pot, each in its own table once the thesis-led route has named
+// anything, with the median of each route's marks that are past the noise.
+function byRoute(rows) {
+    if (!rows.some(r => r.route === 'thesis')) return paperTable(rows, 'named');
+    const median = list => {
+        const v = list.filter(r => r.m && r.m.days >= NOISE_DAYS).map(r => r.m.ret).sort((a, b) => a - b);
+        return v.length ? `median ${pct1(v.length % 2 ? v[v.length >> 1] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2)} over ${v.length} mark${v.length === 1 ? '' : 's'} past ${NOISE_DAYS} days`
+            : `no mark past ${NOISE_DAYS} days yet`;
+    };
+    const part = (title, list) => `### ${title}\n\n${median(list)}.\n\n${paperTable(list, 'named')}`;
+    return [part('Thesis-led route (strategy.md §6.8)', rows.filter(r => r.route === 'thesis')),
+        part('Cheapness route (§6.1)', rows.filter(r => r.route !== 'thesis'))].join('\n\n');
+}
+
 function writePaper(pos, hist) {
     const found = discoveries();
     // Each proposal is its own call, but `written` is a DATE and the cycle runs several times a
@@ -543,8 +563,10 @@ function writePaper(pos, hist) {
     const byDay = new Map();
     for (const p of ((pos && pos.proposals) || [])) {
         if (!p.written || !p.ticker || p.ticker === 'none') continue;   // cash won: no name to mark
-        const k = `${p.written}|${p.ticker}`;
-        const e = byDay.get(k) || { date: p.written, ticker: p.ticker, n: 0, rejected: p.state === 'rejected' };
+        // D136: split by route, so the thesis-led calls can be read against the cheapness ones.
+        const route = p.route === 'thesis' ? 'thesis' : 'cheapness';
+        const k = `${p.written}|${p.ticker}|${route}`;
+        const e = byDay.get(k) || { date: p.written, ticker: p.ticker, n: 0, rejected: p.state === 'rejected', route };
         e.n++;
         byDay.set(k, e);
     }
@@ -591,7 +613,7 @@ them would hide exactly that. \`×N\` means the same name cleared the bar N time
 cycle runs several times daily and those share a single closing price, so they are **one mark and
 N calls**, not N marks.
 
-${paperTable(proposals, 'named')}
+${byRoute(proposals)}
 
 ## Sweep candidates
 
@@ -1727,6 +1749,20 @@ function selftest() {
         assert.deepStrictEqual(seen, ['sweeps/2026-11-08-0900.md', 'reviews/2026-11-14-0034.md',
             'proposals/archive/2026-11-12-0900-ranking.md']);
         fs.rmSync(root, { recursive: true, force: true });
+    }
+
+    // D136: the two routes apart, on the paper page and in the calls' tally, once a thesis-led one exists.
+    {
+        const m = (ret, days = 30) => ({ entry: 1, now: 1 + ret, days, ret });
+        const rows = [{ date: '2026-12-11', ticker: 'PANW', n: 1, route: 'thesis', m: m(0.2) },
+            { date: '2026-11-02', ticker: 'RMD', n: 1, route: 'cheapness', m: m(0.04) }];
+        const page = byRoute(rows);
+        assert.ok(/### Thesis-led route[\s\S]*median \+20\.0% over 1 mark[\s\S]*### Cheapness route/.test(page), page);
+        assert.strictEqual(byRoute([rows[1]]), paperTable([rows[1]], 'named'), 'one route only: one table, as before');
+        const calls = [{ id: 'a-1', name: 'PANW', test: 't', by: '2026-12-01', expect: 'pass', ifFails: 'x', model: 'm', route: 'thesis', state: 'scored', right: true },
+            { id: 'b-1', name: 'RMD', test: 't', by: '2026-12-01', expect: 'pass', ifFails: 'x', model: 'm', route: 'cheapness', state: 'scored', right: false }];
+        assert.ok(/\| thesis-led \| 1 \| 0 \| 0 \| 0 \|\n\| cheapness \| 0 \| 1 \| 0 \| 0 \|/.test(callsPage(calls, [], '2026-12-11')));
+        assert.ok(!/\| route \|/.test(callsPage([calls[1]], [], '2026-12-11')), 'no thesis-led call: no route table');
     }
 
     console.log('report.js selftest ok');
