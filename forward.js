@@ -90,6 +90,8 @@ function perShareYears(entry, cap, toQuote) {
             // taken from, so growth is measured on the same footing as the base it is applied to.
             norm: ps(y.norm),
             fcf: ps(fcf), rev: ps(y.rev), bv: c.equity > 0 ? ps(c.equity) : null,
+            // D135: stock pay is a cost. Null where it is not on file, never read as zero.
+            sbc: ps(c.sbc), fcfNet: fcf != null && Number.isFinite(c.sbc) ? ps(fcf - c.sbc) : null,
             roe: c.equity > 0 && Number.isFinite(inc) ? inc / c.equity : null,
         };
     });
@@ -141,10 +143,11 @@ function recurringEps(q) {
 // in revenue. Cash or earnings growing faster than sales is margin widening, which runs out; ten
 // years at that rate would credit a decade of it. Earnings growth is read on normalized income where
 // the filings carry it, reported EPS where not.
+const LABEL = { fcf: 'free cash flow', fcfNet: 'free cash flow less stock pay', eps: 'EPS' };
 function evidenced(years, field) {
     const key = field === 'eps' && growthOn(years, 'norm') ? 'norm' : field;
     const on = growthOn(years, key), sales = growthOn(years, 'rev');
-    if (!on) return { why: `no ${field} per share three filed years apart` };
+    if (!on) return { why: `no ${LABEL[field] || field} per share three filed years apart` };
     const g = sales ? Math.min(on.g, sales.g) : on.g;
     return { g: round(g), on: key, [key]: round(on.g), rev: sales ? round(sales.g) : null, from: on.from, to: on.to,
         limitedBy: sales && sales.g < on.g ? 'revenue' : key };
@@ -166,12 +169,25 @@ function dcf(price, base, baseOn, years, r, field) {
     const span = years.filter(y => Number.isFinite(y[key]) && (!ev.from || y.fy >= ev.from));
     const mean = span.length > 1 ? span.reduce((s, y) => s + y[key], 0) / span.length : null;
     return {
-        base: { on: baseOn, fy: base.fy || null, value: round(base.v), ...(mean != null ? { mean: round(mean), years: span.length } : {}) },
+        base: { on: baseOn, fy: base.fy || null, value: round(base.v),
+            ...(base.stockPay != null ? { beforeStockPay: round(base.before), stockPay: round(base.stockPay) } : {}),
+            ...(mean != null ? { mean: round(mean), years: span.length } : {}) },
         assumes: assumes == null ? null : round(assumes),
         ...(assumes == null ? { assumesWhy: 'outside -50% to +100% a year' } : {}),
         evidence: { ...ev, ...(ev.g > r ? { credited: round(credited) } : {}) },
         limit: round(limit), vsLimit: limit > 0 ? round(price / limit - 1) : null,
     };
+}
+
+// The cash figure a reading uses (D135): free cash flow less stock pay where stock pay is on file for
+// the newest cash year AND for a year about three before it, so the base and its growth are one
+// figure; plain free cash flow otherwise, and the base says so. Yahoo carries no stock pay for
+// most names outside the US.
+function cashField(years) {
+    const newest = [...years].reverse().find(y => Number.isFinite(y.fcf));
+    if (!newest || !Number.isFinite(newest.fcfNet)) return 'fcf';
+    const target = Date.parse(newest.fy) - EVIDENCE_YEARS * 365.25 * DAY;
+    return years.some(y => Number.isFinite(y.fcfNet) && Math.abs(Date.parse(y.fy) - target) <= 45 * DAY) ? 'fcfNet' : 'fcf';
 }
 
 // One name's reading. Inputs: the quote (price, currency, eps, recurring EPS), its per-share filed
@@ -189,18 +205,22 @@ function reading({ t, quote, years, ex, rate, lenses, today }) {
         // Two bases, each with its own evidence: free cash flow per share (the latest filed year)
         // and recurring EPS (trailing). The limit is the HIGHER of the two, saying which, as §8.1's
         // ceiling is the higher of its P/E and P/OCF prices. Either alone misleads somewhere: PANW's
-        // recurring EPS of $0.58 against $5.36 of free cash flow (stock pay and acquired intangibles
-        // weigh on the one, not the other) put the growth its price implies at 61% a year against 27%;
+        // recurring EPS of $0.58 against $3.05 of free cash flow less stock pay (acquired intangibles
+        // weigh on the one, not the other) put the growth its price implies at 61% a year against 35%;
         // AZN.L's heavy reinvestment does the reverse, 14% on the cash against 7% on earnings.
         // pe_growth adds the P/E per point of earnings growth beside the limit, never instead of it.
-        const fcf = latest('fcf');
+        const cf = cashField(years);
+        const fcf = latest(cf);
         const [rec, recOn] = recurringEps(quote);
-        const cash = fcf?.fcf > 0 ? dcf(price, { fy: fcf.fy, v: fcf.fcf }, 'free cash flow', years, rate.r, 'fcf') : null;
+        const cashOn = cf === 'fcfNet' ? LABEL.fcfNet : 'free cash flow (no stock pay on file)';
+        const cash = fcf?.[cf] > 0 ? dcf(price, { fy: fcf.fy, v: fcf[cf], ...(cf === 'fcfNet' ? { before: fcf.fcf, stockPay: fcf.sbc } : {}) },
+            cashOn, years, rate.r, cf) : null;
         const earnings = rec > 0 ? dcf(price, { v: rec }, `trailing ${recOn} EPS`, years, rate.r, 'eps') : null;
         if (!cash && !earnings) return { ...out, why: 'neither free cash flow nor recurring earnings per share is positive' };
         const sides = [['cash', cash], ['earnings', earnings]].filter(([, s]) => s?.limit > 0);
         const [on, best] = sides.sort((a, b) => b[1].limit - a[1].limit)[0] || [];
-        Object.assign(out, { ...(cash ? { cash } : {}), ...(earnings ? { earnings } : {}),
+        Object.assign(out, { ...(cash ? { cash } : fcf ? { cashWhy: `${cashOn} per share is not positive (${fcf.fy})` } : {}),
+            ...(earnings ? { earnings } : {}),
             limit: best ? best.limit : null, limitOn: on || null, vsLimit: best ? best.vsLimit : null,
             ...(best ? {} : { limitWhy: [cash?.evidence?.why, earnings?.evidence?.why].filter(Boolean).join('; ') || 'no limit' }) });
         if (lf.uses === 'pe_growth' && rec > 0) {
@@ -280,6 +300,9 @@ if (require.main === module && process.argv.includes('--selftest')) {
         'EPS too small to give a share count to 2%');
     assert.ok(perShareYears({ years: [{ date: '2023-01-31', eps: 0.174, ni: 4368 }] }, { '2023-01-29': { cfo: 5641, capex: 1833 } }, 1)[0].fcf > 0,
         'three decimals filed: counted');
+    // D135: stock pay comes off free cash flow per share, and is never read as zero where absent.
+    const withPay = perShareYears(entry, { '2026-07-31': { cfo: 300, capex: 100, sbc: 50 } }, 1);
+    assert.strictEqual(withPay[1].fcfNet, 0.75, '(300 − 100 − 50) / 200 shares'); assert.strictEqual(withPay[0].fcfNet, null);
     // A worked reverse DCF: price set at the value of 10% growth on a base of 5; evidence 10% too.
     const yrs = [{ fy: '2023-07-31', fcf: 5 / 1.1 ** 3, rev: 10, eps: 1 }, { fy: '2026-07-31', fcf: 5, rev: 10 * 1.1 ** 3, eps: 1 }];
     const lenses = { bySymbol: { X: { lens: 'reverse_dcf' }, B: { lens: 'pb_roe' }, S: { lens: 'sum_of_parts', check: 'peers' } } };
@@ -297,6 +320,20 @@ if (require.main === module && process.argv.includes('--selftest')) {
     const h = reading({ t: 'X', quote: { price: 100 }, years: hot, rate: { r: 0.1 }, lenses, today: '2026-12-06' });
     near(h.cash.evidence.g, 2, 1e-3, 'tripling a year'); assert.strictEqual(h.cash.evidence.credited, 0.1);
     near(h.limit, presentValue(27, 0.1, 0.1), 0.1, 'the limit credits the rate, not 200% (four figures)');
+    // Stock pay off the base AND off the evidence years, so growth is measured on the base's own figure.
+    const sp = [{ fy: '2023-07-31', fcf: 4, sbc: 1, fcfNet: 3, rev: 10 }, { fy: '2026-07-31', fcf: 8, sbc: 4, fcfNet: 4, rev: 20 }];
+    const s = reading({ t: 'X', quote: { price: 100 }, years: sp, rate: { r: 0.1 }, lenses, today: '2026-12-06' }).cash;
+    assert.strictEqual(s.base.on, 'free cash flow less stock pay');
+    assert.deepStrictEqual([s.base.value, s.base.beforeStockPay, s.base.stockPay], [4, 8, 4]);
+    near(s.evidence.g, (4 / 3) ** (1 / 3) - 1, 1e-3, 'growth of free cash flow less stock pay, not of free cash flow');
+    // Not on file for the year three back: plain free cash flow, and the base says so.
+    const sp2 = [{ fy: '2023-07-31', fcf: 4, rev: 10 }, sp[1]];
+    const s2 = reading({ t: 'X', quote: { price: 100 }, years: sp2, rate: { r: 0.1 }, lenses, today: '2026-12-06' }).cash;
+    assert.strictEqual(s2.base.on, 'free cash flow (no stock pay on file)'); assert.strictEqual(s2.base.value, 8);
+    // Stock pay larger than the cash: no cash base, and the reading says why.
+    const sp3 = [{ fy: '2023-07-31', fcf: 1, sbc: 2, fcfNet: -1, rev: 10 }, { fy: '2026-07-31', fcf: 1, sbc: 3, fcfNet: -2, rev: 20 }];
+    const s3 = reading({ t: 'X', quote: { price: 100, normEps: 1 }, years: sp3, rate: { r: 0.1 }, lenses, today: '2026-12-06' });
+    assert.ok(!s3.cash && /less stock pay per share is not positive/.test(s3.cashWhy), s3.cashWhy);
     // pb_roe: at P/B 1 the price implies ROE = r; the limit pays book × (ROE − g)/(r − g).
     const bank = [{ fy: '2024-12-31', bv: 50, roe: 0.13 }, { fy: '2025-12-31', bv: 50, roe: 0.13 }];
     const pb = reading({ t: 'B', quote: { price: 50 }, years: bank, rate: { r: 0.1 }, lenses, today: '2026-12-06' });

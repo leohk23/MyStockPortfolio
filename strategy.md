@@ -629,9 +629,17 @@ reading onto its §6.1 hit as `forward`.
 Each name's lens comes from `valuation-lenses.json`: by symbol, then by fund type, then by Yahoo
 industry. A lens that is judgement only hands over to its `check` lens where that one has arithmetic.
 
+**Stock pay is a cost (10 Dec 2026, D135).** Free cash flow adds stock-based pay back as if it cost
+nothing, and it is the largest cost of the software names a thesis points at (PANW, FY2026: $5.36 a
+share of free cash flow, $3.05 after stock pay). The cash base takes it off in the base year and in
+every evidence year, so the base and its growth are one figure. Where stock pay is not on file for
+both the base year and the year three before it, the base is plain free cash flow and `base.on` says
+so. Yahoo carries no stock pay for 124 of the 216 names it supplies, mostly outside the US, where it
+is often small. A plain reading is the more generous one, so read its limit as an upper bound.
+
 | Lens | What the price assumes | Evidence | Forward limit |
 |---|---|---|---|
-| `reverse_dcf`, `pe_growth` | growth per share a year, for ten years, on **two bases**: free cash flow per share (the latest filed year) and recurring EPS (trailing: research, then own, then Yahoo's normalized, as §6.1's one-off check reads it) | per-share growth of that base's own figure (free cash flow; normalized income) and of revenue | the price at the evidenced growth, on whichever base gives the **higher** limit, saying which, as §8.1's ceiling is the higher of its two. `pe_growth` adds the P/E per point of earnings growth beside it |
+| `reverse_dcf`, `pe_growth` | growth per share a year, for ten years, on **two bases**: free cash flow less stock-based pay, per share (the latest filed year), and recurring EPS (trailing: research, then own, then Yahoo's normalized, as §6.1's one-off check reads it) | per-share growth of that base's own figure (free cash flow less stock pay; normalized income) and of revenue | the price at the evidenced growth, on whichever base gives the **higher** limit, saying which, as §8.1's ceiling is the higher of its two. `pe_growth` adds the P/E per point of earnings growth beside it |
 | `epv_midcycle` | the share of the price paying for growth: 1 − (mean filed EPS ÷ r) ÷ price | revenue per share growth | mean filed EPS ÷ r. Net cash is not added: debt is not fetched |
 | `pb_roe` | return on equity of 3% + P/B × (r − 3%) | filed return on equity, the mean of three years (income to common over year-end equity) | book × (ROE − 3%) ÷ (r − 3%) |
 | `yield_growth` | payout growth of (r − yield) ÷ (1 + yield) a year | dividends paid per share over the latest twelve months against the same twelve months three years before | the latest twelve months' dividends × (1 + g) ÷ (r − g) |
@@ -648,9 +656,9 @@ limit stays §8.1's ceiling. The thesis-led route that will act on it is designe
 and its date, and should say where the base year is not normal for the company: each reading carries
 the base's mean over the evidence years beside it.
 
-**Known limits.** One filed year is the cash base. Free cash flow leaves stock-based pay out
-(PANW, FY2026: $5.36 a share of free cash flow, $3.05 after $1.77bn of stock pay), which is an open
-question. Yahoo's normalized earnings can still carry a one-off. A bank's book can include its
+**Known limits.** One filed year is the cash base. Stock pay comes off it only where it is on file
+(above). Yahoo's normalized earnings can still carry a one-off, and a recurring EPS taken from the
+company's own adjusted figure usually leaves stock pay out. A bank's book can include its
 preference or AT1 capital. Four or five filed years may not span a cycle.
 
 ---

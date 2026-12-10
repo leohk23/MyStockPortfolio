@@ -84,6 +84,9 @@ const DURATION = {
     cfo: ['NetCashProvidedByUsedInOperatingActivities',
         'NetCashProvidedByUsedInOperatingActivitiesContinuingOperations'],
     capex: ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets'],
+    // D135: stock-based pay, the add-back in the cash flow statement, so the forward reading can take
+    // it off free cash flow. The expense line is the fallback for filers that tag only that.
+    sbc: ['ShareBasedCompensation', 'AllocatedShareBasedCompensationExpense'],
     pretax: [
         'IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest',
         'IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments',

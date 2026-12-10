@@ -32,9 +32,12 @@ const TYPES = [
     // "common" equity is not always net of preference capital (HSBC's equals its total), so for a
     // bank the book can carry its AT1; a Deep dive on a pb_roe name checks the book (O8).
     'annualCapitalExpenditure', 'annualCommonStockEquity',
+    // D135: stock-based pay, so the forward reading's cash base is free cash flow less stock pay.
+    'annualStockBasedCompensation',
 ];
 const FIELD = {
     annualCapitalExpenditure: 'capex', annualCommonStockEquity: 'equity',
+    annualStockBasedCompensation: 'sbc',
     annualCashAndCashEquivalents: 'cash',
     annualTotalAssets: 'assets', annualCurrentLiabilities: 'liabCurrent',
     annualGrossProfit: 'grossProfit', annualTotalRevenue: 'rev',
@@ -147,8 +150,9 @@ if (require.main === module && process.argv.includes('--gaps')) {
         { annualTotalAssets: [{ asOfDate: '2025-12-31', reportedValue: { raw: 100 } }] },
         { annualCapitalExpenditure: [{ asOfDate: '2025-12-31', reportedValue: { raw: -7 } }] },
         { annualCommonStockEquity: [{ asOfDate: '2025-12-31', reportedValue: { raw: 40 } }] },
+        { annualStockBasedCompensation: [{ asOfDate: '2025-12-31', reportedValue: { raw: 3 } }] },
     ] } });
-    assert.deepStrictEqual(p['2025-12-31'], { assets: 100, capex: 7, equity: 40 }, 'capex stored positive, as EDGAR files it');
+    assert.deepStrictEqual(p['2025-12-31'], { assets: 100, capex: 7, equity: 40, sbc: 3 }, 'capex stored positive, as EDGAR files it');
     console.log('selftest ok');
 } else if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });
 module.exports = { parse, TYPES, FIELD, capitalGaps };
