@@ -1,5 +1,12 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Deep-dive additions, 10 December 2026, 06:54 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-12-10 | HKEX monthly cash-market average daily turnover, kept as a local series with the same month a year earlier. | Deep dive 2026-12-10-0654. HKEX's [Monthly Market Highlights](https://www.hkex.com.hk/Market-Data/Statistics/Consolidated-Reports/HKEX-Monthly-Market-Highlights?sc_lang=en) gives November 2026 (HKD226.2bn) only against October (HKD180.7bn) and the year to date (HKD260.3bn, +1.8%). The test booked for 0388.HK is Q4 2026 profit against Q4 2025, and turnover is its leading figure, so without Q4 2025's months the run could only infer the direction. Wanted monthly while 0388.HK/HKXCY is ranked. |
+| 2026-12-10 | HKXCY's complete annual depositary charges. | One Citi notice (USD0.07 per ADR, February 2026) is all this repo has; this run assumed it repeats for both of HKEX's distributions, about 0.30% a year. Wanted once, before any HKXCY order. |
+
 ## LULU ad hoc deep-dive additions, 9 December 2026, 06:42 UTC
 
 | Date | Data wanted | Why and cadence |
