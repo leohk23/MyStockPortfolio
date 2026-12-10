@@ -10,7 +10,7 @@
 //
 // Every setting below is a rule in strategy.md §6.7. Change it there first.
 
-const YEARS = 10;              // forecast years before the long-run rate takes over
+const YEARS = 5;               // forecast years before the long-run rate takes over (D137; ten until 10 Dec)
 const LONG_RUN = 0.03;         // a year after them: ~2% inflation target + 1% real growth
 const PREMIUM = 0.05;          // over the US 10-year yield, for names that report in dollars
 const OTHER_RATE = 0.10;       // a fixed rate for other currencies until their yields are fetched
@@ -139,9 +139,9 @@ function recurringEps(q) {
         : q.normEps > 0 ? [q.normEps, 'vendor recurring'] : [null, null];
 }
 
-// Growth a ten-year stream can be credited with: the LOWER of the per-share growth in the base and
-// in revenue. Cash or earnings growing faster than sales is margin widening, which runs out; ten
-// years at that rate would credit a decade of it. Earnings growth is read on normalized income where
+// Growth the forecast years can be credited with: the LOWER of the per-share growth in the base and
+// in revenue. Cash or earnings growing faster than sales is margin widening, which runs out; five
+// years at that rate would credit five more years of it. Earnings growth is read on normalized income where
 // the filings carry it, reported EPS where not.
 const LABEL = { fcf: 'free cash flow', fcfNet: 'free cash flow less stock pay', eps: 'EPS' };
 function evidenced(years, field) {
@@ -155,7 +155,7 @@ function evidenced(years, field) {
 
 // The limit credits at most the discount rate a year. Growth above it makes each later year worth
 // more today than the one before, so the answer would rest on the years furthest from the evidence:
-// NVDA's 204% a year over three filed years, run for ten, put its limit at $3.2m a share. The
+// NVDA's 204% a year over three filed years, run for ten (as built, D134), put its limit at $3.2m a share. The
 // uncapped figure stays beside it. Decline is not floored: crediting it in full only lowers a limit.
 //
 // `mean` is the base's own average over the filed years the growth is measured across, so a reader
@@ -274,7 +274,8 @@ if (require.main === module && process.argv.includes('--selftest')) {
     const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b}`);
     // presentValue at zero growth and r = LONG_RUN + 7% is a check against the closed form.
     const flat = presentValue(1, 0, 0.10);
-    let want = 0; for (let t = 1; t <= 10; t++) want += 1 / 1.1 ** t; want += 1.03 / 0.07 / 1.1 ** 10;
+    let want = 0; for (let t = 1; t <= YEARS; t++) want += 1 / 1.1 ** t; want += 1.03 / 0.07 / 1.1 ** YEARS;
+    assert.strictEqual(YEARS, 5, 'five forecast years (D137)');
     near(flat, want, 1e-9, 'presentValue at g = 0');
     near(impliedGrowth(presentValue(2, 0.12, 0.1), 2, 0.1), 0.12, 1e-9, 'impliedGrowth inverts presentValue');
     assert.strictEqual(impliedGrowth(100, -1, 0.1), null, 'no growth from a negative base');

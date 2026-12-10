@@ -652,7 +652,7 @@ reading onto its §6.1 hit as `forward`.
 | Setting | Value |
 |---|---|
 | Discount rate, r | the US 10-year yield plus 5 points for a company that reports in dollars (10.02% on 4 Dec 2026); a fixed 10% for other reporting currencies until their yields are fetched. A yield more than **5 days** old gives a dollar reporter no reading at all, and says why |
-| Forecast | **10 years** at one growth rate a year, then **3%** a year forever: about the 2% inflation target of the Fed, the BoE and the ECB, plus 1% real growth. Fixed here, never chosen per proposal |
+| Forecast | **5 years** at one growth rate a year, then **3%** a year forever: about the 2% inflation target of the Fed, the BoE and the ECB, plus 1% real growth. Fixed here, never chosen per proposal. Five, not ten (Leo, 10 Dec 2026, D137): ten years at the filed rate credited three filed years of growth for a decade |
 | Evidence | filed growth per share over **three fiscal years**: the lower of the base's own growth and revenue's, since cash or earnings outgrowing sales is margins widening, which runs out. Each year is divided by its own share count, so issuing shares counts against growth. Company guidance is weighed by the Deep dive, not computed |
 | Credit | the growth credited to a limit is capped at r: above it, each later year is worth more today than the one before, and the answer rests on the years furthest from the evidence. The uncapped figure is shown beside it. Decline is credited in full |
 
@@ -669,7 +669,7 @@ is often small. A plain reading is the more generous one, so read its limit as a
 
 | Lens | What the price assumes | Evidence | Forward limit |
 |---|---|---|---|
-| `reverse_dcf`, `pe_growth` | growth per share a year, for ten years, on **two bases**: free cash flow less stock-based pay, per share (the latest filed year), and recurring EPS (trailing: research, then own, then Yahoo's normalized, as §6.1's one-off check reads it) | per-share growth of that base's own figure (free cash flow less stock pay; normalized income) and of revenue | the price at the evidenced growth, on whichever base gives the **higher** limit, saying which, as §8.1's ceiling is the higher of its two. `pe_growth` adds the P/E per point of earnings growth beside it |
+| `reverse_dcf`, `pe_growth` | growth per share a year, for five years, on **two bases**: free cash flow less stock-based pay, per share (the latest filed year), and recurring EPS (trailing: research, then own, then Yahoo's normalized, as §6.1's one-off check reads it) | per-share growth of that base's own figure (free cash flow less stock pay; normalized income) and of revenue | the price at the evidenced growth, on whichever base gives the **higher** limit, saying which, as §8.1's ceiling is the higher of its two. `pe_growth` adds the P/E per point of earnings growth beside it |
 | `epv_midcycle` | the share of the price paying for growth: 1 − (mean filed EPS ÷ r) ÷ price | revenue per share growth | mean filed EPS ÷ r. Net cash is not added: debt is not fetched |
 | `pb_roe` | return on equity of 3% + P/B × (r − 3%) | filed return on equity, the mean of three years (income to common over year-end equity) | book × (ROE − 3%) ÷ (r − 3%) |
 | `yield_growth` | payout growth of (r − yield) ÷ (1 + yield) a year | dividends paid per share over the latest twelve months against the same twelve months three years before | the latest twelve months' dividends × (1 + g) ÷ (r − g) |
@@ -689,7 +689,9 @@ for the company: each reading carries the base's mean over the evidence years be
 **Known limits.** One filed year is the cash base. Stock pay comes off it only where it is on file
 (above). Yahoo's normalized earnings can still carry a one-off, and a recurring EPS taken from the
 company's own adjusted figure usually leaves stock pay out. A bank's book can include its
-preference or AT1 capital. Four or five filed years may not span a cycle.
+preference or AT1 capital. Four or five filed years may not span a cycle. Growth is measured over
+three filed years against a five-year forecast, because per-share figures go back only four years
+for nearly every name; how far back it should look is open (pot-design.md, O13).
 
 ### 6.8 The thesis-led route `[agent]` (10 Dec 2026, D136)
 
