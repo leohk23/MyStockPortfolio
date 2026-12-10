@@ -653,7 +653,7 @@ reading onto its §6.1 hit as `forward`.
 |---|---|
 | Discount rate, r | the US 10-year yield plus 5 points for a company that reports in dollars (10.02% on 4 Dec 2026); a fixed 10% for other reporting currencies until their yields are fetched. A yield more than **5 days** old gives a dollar reporter no reading at all, and says why |
 | Forecast | **5 years** at one growth rate a year, then **3%** a year forever: about the 2% inflation target of the Fed, the BoE and the ECB, plus 1% real growth. Fixed here, never chosen per proposal. Five, not ten (Leo, 10 Dec 2026, D137): ten years at the filed rate credited three filed years of growth for a decade |
-| Evidence | filed growth per share over **three fiscal years**: the lower of the base's own growth and revenue's, since cash or earnings outgrowing sales is margins widening, which runs out. Each year is divided by its own share count, so issuing shares counts against growth. Company guidance is weighed by the Deep dive, not computed |
+| Evidence | filed growth per share over **five fiscal years** where the filings reach, else four, else three, with revenue over the same span, and the reading says which (D138): the lower of the base's own growth and revenue's, since cash or earnings outgrowing sales is margins widening, which runs out. Each year is divided by its own share count, so issuing shares counts against growth. A US filer's years before Yahoo's four come from its SEC filings, each of share count, revenue and income only where it agrees with Yahoo on every year both carry. Company guidance is weighed by the Deep dive, not computed |
 | Credit | the growth credited to a limit is capped at r: above it, each later year is worth more today than the one before, and the answer rests on the years furthest from the evidence. The uncapped figure is shown beside it. Decline is credited in full |
 
 Each name's lens comes from `valuation-lenses.json`: by symbol, then by fund type, then by Yahoo
@@ -689,9 +689,12 @@ for the company: each reading carries the base's mean over the evidence years be
 **Known limits.** One filed year is the cash base. Stock pay comes off it only where it is on file
 (above). Yahoo's normalized earnings can still carry a one-off, and a recurring EPS taken from the
 company's own adjusted figure usually leaves stock pay out. A bank's book can include its
-preference or AT1 capital. Four or five filed years may not span a cycle. Growth is measured over
-three filed years against a five-year forecast, because per-share figures go back only four years
-for nearly every name; how far back it should look is open (pot-design.md, O13).
+preference or AT1 capital. Four or five filed years may not span a cycle. Five filed years reached
+34 US names on 10 Dec 2026; the rest read four or three until their own history grows a year at a
+time or a source for their market is built (pot-design.md, O14). A longer span counts a recent fall
+for less: TSLA and UNH both shrank from 2022 to 2025, and from 2020 both read as growing or nearly
+flat, so their limits rose. Over five years the earnings side reads reported EPS, since normalized
+income reaches back only four.
 
 ### 6.8 The thesis-led route `[agent]` (10 Dec 2026, D136)
 

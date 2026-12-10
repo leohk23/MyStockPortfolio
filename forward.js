@@ -15,7 +15,12 @@ const LONG_RUN = 0.03;         // a year after them: ~2% inflation target + 1% r
 const PREMIUM = 0.05;          // over the US 10-year yield, for names that report in dollars
 const OTHER_RATE = 0.10;       // a fixed rate for other currencies until their yields are fetched
 const MAX_RATE_AGE_DAYS = 5;   // an older yield means no forward figure for a dollar name
-const EVIDENCE_YEARS = 3;      // the span growth is measured over
+const EVIDENCE_YEARS = 3;      // the span dividend growth and the mean return on equity are read over
+const GROWTH_SPANS = [5, 4, 3]; // filed years apart that growth is measured over, longest first (D138)
+const MIDCYCLE_MAX_YEARS = 5;  // the mid-cycle mean's years: what Yahoo's four or five gave before D138
+// EDGAR's older years against Yahoo's, on every year both hold (D138): shares to the 2% an EPS-derived
+// count is good to, revenue and income to common within 1%.
+const AGREE = { shares: 0.02, rev: 0.01, nic: 0.01 };
 const MIN_MIDCYCLE_YEARS = 3;  // fewer filed years than this is not a cycle
 const EPS_ROUNDING = 0.02;     // a share count from net income / EPS must be good to 2%
 
@@ -72,20 +77,47 @@ function cagr(from, to) {
 //
 // `entry` is an earnings.json entry on today's share basis (fetch-prices' fundEps), `cap` its capital
 // facts by fiscal year end (EDGAR or Yahoo), `toQuote` the reporting-to-quote currency factor.
+//
+// D138: Yahoo holds four fiscal years, so a US filer's earlier years come from EDGAR (capital.json's
+// `shares`, `rev` and `nic`). Each of the three is used only where it agrees with Yahoo on every year
+// both hold, and on at least two (edgarAgrees): one shared year proves nothing about the share basis,
+// and a receipt (Yahoo per ADS, EDGAR per ordinary share) or a tag that means something else for one
+// filer fails here rather than being spliced in. A Yahoo year with no share count of its own (a
+// backfilled year carries revenue and income, never EPS) takes EDGAR's on the same terms.
 const halfUnit = x => 0.5 * 10 ** -Math.max((String(Math.abs(x)).split('.')[1] || '').length, 2);
+function edgarAgrees(rows) {
+    const out = {};
+    for (const [k, tol] of Object.entries(AGREE)) {
+        const pairs = rows.map(r => [k === 'shares' ? r.shares : k === 'nic' ? r.inc : r.y.rev, r.c[k]])
+            .filter(([a, b]) => Number.isFinite(a) && a !== 0 && Number.isFinite(b));
+        out[k] = pairs.length >= 2 && pairs.every(([a, b]) => Math.abs(b / a - 1) <= tol);
+    }
+    return out;
+}
 function perShareYears(entry, cap, toQuote) {
-    const ends = Object.keys(cap || {});
+    const ends = Object.keys(cap || {}).sort();
     const near = d => ends.find(e => Math.abs(Date.parse(e) - Date.parse(d)) <= 14 * DAY);
-    return (entry?.years || []).filter(y => y.date).sort((a, b) => a.date.localeCompare(b.date)).map(y => {
+    const yahoo = (entry?.years || []).filter(y => y.date).sort((a, b) => a.date.localeCompare(b.date)).map(y => {
         const inc = Number.isFinite(y.nic) ? y.nic : y.ni;
         const shares = Number.isFinite(inc) && inc !== 0 && Number.isFinite(y.eps) && y.eps !== 0
             && Math.sign(inc) === Math.sign(y.eps) && halfUnit(y.eps) / Math.abs(y.eps) <= EPS_ROUNDING ? inc / y.eps : null;
-        const c = cap?.[near(y.date)] || {};
+        return { y, inc, shares, c: cap?.[near(y.date)] || {} };
+    });
+    const ok = edgarAgrees(yahoo);
+    const first = yahoo.length ? Date.parse(yahoo[0].y.date) - 14 * DAY : -Infinity;
+    const older = ok.shares ? ends.filter(e => Date.parse(e) < first && cap[e].shares > 0).map(e => {
+        const c = cap[e];
+        return { y: { date: e, rev: ok.rev ? c.rev : undefined }, inc: ok.nic && Number.isFinite(c.nic) ? c.nic : null,
+            shares: c.shares, c, edgar: true };
+    }) : [];
+    const filled = yahoo.map(r => (r.shares || !ok.shares || !(r.c.shares > 0) ? r : { ...r, shares: r.c.shares, edgar: true }));
+    return [...older, ...filled].map(({ y, inc, shares, c, edgar }) => {
         const ps = v => (shares && Number.isFinite(v) ? v / shares * toQuote : null);
         const fcf = Number.isFinite(c.cfo) && Number.isFinite(c.capex) ? c.cfo - Math.abs(c.capex) : null;
         return {
             fy: y.date,
-            eps: Number.isFinite(y.eps) ? y.eps * toQuote : null,
+            ...(edgar ? { sharesFrom: 'EDGAR' } : {}),
+            eps: Number.isFinite(y.eps) ? y.eps * toQuote : edgar ? ps(inc) : null,
             // Yahoo's normalized income: the filed years' counterpart of the recurring EPS a base is
             // taken from, so growth is measured on the same footing as the base it is applied to.
             norm: ps(y.norm),
@@ -97,17 +129,18 @@ function perShareYears(entry, cap, toQuote) {
     });
 }
 
-// Growth over EVIDENCE_YEARS on one per-share field: the newest year against the one about three
-// years before it.
-function growthOn(years, field) {
+// Growth on one per-share field: the newest year against the one about `span` years before it.
+function growthOn(years, field, span = GROWTH_SPANS.at(-1)) {
     const have = years.filter(y => Number.isFinite(y[field]));
     const to = have.at(-1);
     if (!to) return null;
-    const target = Date.parse(to.fy) - EVIDENCE_YEARS * 365.25 * DAY;
+    const target = Date.parse(to.fy) - span * 365.25 * DAY;
     const from = have.find(y => Math.abs(Date.parse(y.fy) - target) <= 45 * DAY);
     const g = from && cagr({ fy: from.fy, v: from[field] }, { fy: to.fy, v: to[field] });
-    return g == null ? null : { g, from: from.fy, to: to.fy, start: from[field], end: to[field] };
+    return g == null ? null : { g, years: span, from: from.fy, to: to.fy, start: from[field], end: to[field] };
 }
+// The longest span in GROWTH_SPANS the field has.
+const longestGrowth = (years, field) => GROWTH_SPANS.map(s => growthOn(years, field, s)).find(Boolean) || null;
 
 // Dividends per share over the latest twelve months against the same twelve months three years
 // earlier, from the payments themselves (gross, quote currency, today's share basis).
@@ -143,14 +176,26 @@ function recurringEps(q) {
 // in revenue. Cash or earnings growing faster than sales is margin widening, which runs out; five
 // years at that rate would credit five more years of it. Earnings growth is read on normalized income where
 // the filings carry it, reported EPS where not.
+//
+// D138: over the longest span the filings allow, five years apart, else four, else three, with
+// revenue over the same span; `years` says which. A span where only the base reaches is taken only
+// when no span has both. Within a span, normalized income before reported EPS.
 const LABEL = { fcf: 'free cash flow', fcfNet: 'free cash flow less stock pay', eps: 'EPS' };
 function evidenced(years, field) {
-    const key = field === 'eps' && growthOn(years, 'norm') ? 'norm' : field;
-    const on = growthOn(years, key), sales = growthOn(years, 'rev');
-    if (!on) return { why: `no ${LABEL[field] || field} per share three filed years apart` };
-    const g = sales ? Math.min(on.g, sales.g) : on.g;
-    return { g: round(g), on: key, [key]: round(on.g), rev: sales ? round(sales.g) : null, from: on.from, to: on.to,
-        limitedBy: sales && sales.g < on.g ? 'revenue' : key };
+    const keys = field === 'eps' ? ['norm', 'eps'] : [field];
+    for (const withSales of [true, false]) {
+        for (const span of GROWTH_SPANS) {
+            for (const key of keys) {
+                const on = growthOn(years, key, span);
+                const sales = on && growthOn(years, 'rev', span);
+                if (!on || (withSales && !sales)) continue;
+                const g = sales ? Math.min(on.g, sales.g) : on.g;
+                return { g: round(g), on: key, years: span, [key]: round(on.g), rev: sales ? round(sales.g) : null,
+                    from: on.from, to: on.to, limitedBy: sales && sales.g < on.g ? 'revenue' : key };
+            }
+        }
+    }
+    return { why: `no ${LABEL[field] || field} per share at least three filed years apart` };
 }
 
 // The limit credits at most the discount rate a year. Growth above it makes each later year worth
@@ -186,8 +231,10 @@ function dcf(price, base, baseOn, years, r, field) {
 function cashField(years) {
     const newest = [...years].reverse().find(y => Number.isFinite(y.fcf));
     if (!newest || !Number.isFinite(newest.fcfNet)) return 'fcf';
-    const target = Date.parse(newest.fy) - EVIDENCE_YEARS * 365.25 * DAY;
-    return years.some(y => Number.isFinite(y.fcfNet) && Math.abs(Date.parse(y.fy) - target) <= 45 * DAY) ? 'fcfNet' : 'fcf';
+    return GROWTH_SPANS.some(span => {
+        const target = Date.parse(newest.fy) - span * 365.25 * DAY;
+        return years.some(y => Number.isFinite(y.fcfNet) && Math.abs(Date.parse(y.fy) - target) <= 45 * DAY);
+    }) ? 'fcfNet' : 'fcf';
 }
 
 // One name's reading. Inputs: the quote (price, currency, eps, recurring EPS), its per-share filed
@@ -232,15 +279,15 @@ function reading({ t, quote, years, ex, rate, lenses, today }) {
     }
     if (lf.uses === 'epv_midcycle') {
         // Mid-cycle earnings valued with no growth: the price above that is paying for growth.
-        const eps = years.filter(y => Number.isFinite(y.eps));
+        const eps = years.filter(y => Number.isFinite(y.eps)).slice(-MIDCYCLE_MAX_YEARS);
         if (eps.length < MIN_MIDCYCLE_YEARS) return { ...out, why: `${eps.length} filed years of EPS, under ${MIN_MIDCYCLE_YEARS}` };
         const mid = eps.reduce((s, y) => s + y.eps, 0) / eps.length;
         if (!(mid > 0)) return { ...out, why: 'mid-cycle EPS is not positive' };
         const limit = mid / rate.r;
-        const sales = growthOn(years, 'rev');
+        const sales = longestGrowth(years, 'rev');
         return { ...out, midEps: round(mid), years: eps.length, from: eps[0].fy, to: eps.at(-1).fy,
             assumes: round(1 - limit / price), assumesIs: 'share of the price paying for growth',
-            evidence: { rev: sales ? round(sales.g) : null }, limit: round(limit), vsLimit: round(price / limit - 1),
+            evidence: { rev: sales ? round(sales.g) : null, ...(sales ? { years: sales.years } : {}) }, limit: round(limit), vsLimit: round(price / limit - 1),
             note: 'net cash is not added: debt is not fetched' };
     }
     if (lf.uses === 'pb_roe') {
@@ -267,7 +314,7 @@ function reading({ t, quote, years, ex, rate, lenses, today }) {
 }
 
 module.exports = { YEARS, LONG_RUN, PREMIUM, OTHER_RATE, MAX_RATE_AGE_DAYS, discountRate, presentValue, impliedGrowth,
-    cagr, perShareYears, growthOn, payoutGrowth, lensFor, reading };
+    cagr, perShareYears, edgarAgrees, growthOn, GROWTH_SPANS, payoutGrowth, lensFor, reading };
 
 if (require.main === module && process.argv.includes('--selftest')) {
     const assert = require('assert');
@@ -335,6 +382,30 @@ if (require.main === module && process.argv.includes('--selftest')) {
     const sp3 = [{ fy: '2023-07-31', fcf: 1, sbc: 2, fcfNet: -1, rev: 10 }, { fy: '2026-07-31', fcf: 1, sbc: 3, fcfNet: -2, rev: 20 }];
     const s3 = reading({ t: 'X', quote: { price: 100, normEps: 1 }, years: sp3, rate: { r: 0.1 }, lenses, today: '2026-12-06' });
     assert.ok(!s3.cash && /less stock pay per share is not positive/.test(s3.cashWhy), s3.cashWhy);
+    // D138: EDGAR's older years, used only where they agree with Yahoo on two or more shared years.
+    const yEntry = { years: [2022, 2023, 2024, 2025].map((yr, i) => ({ date: `${yr}-12-31`, eps: 2 + i * 0.25, nic: (2 + i * 0.25) * 100, rev: 1000 + 100 * i })) };
+    const eCap = {};
+    for (const [i, yr] of [2019, 2020, 2021, 2022, 2023, 2024, 2025].entries()) {
+        eCap[`${yr}-12-31`] = { cfo: 50 + 10 * i, capex: 10, shares: 100, rev: 700 + 100 * i, nic: 100 + 25 * (i - 3) + (i < 3 ? 0 : 0) };
+    }
+    for (const yr of [2022, 2023, 2024, 2025]) eCap[`${yr}-12-31`].nic = yEntry.years.find(y => y.date.startsWith(yr)).nic;
+    const ext = perShareYears(yEntry, eCap, 1);
+    assert.deepStrictEqual(ext.map(y => y.fy.slice(0, 4)), ['2019', '2020', '2021', '2022', '2023', '2024', '2025'], 'three older years from EDGAR');
+    assert.strictEqual(ext[0].sharesFrom, 'EDGAR'); assert.strictEqual(ext[0].rev, 7); assert.strictEqual(ext[3].sharesFrom, undefined);
+    const ev5 = evidenced(ext, 'fcf');
+    assert.strictEqual(ev5.years, 5, 'five filed years apart'); assert.strictEqual(ev5.from, '2020-12-31');
+    // A receipt: Yahoo per ADS, EDGAR per ordinary share, eight to one. Nothing older is used.
+    const adr = structuredClone(eCap); for (const v of Object.values(adr)) v.shares *= 8;
+    assert.strictEqual(perShareYears(yEntry, adr, 1).length, 4, 'shares disagree: no EDGAR years');
+    // One shared year proves nothing: refused.
+    const one = { years: yEntry.years.slice(-1) };
+    assert.strictEqual(perShareYears(one, eCap, 1).length, 1, 'a single shared year is no proof');
+    // Revenue that disagrees is left out of the older years, and the shares still extend them.
+    const offRev = structuredClone(eCap); offRev['2024-12-31'].rev = 1500;
+    const noRev = perShareYears(yEntry, offRev, 1);
+    assert.strictEqual(noRev[0].rev, null); assert.ok(noRev[0].fcf > 0);
+    assert.strictEqual(evidenced(noRev, 'fcf').years, 3, 'with revenue three apart, three years with both beat five without');
+
     // pb_roe: at P/B 1 the price implies ROE = r; the limit pays book × (ROE − g)/(r − g).
     const bank = [{ fy: '2024-12-31', bv: 50, roe: 0.13 }, { fy: '2025-12-31', bv: 50, roe: 0.13 }];
     const pb = reading({ t: 'B', quote: { price: 50 }, years: bank, rate: { r: 0.1 }, lenses, today: '2026-12-06' });

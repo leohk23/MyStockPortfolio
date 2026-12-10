@@ -91,36 +91,76 @@ const DURATION = {
         'IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest',
         'IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments',
     ],
+    // D138: the forward reading measures growth over five filed years, and Yahoo holds four. Revenue
+    // and income to common reach the older years from here, and forward.js uses each only where it
+    // agrees with Yahoo on every year both carry (edgarAgrees), so a tag that means something else
+    // for one filer is refused rather than spliced in.
+    rev: ['Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'SalesRevenueNet',
+        'RevenueFromContractWithCustomerIncludingAssessedTax'],
+    nic: ['NetIncomeLossAvailableToCommonStockholdersBasic', 'NetIncomeLoss'],
 };
+
+// D138: diluted shares per fiscal year, every year on the basis of the NEWEST annual filing. A 10-K
+// restates its comparative years after a split, so two filings that share a year show the split as
+// the ratio between their figures for it, and chaining the filings newest to oldest puts every year
+// on one basis without a split list (Yahoo's has listed spin-offs as splits and withdrawn a real
+// one). A filing that shares no year with the chain, or whose shared years disagree on the ratio by
+// more than 2%, ends it: the years behind it are left out, not guessed.
+const SHARES = ['WeightedAverageNumberOfDilutedSharesOutstanding'];
+function dilutedShares(facts) {
+    const byFiling = new Map();
+    for (const tag of SHARES) {
+        for (const x of Object.values(facts?.facts?.['us-gaap']?.[tag]?.units || {}).flat()) {
+            if (!/^(10-K|20-F)$/.test(x.form || '') || x.fp !== 'FY' || !x.start || !x.end || !(x.val > 0)) continue;
+            const days = (Date.parse(x.end) - Date.parse(x.start)) / 86400e3;
+            if (!(days > 340 && days < 380)) continue;
+            const id = x.accn || x.filed;
+            if (!byFiling.has(id)) byFiling.set(id, { filed: x.filed || '', years: {} });
+            const f = byFiling.get(id);
+            if (f.years[x.end] == null) f.years[x.end] = x.val;
+        }
+    }
+    const filings = [...byFiling.values()].sort((a, b) => b.filed.localeCompare(a.filed));
+    const out = {};
+    for (const [i, f] of filings.entries()) {
+        const shared = Object.keys(f.years).filter(e => out[e] != null);
+        if (i > 0 && !shared.length) break;
+        const ratios = shared.map(e => out[e] / f.years[e]);
+        const k = i === 0 ? 1 : ratios[0];
+        if (ratios.some(r => Math.abs(r / k - 1) > 0.02)) break;
+        for (const [e, v] of Object.entries(f.years)) if (out[e] == null) out[e] = Math.round(v * k);
+    }
+    return out;
+}
 
 function capitalFacts(facts) {
     const byYear = {};
-    const put = (end, key, val) => {
-        if (typeof val !== 'number') return;
-        (byYear[end] = byYear[end] || {});
-        // First annual filing wins; a later restatement of the same year does not overwrite
-        // the figure the market actually saw.
-        if (byYear[end][key] == null) byYear[end][key] = val;
+    // Within a tag the EARLIEST filing of a year wins: a later restatement does not overwrite the
+    // figure the market actually saw. EDGAR does not list a year's rows in filing order (Netflix's
+    // restated FY2024 EPS comes before the original), so the date decides, not the position. Across
+    // tags the order of the list decides, as before.
+    const take = (key, tags, keep) => {
+        for (const tag of tags) {
+            const first = {};
+            for (const x of Object.values(facts?.facts?.['us-gaap']?.[tag]?.units || {}).flat()) {
+                if (typeof x.val !== 'number' || !/^(10-K|20-F)$/.test(x.form || '') || x.fp !== 'FY' || !keep(x)) continue;
+                if (!first[x.end] || (x.filed || '') < (first[x.end].filed || '')) first[x.end] = x;
+            }
+            for (const [end, x] of Object.entries(first)) {
+                byYear[end] = byYear[end] || {};
+                if (byYear[end][key] == null) byYear[end][key] = x.val;
+            }
+        }
     };
-    const rowsFor = tags => tags.flatMap(tag =>
-        Object.values(facts?.facts?.['us-gaap']?.[tag]?.units || {}).flat());
-
-    for (const [key, tags] of Object.entries(INSTANT)) {
-        for (const x of rowsFor(tags)) {
-            if (!/^(10-K|20-F)$/.test(x.form || '') || x.fp !== 'FY') continue;
-            if (x.start || !x.end) continue;              // instants carry no start
-            put(x.end, key, x.val);
-        }
-    }
+    for (const [key, tags] of Object.entries(INSTANT)) take(key, tags, x => !x.start && x.end);  // instants carry no start
     for (const [key, tags] of Object.entries(DURATION)) {
-        for (const x of rowsFor(tags)) {
-            if (!/^(10-K|20-F)$/.test(x.form || '') || x.fp !== 'FY') continue;
-            if (!x.start || !x.end) continue;
+        take(key, tags, x => {
+            if (!x.start || !x.end) return false;
             const days = (Date.parse(x.end) - Date.parse(x.start)) / 86400e3;
-            if (!(days > 340 && days < 380)) continue;
-            put(x.end, key, x.val);
-        }
+            return days > 340 && days < 380;
+        });
     }
+    for (const [end, n] of Object.entries(dilutedShares(facts))) if (byYear[end]) byYear[end].shares = n;
     // A year with no assets is useless to all three metrics, so it is not worth carrying.
     return Object.fromEntries(Object.entries(byYear).filter(([, v]) => v.assets > 0));
 }
@@ -354,12 +394,14 @@ async function main() {
     await sleep();
 
     const prev = (() => { try { return JSON.parse(fs.readFileSync(OUT, 'utf8')).dates || {}; } catch { return {}; } })();
+    // D138: a filer this run cannot reach keeps its capital facts, as it keeps its dates.
+    const prevCapital = (() => { try { return JSON.parse(fs.readFileSync('capital.json', 'utf8')).capital || {}; } catch { return {}; } })();
     const dates = {}, quarters = {}, capital = {};
     let ok = 0, missing = 0, years = 0;
 
     for (const t of tickers) {
         const id = cik.get(t);
-        if (!id) { missing++; dates[t] = prev[t] || {}; continue; }
+        if (!id) { missing++; dates[t] = prev[t] || {}; if (prevCapital[t]) capital[t] = prevCapital[t]; continue; }
         try {
             const facts = await getJson(`https://data.sec.gov/api/xbrl/companyfacts/CIK${id}.json`);
             const { filed, eps: annualEps } = filedDates(facts, true);
@@ -401,6 +443,7 @@ async function main() {
         } catch (e) {
             console.error(`skip ${t}: ${e.message}`);
             dates[t] = prev[t] || {};       // keep what we had rather than losing it to one bad call
+            if (prevCapital[t] && !capital[t]) capital[t] = prevCapital[t];
         }
         await sleep();
     }
@@ -490,6 +533,29 @@ function selftest() {
     assert.strictEqual(onTodaysBasis(eq, spin, restatedEvents(eq, spin))[0].eps, 0.899);
     // No quarter on both sides of an event: taken as restated, the documented default.
     assert.strictEqual(restatedEvents([], spin).size, 1);
+
+    // D138: diluted shares chained onto the newest filing's basis. A two-for-one between the FY2023
+    // and FY2024 10-Ks shows as FY2022 and FY2023 reading twice as many shares in the newer one.
+    const sh = (end, filed, accn, val) => ({ form: '10-K', fp: 'FY', start: `${+end.slice(0, 4) - 1}${end.slice(4)}`, end, filed, accn, val });
+    const shares = { facts: { 'us-gaap': { WeightedAverageNumberOfDilutedSharesOutstanding: { units: { shares: [
+        sh('2024-12-31', '2025-02-01', 'c', 210), sh('2023-12-31', '2025-02-01', 'c', 200), sh('2022-12-31', '2025-02-01', 'c', 190),
+        sh('2023-12-31', '2024-02-01', 'b', 100), sh('2022-12-31', '2024-02-01', 'b', 95), sh('2021-12-31', '2024-02-01', 'b', 90),
+        sh('2022-12-31', '2023-02-01', 'a', 95), sh('2021-12-31', '2023-02-01', 'a', 90), sh('2020-12-31', '2023-02-01', 'a', 85),
+        // A filing sharing no year with the chain cannot be put on its basis: left out.
+        sh('2016-12-31', '2017-02-01', 'z', 50),
+    ] } } } } };
+    assert.deepStrictEqual(dilutedShares(shares), { '2024-12-31': 210, '2023-12-31': 200, '2022-12-31': 190, '2021-12-31': 180, '2020-12-31': 170 });
+    // Shared years that disagree on the ratio end the chain.
+    const bad = structuredClone(shares);
+    bad.facts['us-gaap'].WeightedAverageNumberOfDilutedSharesOutstanding.units.shares[4].val = 80;
+    assert.deepStrictEqual(Object.keys(dilutedShares(bad)), ['2024-12-31', '2023-12-31', '2022-12-31']);
+    // The earliest filing of a year wins whatever the row order, and the list order picks the tag.
+    const cf = { facts: { 'us-gaap': {
+        Assets: { units: { USD: [{ form: '10-K', fp: 'FY', end: '2024-12-31', filed: '2025-02-01', val: 9 }] } },
+        Revenues: { units: { USD: [y('2024-01-01', '2024-12-31', '2026-02-01', 120), y('2024-01-01', '2024-12-31', '2025-02-01', 100)] } },
+        RevenueFromContractWithCustomerExcludingAssessedTax: { units: { USD: [y('2024-01-01', '2024-12-31', '2025-01-01', 90)] } },
+    } } };
+    assert.strictEqual(capitalFacts(cf)['2024-12-31'].rev, 100);
 
     console.log('selftest ok');
 }

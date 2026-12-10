@@ -79,6 +79,15 @@ function parse(payload) {
     return Object.fromEntries(Object.entries(byYear).filter(([, v]) => v.assets > 0));
 }
 
+// The stored years, with this fetch's on top field by field (D138): a fresh value wins wherever Yahoo
+// sent one, so a restatement propagates, and a year or a field it no longer sends is kept. The same
+// rule as earnings.json's mergeEarnings.
+function mergeYears(old, fresh) {
+    const out = { ...(old || {}) };
+    for (const [end, v] of Object.entries(fresh || {})) out[end] = { ...(out[end] || {}), ...v };
+    return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
+}
+
 async function main() {
     const holdings = JSON.parse(fs.readFileSync('holdings.json', 'utf8')).holdings || [];
     let watch = [];
@@ -91,6 +100,11 @@ async function main() {
     const want = [...new Set([...holdings.map(h => h.yahoo), ...watch.map(w => w.yahoo)])]
         .filter(t => t && !edgar[t]);
 
+    // D138: history accretes, as earnings.json's does. Yahoo returns about four fiscal years, so
+    // rebuilding the file from each fetch dropped the oldest year every time a new one was filed, and
+    // a failed fetch dropped the whole name until the next run.
+    let prev = {};
+    try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')).capital || {}; } catch { /* first run */ }
     const capital = {};
     let ok = 0, empty = 0, failed = 0;
     for (const t of want) {
@@ -100,11 +114,12 @@ async function main() {
         const url = `${BASE}${encodeURIComponent(t)}?symbol=${encodeURIComponent(t)}`
             + `&type=${TYPES.join(',')}&period1=1262304000&period2=${Math.floor(Date.now() / 1000) + 31536000}&merge=false`;
         try {
-            const years = parse(await getJson(url));
+            const years = mergeYears(prev[t], parse(await getJson(url)));
             const n = Object.keys(years).length;
             if (n) { capital[t] = years; ok++; } else empty++;
         } catch (e) {
             failed++;
+            if (prev[t]) capital[t] = prev[t];
             console.error(`      ${t}: ${e.message}`);
         }
         await sleep();
@@ -153,6 +168,11 @@ if (require.main === module && process.argv.includes('--gaps')) {
         { annualStockBasedCompensation: [{ asOfDate: '2025-12-31', reportedValue: { raw: 3 } }] },
     ] } });
     assert.deepStrictEqual(p['2025-12-31'], { assets: 100, capex: 7, equity: 40, sbc: 3 }, 'capex stored positive, as EDGAR files it');
+    // A year Yahoo no longer sends is kept; a restated field is replaced; an omitted one is kept.
+    const m = mergeYears({ '2021-12-31': { assets: 50 }, '2025-12-31': { assets: 90, sbc: 2 } },
+        { '2025-12-31': { assets: 100 }, '2026-12-31': { assets: 110 } });
+    assert.deepStrictEqual(Object.keys(m), ['2021-12-31', '2025-12-31', '2026-12-31']);
+    assert.deepStrictEqual(m['2025-12-31'], { assets: 100, sbc: 2 });
     console.log('selftest ok');
 } else if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });
-module.exports = { parse, TYPES, FIELD, capitalGaps };
+module.exports = { parse, mergeYears, TYPES, FIELD, capitalGaps };

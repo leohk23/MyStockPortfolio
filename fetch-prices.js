@@ -3389,7 +3389,9 @@ async function main() {
             usdRate: usd, names,
         }, null, 1) + '\n');
         const n = Object.values(names);
+        const span = k => n.filter(r => Math.max(r.cash?.evidence?.years || 0, r.earnings?.evidence?.years || 0) === k).length;
         console.log(`ok   forward reading for ${n.filter(r => r.limit > 0).length}/${n.length} names with a lens`
+            + ` (growth over 5 filed years for ${span(5)}, 4 for ${span(4)}, 3 for ${span(3)})`
             + (usd.r != null ? ` (dollar rate ${(usd.r * 100).toFixed(2)}%: ${usd.basis})` : ` (no dollar rate: ${usd.why})`));
     } catch (e) {
         // Best-effort, like the macro block: a failure here never costs the price file. The previous
