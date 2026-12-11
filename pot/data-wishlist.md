@@ -1,5 +1,15 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 11 December 2026, 11:18 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-12-11 | Fed policy-rate path: the dot-plot median and futures-implied odds of the next move. | Sweep 2026-12-11-1118. The 4.6% end-2027 median and a 75.8% January-hike probability came only from Seoul Economic Daily; the Fed's Summary of Economic Projections was not fetched. Third sweep in a row to reach for policy rates. Wanted after each FOMC meeting, with the target range as a `macro` line. |
+| 2026-12-11 | A cause beside a large macro move. | Sweep 2026-12-11-1118. `CL=F` read −5.95% on the day at 77.04, and no primary source for the cause was found in this run. A free daily line of the EIA spot price would at least confirm the level; the cause stays a press question. Wanted daily, level only. |
+| 2026-12-11 | AI data-centre financing stress: hyperscaler and neocloud capex guidance and project funding. | Sweep 2026-12-11-1118. The Nscale funding pause that the press tied to the 10 December selloff is reported by the WSJ via Seoul Economic Daily, with no company filing behind it. NVDA, AMD, SK hynix, ASML and QCOM alone are 14.1% of the book by `book.names`. Wanted on hyperscaler results dates, from their own guidance. |
+| 2026-12-11 | Text from Japanese and some UK results PDFs. | Sweep 2026-12-11-1118. Sysmex's H1 filing and Hikma's interim PDF could not be read here (compressed or CID-font PDFs, no poppler, and the repo's `pdfText` cannot read CID fonts). The HTML summaries were used instead. Wanted as a tooling fix, not a feed. |
+| 2026-12-11 | Off-universe prices for new candidates, again. | Sweep 2026-12-11-1118. Outbound Yahoo requests were not permitted in this run, so OKTA, HIK.L and 6869.T carry no price or multiple until the pipeline fetches them. Wanted only until they are fetched. |
+
 ## Deep-dive additions, 10 December 2026, 06:54 UTC
 
 | Date | Data wanted | Why and cadence |
