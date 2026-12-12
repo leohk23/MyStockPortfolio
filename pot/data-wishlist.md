@@ -1,5 +1,15 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 12 December 2026, 11:05 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-12-12 | Kansai Electric's (9503.T) results and fuel-cost time-lag figures. | Sweep 2026-12-12-1105. With WTI −23.9% over three months, Japanese utilities' fuel-cost adjustment lag should turn from a cost to a gain, but kepco.co.jp returned 403 on every page tried (results PDFs and the IR index), so no company figure could be read and the name was not added. Wanted once, as an access fix; if Japanese IR sites keep refusing, TDnet or EDINET as a fallback route. |
+| 2026-12-12 | Text from CID-font results PDFs, third sweep running. | Sweep 2026-12-12-1105. Straumann's Q3 release yielded headings and the headline only, to both WebFetch and the repo's `pdfText`; its regional growth rates were left blank. Same need as the 11 December Sysmex and Hikma entries. Wanted as a tooling fix: one extractor that decodes CID fonts (ToUnicode maps). |
+| 2026-12-12 | Nvidia's own statement on keeping ownership of the AI systems it supplies to cloud providers. | Sweep 2026-12-12-1105. Only a WSJ report via Yahoo Finance was found, though DELL fell 8.85% on it and NVDA and DELL are both held. Wanted once, from Nvidia's IR or a filing, while both are held. |
+| 2026-12-12 | A cause beside the oil move: the House vote record and EIA spot prices. | Sweep 2026-12-12-1105. The 213–208 vote and the Hormuz volumes came from a fuel distributor's commentary (Mansfield Energy). Second sweep running to want a cause for a large `CL=F` move. EIA daily spot wanted as a level; the cause stays a press question. |
+| 2026-12-12 | Off-universe prices for new candidates. | Sweep 2026-12-12-1105. STMN.SW and MDT carry no price or multiple until the pipeline fetches them. Wanted only until they are fetched. |
+
 ## Sweep additions, 11 December 2026, 11:18 UTC
 
 | Date | Data wanted | Why and cadence |
