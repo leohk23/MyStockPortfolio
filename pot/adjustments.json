@@ -2,6 +2,17 @@
   "_README": "Source-backed earnings research. `normalizedEps` stores direct company-reported adjusted EPS by period, which is preferred when twelve contiguous months exist: quarters, half-years (\"months\": 6) or a mix, with \"derived\" naming the subtraction for a quarter the issuer never states alone; \"ccy\" is the issuer currency and is converted to the quote's (D70). Under `adjustments`, a directly stated `amountPerShare` may drive arithmetic. An absolute `amount` may do so only with `basis: after-tax attributable`; gross or pre-tax amounts stay as evidence with `arithmetic:false`.",
   "updated": "2026-11-29",
   "normalizedEps": {
+    "WLY": {
+      "basis": "company-adjusted diluted EPS",
+      "ccy": "USD",
+      "note": "Added 12 December 2026 from the issuer's Q2 FY2027 reconciliation. Excludes acquisition/integration costs, restructuring, acquired-intangible amortisation and specified FX/disposal items. Not owner earnings. One quarter does not establish adjusted TTM earnings or a historical percentile. FY2026 annual EPS below is the actual comparative in the outlook table, not the FY2027 forecast.",
+      "annual": [
+        { "end": "2026-04-30", "eps": 4.19, "source": "https://www.sec.gov/Archives/edgar/data/107140/000162828026077832/ex991earningsrelease.htm" }
+      ],
+      "quarters": [
+        { "end": "2026-10-31", "eps": 1.19, "source": "https://www.sec.gov/Archives/edgar/data/107140/000162828026077832/ex991earningsrelease.htm" }
+      ]
+    },
     "9961.HK": {
       "basis": "company non-GAAP diluted EPS (prior-year comparator retains disposal gain)",
       "ccy": "CNY",
@@ -941,6 +952,17 @@
     }
   },
   "adjustments": {
+    "WLY": [
+      {
+        "fy": "2027-04-30",
+        "amountPerShare": 0.01,
+        "ccy": "USD",
+        "arithmetic": false,
+        "what": "H1 FY2027 net gain on sale of businesses and assets, direct diluted-EPS contribution in the issuer reconciliation. Evidence only: the current local earnings quarters stop at July 2026, so the full H1 income is not yet reconciled to that store. Do not subtract from company-adjusted EPS. FY2027 is the current unfiled April year-end.",
+        "source": "https://www.sec.gov/Archives/edgar/data/107140/000162828026077832/ex991earningsrelease.htm",
+        "found": "2026-12-12"
+      }
+    ],
     "MRVL": [
       {
         "fy": "2026-01-31",

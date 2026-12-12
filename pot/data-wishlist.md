@@ -1,5 +1,13 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Deep-dive additions, 12 December 2026, 11:50 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-12-12 | Wiley's Q2 FY2027 quarter and reconciliation of operating income to issuer GAAP. | The [8 December issuer release](https://www.sec.gov/Archives/edgar/data/107140/000162828026077832/ex991earningsrelease.htm) reports October-quarter operating income USD76.811m and the prior-year comparator USD72.996m; earnings.json still stops at July and holds USD79.028m for October 2025. H1 operating income USD79.748m less Q2 USD76.811m implies Q1 USD2.937m, against the local USD30.501m. Do not silently label the local series GAAP or change filed figures without the reconciliation. Needed once now and on results dates. |
+| 2026-12-12 | Locally covered RNMBY and TCEHY, including listing-specific ceilings and depositary schedules. | Reconfirmed both on Trading 212's own instrument pages. Neither has a quote in prices.json. RHM.DE's whole share cannot fit cash, and the HK venue's HKD18 minimum exceeds 0.5% even of the full GBP277.65. This is a continuation of the existing receipt-coverage request, not permission for this lane to edit watchlist.json. No broker-page market price was used. |
+| 2026-12-12 | Complete local histories for the five new Sweep names and affordable-venue evidence for BBCA.JK. | OKTA, HIK.L, 6869.T, STMN.SW and MDT have quotes/EPS but no peBands or decile ceiling. The issuer-research coverage gate stops there. No affordable BCA venue/locally covered receipt was certified; do not treat that as a business rejection. Existing HKXCY annual-fee and booking gaps remain open. |
+
 ## Sweep additions, 12 December 2026, 11:05 UTC
 
 | Date | Data wanted | Why and cadence |
