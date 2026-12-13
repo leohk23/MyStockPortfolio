@@ -49,7 +49,9 @@ All of it, provided the evidence is cited and the change is visible:
   above the ceiling, and a proposal of your own carries both lines. A `**Route:** thesis-led`
   proposal's ceiling is its forward limit, from the `6.8 thesis-led` hit (§6.8, D136); its thesis
   must not be `broken` in the newest Review, and its size is half the allocation within
-  `thesisLed.roomGBP`.
+  `thesisLed.roomGBP`. Whether the reading's lens fits the business is yours to examine too (D141):
+  where the hit's `forward` carries `lensDoubt`, or P5's `**Lens:**` line argues for another lens,
+  grade it like any finding. A lens you think wrong never raises the ceiling.
 - **Change a verdict** in the ranking: PROPOSE, STANDS, WAIT or EXCLUDE. Raising a name to PROPOSE
   means writing its proposal, to the full §8 contract, under the **same `<stamp>`**, headed exactly
   `model: pending, lane: examine, date: <today>, tokens: pending` so the report credits it to you.

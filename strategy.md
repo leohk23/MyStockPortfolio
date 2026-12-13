@@ -663,6 +663,14 @@ reading onto its §6.1 hit as `forward`.
 Each name's lens comes from `valuation-lenses.json`: by symbol, then by fund type, then by Yahoo
 industry. A lens that is judgement only hands over to its `check` lens where that one has arithmetic.
 
+**Two gaps are flagged, never filled (13 Dec 2026, D141).** A name no list covers has no reading at
+all; the price bot lists it in `forward.json` `noLens` and the Scan in `signals.json` `lenses.none`.
+A no-growth lens (`epv_midcycle`) taken from the industry label, on a company whose sales per share
+rose in at least three of every four filed years over four or more, carries `lensDoubt`: the test
+MWA failed (9 of 10). Both show under "Needs you". On a flagged name the Deep dive says in P5 which
+lens it used and whether it fits, and the second reader may challenge it; neither changes the
+ceiling. Leo settles a lens with a `bySymbol` row, and a lens set there is not flagged again.
+
 **Stock pay is a cost (10 Dec 2026, D135).** Free cash flow adds stock-based pay back as if it cost
 nothing, and it is the largest cost of the software names a thesis points at (PANW, FY2026: $5.36 a
 share of free cash flow, $3.05 after stock pay). The cash base takes it off in the base year and in

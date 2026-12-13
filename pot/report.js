@@ -494,6 +494,18 @@ function unannotatedLines(files) {
         + 'part no machine can supply.').join('\n') + '\n';
 }
 
+// D141: a valuation lens that needs Leo, from signals.json's `lenses`. One line each kind, settled by
+// a bySymbol row in valuation-lenses.json, after which the name drops off.
+function lensLines(lenses) {
+    if (!lenses) return '';
+    const out = [];
+    if (lenses.none?.length) out.push(`- **No valuation lens** for ${lenses.none.map(x => `${x.ticker} (${x.industry || x.type || 'no industry'})`).join(', ')}: `
+        + 'no forward reading until its industry or the symbol is in valuation-lenses.json.');
+    if (lenses.doubt?.length) out.push(`- **No-growth lens on a grower** for ${lenses.doubt.map(x => `${x.ticker} (${x.why.match(/\d+ of \d+/)?.[0]} years up)`).join(', ')}: `
+        + 'sales per share keep rising, which the industry default reads as a cyclical. A bySymbol row in valuation-lenses.json settles each (D141).');
+    return out.length ? out.join('\n') + '\n' : '';
+}
+
 // ---------------------------------------------------------------- build
 
 /* ---------------- paper performance ---------------- */
@@ -1327,7 +1339,7 @@ does not look exactly like a healthy one.
 ${sig?.instructions?.length
         ? sig.instructions.map(i => `- **STANDING ORDER FIRED** — ${i.action} (${i.rule}, VIX ${i.close})`).join('\n')
         : '- No standing order has fired.'}
-${unannotatedLines(unannotated)}${openProposals.length
+${unannotatedLines(unannotated)}${lensLines(sig?.lenses)}${openProposals.length
         ? '- **' + openProposals.length + ' proposal' + (openProposals.length === 1 ? '' : 's')
             + ' awaiting your decision**' + String.fromCharCode(10) + String.fromCharCode(10)
             + '| proposal | written | valid until | price vs ceiling or limit | second reader |' + String.fromCharCode(10) + '|---|---|---|---|---|' + String.fromCharCode(10)
@@ -1763,6 +1775,13 @@ function selftest() {
             { id: 'b-1', name: 'RMD', test: 't', by: '2026-12-01', expect: 'pass', ifFails: 'x', model: 'm', route: 'cheapness', state: 'scored', right: false }];
         assert.ok(/\| thesis-led \| 1 \| 0 \| 0 \| 0 \|\n\| cheapness \| 0 \| 1 \| 0 \| 0 \|/.test(callsPage(calls, [], '2026-12-11')));
         assert.ok(!/\| route \|/.test(callsPage([calls[1]], [], '2026-12-11')), 'no thesis-led call: no route table');
+    }
+    // D141: the lens lines under Needs you.
+    {
+        assert.strictEqual(lensLines(null), '');
+        assert.strictEqual(lensLines({ none: [], doubt: [] }), '');
+        const l = lensLines({ none: [{ ticker: 'B', industry: 'Leisure' }], doubt: [{ ticker: 'W', why: 'sales per share rose in 16 of 16 filed years: x' }] });
+        assert.ok(/No valuation lens\*\* for B \(Leisure\)/.test(l) && /W \(16 of 16 years up\)/.test(l), l);
     }
 
     console.log('report.js selftest ok');

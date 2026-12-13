@@ -3369,7 +3369,7 @@ async function main() {
         const lenses = JSON.parse(fs.readFileSync('valuation-lenses.json', 'utf8'));
         const now = Date.now(), today = new Date(now).toISOString().slice(0, 10);
         const tnx = macro['^TNX'];
-        const names = {};
+        const names = {}, noLens = [];
         for (const t of tickers) {
             const q = quotes[t];
             if (!q?.price) continue;
@@ -3377,7 +3377,10 @@ async function main() {
             const toQuote = e ? rateFor(e.currency || q.currency, rates) / rateFor(q.currency, rates) : 1;
             const r = forward.reading({ t, quote: q, years: e ? forward.perShareYears(e, capitalFacts[t], toQuote) : [],
                 ex: divs[t]?.ex, rate: forward.discountRate(e?.currency || q.currency, tnx, now), lenses, today });
+            // D141: a name whose symbol, type and industry all miss valuation-lenses.json has no
+            // reading at all, which used to pass in silence: listed, so the Scan can say so.
             if (r) names[t] = r;
+            else noLens.push({ ticker: t, industry: q.industry || null, ...(q.type ? { type: q.type } : {}) });
         }
         const usd = forward.discountRate('USD', tnx, now);
         fs.writeFileSync('forward.json', JSON.stringify({
@@ -3386,8 +3389,10 @@ async function main() {
                 + 'Per share, in the quote currency. limit is the price at which the two meet; vsLimit is the price against it. strategy.md §6.7.',
             settings: { years: forward.YEARS, longRun: forward.LONG_RUN, premium: forward.PREMIUM,
                 otherRate: forward.OTHER_RATE, maxRateAgeDays: forward.MAX_RATE_AGE_DAYS },
-            usdRate: usd, names,
+            usdRate: usd, names, noLens,
         }, null, 1) + '\n');
+        if (noLens.length) console.log(`note no valuation lens for ${noLens.length}: `
+            + noLens.map(x => `${x.ticker} (${x.industry || x.type || 'no industry'})`).join(', ') + ' — add to valuation-lenses.json');
         const n = Object.values(names);
         const span = k => n.filter(r => Math.max(r.cash?.evidence?.years || 0, r.earnings?.evidence?.years || 0) === k).length;
         console.log(`ok   forward reading for ${n.filter(r => r.limit > 0).length}/${n.length} names with a lens`

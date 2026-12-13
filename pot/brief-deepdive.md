@@ -284,6 +284,17 @@ each sits from its limit.
 - A name that is both a §6.1 hit and a 6.8 hit goes through §6.1, at the full allocation, and the
   thesis is a reason, not the route. Everything else here applies to both routes unchanged.
 
+## The lens behind a forward reading (§6.7, D141)
+
+A reading's `lens` comes from `valuation-lenses.json`: set for the symbol, else for its fund type,
+else for Yahoo's industry label, which nobody has looked at for that company. Where the hit's
+`forward` carries **`lensDoubt`**, a no-growth lens taken from the industry on a company whose sales
+per share keep rising, or where you judge the lens wrong for the business, put a `**Lens:**` line in
+P5: the lens the reading used, whether it fits and why, and the figure on the lens that fits if you
+can work it out from local data. The ceiling stays the Scan's: a different lens is a reason in the
+case, never a different limit. Leo settles a lens with a `bySymbol` row, and the doubt shows under
+"Needs you" until he does.
+
 ## Size in whole shares
 
 Leo does not buy fractional shares. So a position is `floor(allocation ÷ price in GBP)` and the

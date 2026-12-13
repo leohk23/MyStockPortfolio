@@ -172,7 +172,7 @@ function forwardView(r) {
     const side = s => s && { on: s.base.on, base: s.base.value, assumes: s.assumes,
         evidence: s.evidence.g ?? null, ...(s.evidence.credited != null ? { credited: s.evidence.credited } : {}),
         ...(s.evidence.why ? { why: s.evidence.why } : {}), limit: s.limit };
-    return { lens: r.lens, r: r.r, limit: r.limit, ...(r.limitOn ? { limitOn: r.limitOn } : {}), vsLimit: r.vsLimit,
+    return { lens: r.lens, ...(r.lensDoubt ? { lensDoubt: r.lensDoubt } : {}), r: r.r, limit: r.limit, ...(r.limitOn ? { limitOn: r.limitOn } : {}), vsLimit: r.vsLimit,
         ...(r.cash ? { cash: side(r.cash) } : {}), ...(r.earnings ? { earnings: side(r.earnings) } : {}),
         ...(r.assumes != null ? { assumes: r.assumes, assumesIs: r.assumesIs, evidence: r.evidence } : {}),
         ...(r.limitWhy ? { limitWhy: r.limitWhy } : {}) };
@@ -180,6 +180,14 @@ function forwardView(r) {
 const valueTrap = r => (r?.vsLimit > 0
     ? { why: `${(r.vsLimit * 100).toFixed(0)}% above its forward limit (${r.lens}): the price assumes more than the filings show`, vsLimit: r.vsLimit }
     : null);
+
+// §6.7 (D141) — where the lens itself needs a look: a name no list in valuation-lenses.json covers,
+// and a no-growth lens from the industry label on a company that keeps growing. Null without readings.
+function lensGaps(forward) {
+    if (!forward) return null;
+    return { none: forward.noLens || [],
+        doubt: Object.entries(forward.names || {}).filter(([, r]) => r.lensDoubt).map(([ticker, r]) => ({ ticker, lens: r.lens, why: r.lensDoubt })) };
+}
 
 // §6.8 — the thesis-led route (D136). Every name tagged with a thesis in watchlist.json, with its
 // forward reading; `hit` where the price is at or under the forward limit, which is then its
@@ -762,6 +770,9 @@ function scan(state, today) {
         forward: state.forward ? { updated: state.forward.updated, usdRate: state.forward.usdRate } : null,
         // §6.8: every tagged name, eligible or not, and how far it sits from its forward limit.
         thesisTagged: tagged,
+        // §6.7 (D141): names with no valuation lens at all, and no-growth lenses from the industry
+        // label on companies whose sales per share keep rising. Settled by a bySymbol row.
+        lenses: lensGaps(state.forward),
         macro: macroNotes(prices.macro, prices.macro?.['GBPUSD=X']?.['1y']),
         dryPowderAlerted: fired.find(f => f.rule === '6.4 dry powder')?.level
             ?? previous?.dryPowderAlerted ?? 0,
@@ -831,6 +842,8 @@ function main() {
     const rd = out.reportedSinceDeepDive;
     console.log(`  reported since the Deep dive of ${rd.since ? rd.since.slice(0, 16).replace('T', ' ') : '–'}: `
         + (rd.names.length ? rd.names.map(r => `${r.ticker} ${r.reported} (${r.where})`).join(', ') : 'none'));
+    if (out.lenses?.none.length) console.log(`  no valuation lens: ` + out.lenses.none.map(x => `${x.ticker} (${x.industry || x.type || 'no industry'})`).join(', '));
+    if (out.lenses?.doubt.length) console.log(`  no-growth lens on a grower: ` + out.lenses.doubt.map(x => `${x.ticker} (${x.why.match(/\d+ of \d+/)?.[0]})`).join(', '));
     if (out.thesisTagged.length) console.log(`  thesis-tagged: ` + out.thesisTagged.map(x => `${x.ticker} [${x.theses.join(', ')}] `
         + (x.vsLimit != null ? `${pct(x.vsLimit)} vs limit ${x.limit}` : x.why)).join(', '));
     console.log(`\nwrote signals.json (${out.fired.length} fired, ${out.instructions.length} instruction${out.instructions.length === 1 ? '' : 's'})`);
@@ -1121,9 +1134,16 @@ function selftest() {
         assert.strictEqual(run({ names: { X: lim(100) } }).fired.find(f => f.rule === '5.1 sell step').shares, 2);
         assert.ok(run(null).blocked.some(b => b.rule === '5.1 sell step'));
     }
+    // §6.7 (D141): lens gaps, from forward.json.
+    {
+        const g = lensGaps({ noLens: [{ ticker: 'B', industry: 'Leisure' }], names: { A: { lens: 'epv_midcycle', lensDoubt: 'sales per share rose in 9 of 10 filed years' }, C: { lens: 'reverse_dcf' } } });
+        assert.deepStrictEqual([g.none.map(x => x.ticker), g.doubt.map(x => x.ticker)], [['B'], ['A']]);
+        assert.strictEqual(lensGaps(null), null);
+        assert.strictEqual(forwardView({ lens: 'epv_midcycle', lensDoubt: 'x', limit: 1, vsLimit: 0 }).lensDoubt, 'x');
+    }
     console.log('selftest ok');
 }
 
 if (process.argv.includes('--selftest')) selftest();
 else if (require.main === module) main();
-module.exports = { nearOwnFloor, oneOffRisk, epsStale, macroNotes, worldBreadth, fellHard, dryPowder, vixStandingOrder, marketShock, reportedSince, reportedForDeepDive, lastFullDeepDive, forwardView, valueTrap, readForward, thesisTagged, sellSteps, scan, RULES };
+module.exports = { nearOwnFloor, oneOffRisk, epsStale, macroNotes, worldBreadth, fellHard, dryPowder, vixStandingOrder, marketShock, reportedSince, reportedForDeepDive, lastFullDeepDive, forwardView, valueTrap, readForward, thesisTagged, lensGaps, sellSteps, scan, RULES };

@@ -169,12 +169,35 @@ function payoutGrowth(ex, today) {
 // The lens for a name: bySymbol, then byType, then byIndustry (valuation-lenses.json). A lens that
 // is judgement only (sum_of_parts, peers) hands over to its check where that one has arithmetic.
 const ARITHMETIC = new Set(['reverse_dcf', 'pe_growth', 'epv_midcycle', 'pb_roe', 'yield_growth']);
+// `from` says which list gave it (D141): a lens set for the symbol was a judgement about that
+// company; one from the industry label was not.
 function lensFor(t, quote, lenses) {
-    const spec = lenses?.bySymbol?.[t] || (quote?.type && lenses?.byType?.[quote.type])
-        || (quote?.industry && lenses?.byIndustry?.[quote.industry]) || null;
+    const [spec, from] = lenses?.bySymbol?.[t] ? [lenses.bySymbol[t], 'symbol']
+        : quote?.type && lenses?.byType?.[quote.type] ? [lenses.byType[quote.type], 'type']
+        : quote?.industry && lenses?.byIndustry?.[quote.industry] ? [lenses.byIndustry[quote.industry], 'industry'] : [null];
     if (!spec) return null;
     const use = ARITHMETIC.has(spec.lens) ? spec.lens : ARITHMETIC.has(spec.check) ? spec.check : null;
-    return { lens: spec.lens, check: spec.check || null, uses: use };
+    return { lens: spec.lens, check: spec.check || null, uses: use, from };
+}
+
+// D141: a no-growth lens taken from the industry label, on a company whose sales per share rose in
+// at least three of every four filed years over four or more, is flagged `lensDoubt`. That is the
+// test MWA failed: sales per share up in 9 of 10 years, while the mid-cycle mean averaged two weak-
+// margin years in as normal. Flagged, never switched: the lens is a judgement, set per symbol in
+// valuation-lenses.json, and a lens set there is not flagged again.
+const DOUBT = { minChanges: 4, share: 0.75 };
+function salesRecord(years) {
+    const rev = years.filter(y => y.rev > 0);
+    let up = 0;
+    for (let i = 1; i < rev.length; i++) if (rev[i].rev > rev[i - 1].rev) up++;
+    return { up, of: Math.max(rev.length - 1, 0) };
+}
+function lensDoubt(lf, years) {
+    if (lf.from !== 'industry' || lf.uses !== 'epv_midcycle') return {};
+    const s = salesRecord(years);
+    return s.of >= DOUBT.minChanges && s.up / s.of >= DOUBT.share
+        ? { lensDoubt: `sales per share rose in ${s.up} of ${s.of} filed years: a grower, which the no-growth lens averages as a cyclical` }
+        : {};
 }
 
 // The recurring earnings ladder signals.js oneOffRisk already reads: the Deep dive's sourced
@@ -291,6 +314,7 @@ function reading({ t, quote, years, ex, rate, lenses, today }) {
     }
     if (lf.uses === 'epv_midcycle') {
         // Mid-cycle earnings valued with no growth: the price above that is paying for growth.
+        Object.assign(out, lensDoubt(lf, years));
         const eps = years.filter(y => Number.isFinite(y.eps)).slice(-MIDCYCLE_MAX_YEARS);
         if (eps.length < MIN_MIDCYCLE_YEARS) return { ...out, why: `${eps.length} filed years of EPS, under ${MIN_MIDCYCLE_YEARS}` };
         const mid = eps.reduce((s, y) => s + y.eps, 0) / eps.length;
@@ -326,7 +350,7 @@ function reading({ t, quote, years, ex, rate, lenses, today }) {
 }
 
 module.exports = { YEARS, LONG_RUN, PREMIUM, OTHER_RATE, MAX_RATE_AGE_DAYS, discountRate, presentValue, impliedGrowth,
-    cagr, perShareYears, edgarAgrees, growthOn, GROWTH_SPANS, payoutGrowth, lensFor, reading };
+    cagr, perShareYears, edgarAgrees, growthOn, GROWTH_SPANS, payoutGrowth, lensFor, salesRecord, reading };
 
 if (require.main === module && process.argv.includes('--selftest')) {
     const assert = require('assert');
@@ -420,6 +444,17 @@ if (require.main === module && process.argv.includes('--selftest')) {
     // A year whose revenue per share is a different line ends the run: it and everything older go.
     const gap = structuredClone(eCap); gap['2020-12-31'].rev = 8;
     assert.deepStrictEqual(perShareYears(yEntry, gap, 1).map(y => y.fy.slice(0, 4)), ['2021', '2022', '2023', '2024', '2025']);
+
+    // D141: a no-growth lens from the industry, on sales per share up in 4 of 4 years: flagged. From the
+    // symbol, or on a record that is short or mixed: not.
+    const grower = [0, 1, 2, 3, 4].map(i => ({ fy: `${2021 + i}-12-31`, rev: 10 + i, eps: 1 }));
+    const ind = { byIndustry: { Pumps: { lens: 'epv_midcycle' } }, bySymbol: { S: { lens: 'epv_midcycle' } } };
+    const rd2 = (t, ys) => reading({ t, quote: { price: 20, industry: 'Pumps' }, years: ys, rate: { r: 0.1 }, lenses: ind, today: '2026-12-13' });
+    assert.ok(/rose in 4 of 4/.test(rd2('G', grower).lensDoubt));
+    assert.strictEqual(rd2('S', grower).lensDoubt, undefined, 'set for the symbol: a judgement already made');
+    assert.strictEqual(rd2('G', grower.slice(1)).lensDoubt, undefined, 'three changes are too few');
+    const mixed = grower.map((y, i) => ({ ...y, rev: i % 2 ? 9 : 11 }));
+    assert.strictEqual(rd2('G', mixed).lensDoubt, undefined);
 
     // pb_roe: at P/B 1 the price implies ROE = r; the limit pays book × (ROE − g)/(r − g).
     const bank = [{ fy: '2024-12-31', bv: 50, roe: 0.13 }, { fy: '2025-12-31', bv: 50, roe: 0.13 }];
