@@ -1,5 +1,17 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 13 December 2026, 09:09 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-12-13 | A results-PDF extractor that handles encrypted files and CID fonts, fourth sweep running. | Sweep 2026-12-13-0909. Suzuki's and Japan Post Bank's results PDFs defeated WebFetch. Suzuki's was AES-256 encrypted (AESV3, empty open password, the usual "no editing" lock) as well as CID-font. A throwaway, dependency-free Node script in the session folder (about 120 lines: AESV3 key derivation, FlateDecode, object streams, ToUnicode CMaps) read both cleanly, and every Suzuki and JPB figure in the sweep comes from that text. It is **not** in the repo, because this lane may touch nothing else. Wanted as a tooling fix: fold the same three pieces into `fetch-hk-board.js` `pdfText`, or a shared helper, so every lane can read Japanese, Swiss and UK IR PDFs. |
+| 2026-12-13 | Raw-material input prices behind Indian carmakers' costs: steel, aluminium, precious metals. | Sweep 2026-12-13-0909. Suzuki's raw-material costs took ¥151.0bn off its half-year operating profit, "mainly due to increases in raw material prices in India", and the candidate rests on them easing. We hold none of the series; the only proxy is `CL=F`. Wanted monthly while 7269.T is watched, from an exchange or official source (LME, or India's Office of the Economic Adviser WPI). |
+| 2026-12-13 | Asian LNG spot (JKM) and Korea's system marginal price (KPX). | Sweep 2026-12-13-0909. KEPCO's cost line follows LNG and coal, not WTI, and the oil fall is only a proxy for them. Neither series was fetched. Wanted weekly while 015760.KS is watched, and as a second line beside `CL=F` for every utility and chemicals name. |
+| 2026-12-13 | Korea's quarterly fuel-cost adjustment decision. | Sweep 2026-12-13-0909. The Q1 2027 rate is the first dated test of the KEPCO candidate. Last year's was announced on 22 December 2025 (Korea Herald). Wanted quarterly, as a dated event, until the name is dropped. |
+| 2026-12-13 | Central-bank policy rates beside the bond yields, fourth sweep running. | Sweep 2026-12-13-0909. The Fed's 9 December hike to 4.00–4.25% came from the Fed's own statement. The BoJ's 1.25% came from Japan Post Bank's presentation. The BoE, ECB and BoJ decisions due on 17 and 18 December came only from press week-ahead notes. Same request as 10 and 11 December; still wanted as `macro` lines, after each decision. |
+| 2026-12-13 | A cause for Japan Post Bank's fall. | Sweep 2026-12-13-0909. The price (provisional) is ¥2,790, down 14.5% in 13 weeks, although the bank raised its forecast, dividend and buyback on 19 November. No cause was found in this run. Wanted once, as a press question; not a feed. |
+| 2026-12-13 | Off-universe prices for screened names. | Sweep 2026-12-13-0909. Fetched provisionally from Yahoo's chart endpoint, which worked this run: 7269.T, 015760.KS, KEP, CPA, 7182.T, 036460.KS, BT-A.L, EOAN.DE. The two added names retire the need once the pipeline fetches them. |
+
 ## Deep-dive additions, 12 December 2026, 11:50 UTC
 
 | Date | Data wanted | Why and cadence |
