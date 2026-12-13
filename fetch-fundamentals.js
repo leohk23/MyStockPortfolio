@@ -34,7 +34,11 @@ const TYPES = [
     'annualCapitalExpenditure', 'annualCommonStockEquity',
     // D135: stock-based pay, so the forward reading's cash base is free cash flow less stock pay.
     'annualStockBasedCompensation',
+    // D142: total revenue under Yahoo's new code, since `annualTotalRevenue` returns an empty series
+    // from about 8 Dec 2026. Fills only where the old name sent nothing (fetch-prices.js CODES).
+    'EQT07_12M',
 ];
+const CODE = { EQT07_12M: 'rev' };
 const FIELD = {
     annualCapitalExpenditure: 'capex', annualCommonStockEquity: 'equity',
     annualStockBasedCompensation: 'sbc',
@@ -62,17 +66,23 @@ function getJson(url) {
 // filing itself reports.
 function parse(payload) {
     const byYear = {};
-    for (const series of payload?.timeseries?.result || []) {
-        const key = Object.keys(series).find(k => k.startsWith('annual'));
-        const field = FIELD[key];
-        if (!field) continue;
-        for (const point of series[key] || []) {
-            const v = point?.reportedValue?.raw;
-            const end = point?.asOfDate;
-            if (typeof v !== 'number' || !end) continue;
-            // Yahoo reports capital spending as a negative cash flow and EDGAR as a positive payment.
-            // capitalMetrics subtracts it, so it is stored as EDGAR has it, or FCF would ADD capex.
-            (byYear[end] = byYear[end] || {})[field] = field === 'capex' ? Math.abs(v) : v;
+    const results = payload?.timeseries?.result || [];
+    // Old names first, then a D142 code only where its old name gave nothing for that year.
+    for (const [map, fillOnly] of [[FIELD, false], [CODE, true]]) {
+        for (const series of results) {
+            const key = Object.keys(series).find(k => map[k]);
+            const field = map[key];
+            if (!field) continue;
+            for (const point of series[key] || []) {
+                const raw = (point?.reportedValue ?? point?.restatedValue)?.raw;
+                const end = point?.asOfDate;
+                if (typeof raw !== 'number' || !end) continue;
+                const row = (byYear[end] = byYear[end] || {});
+                if (fillOnly && row[field] != null) continue;
+                // Yahoo reports capital spending as a negative cash flow and EDGAR as a positive payment.
+                // capitalMetrics subtracts it, so it is stored as EDGAR has it, or FCF would ADD capex.
+                row[field] = field === 'capex' ? Math.abs(raw) : raw;
+            }
         }
     }
     // A year with no assets cannot produce any of the three, so it is not worth storing.
@@ -168,6 +178,13 @@ if (require.main === module && process.argv.includes('--gaps')) {
         { annualStockBasedCompensation: [{ asOfDate: '2025-12-31', reportedValue: { raw: 3 } }] },
     ] } });
     assert.deepStrictEqual(p['2025-12-31'], { assets: 100, capex: 7, equity: 40, sbc: 3 }, 'capex stored positive, as EDGAR files it');
+    // D142: revenue from the new code, in restatedValue, only where the old name is empty.
+    const pc = parse({ timeseries: { result: [
+        { annualTotalAssets: [{ asOfDate: '2025-12-31', reportedValue: { raw: 100 } }, { asOfDate: '2024-12-31', reportedValue: { raw: 90 } }] },
+        { meta: { type: ['annualTotalRevenue'] }, annualTotalRevenue: [{ asOfDate: '2024-12-31', reportedValue: { raw: 50 } }] },
+        { EQT07_12M: [{ asOfDate: '2025-12-31', restatedValue: { raw: 60 } }, { asOfDate: '2024-12-31', restatedValue: { raw: 51 } }] },
+    ] } });
+    assert.deepStrictEqual([pc['2025-12-31'].rev, pc['2024-12-31'].rev], [60, 50]);
     // A year Yahoo no longer sends is kept; a restated field is replaced; an omitted one is kept.
     const m = mergeYears({ '2021-12-31': { assets: 50 }, '2025-12-31': { assets: 90, sbc: 2 } },
         { '2025-12-31': { assets: 100 }, '2026-12-31': { assets: 110 } });

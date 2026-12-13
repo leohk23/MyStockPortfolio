@@ -949,6 +949,49 @@ const QUARTERLY_FIELDS = {              // Yahoo timeseries key -> our short nam
     quarterlyDilutedEPS: 'eps',
     quarterlyNormalizedIncome: 'norm',   // recurring EPS on the quarter rows (GOOG's Q1'26 was 5.11 filed, 2.67 recurring)
 };
+// D142: from about 2 Dec 2026 Yahoo answers `annualDilutedEPS` and (from about 8 Dec)
+// `annualTotalRevenue`, and their quarterly twins, with an empty series for every ticker. Its own
+// financials page asks for the same figures under opaque codes, with the value in `restatedValue`.
+// Which code is which was settled against what this store already held from the old names, on 39
+// companies: EQ4P8 reproduced the stored diluted EPS in 67 of 78 years (the rest restatements of
+// a few percent, as at Diageo and KB Financial) and JNJ's 2023 at 13.72 with the Kenvue gain, where
+// EQ72T, continuing operations only, reads 5.20; EQT07 reproduced the stored total revenue in 80 of
+// 80. yfinance's pending fix (PR #3086) maps revenue to EQ2CG instead, which differed here at
+// Deutsche Börse and Prudential and is empty for several banks. A code fills a field only where the
+// old name sent nothing, so if Yahoo restores the old names they win again.
+const CODES = { EQ4P8_12M: 'eps', EQT07_12M: 'rev' };
+const QUARTERLY_CODES = { EQ4P8_3M: 'eps', EQT07_3M: 'rev' };
+const pointValue = x => {
+    const v = (x?.reportedValue ?? x?.restatedValue)?.raw;
+    return typeof v === 'number' ? v : null;
+};
+// The timeseries answer, as { rows, qrows } keyed by asOfDate. Old names first, then a code only
+// where its old name gave nothing for that date. Pure, so the selftest covers it.
+function collectSeries(results) {
+    const rows = {}, qrows = {};
+    let currency = null;
+    const collect = (fields, bucket, fillOnly) => {
+        for (const r of results) {
+            for (const [key, name] of Object.entries(fields)) {
+                for (const x of r[key] || []) {
+                    const v = pointValue(x);
+                    if (!x?.asOfDate || v == null) continue;
+                    const row = (bucket[x.asOfDate] ||= {});
+                    if (fillOnly && row[name] != null) continue;
+                    row[name] = v;
+                    // EPS is per-share and revenue is absolute, but both are filed in the
+                    // same reporting currency — any row carrying one settles it.
+                    if (x.currencyCode) currency = x.currencyCode;
+                }
+            }
+        }
+    };
+    collect(FIELDS, rows, false);
+    collect(QUARTERLY_FIELDS, qrows, false);
+    collect(CODES, rows, true);
+    collect(QUARTERLY_CODES, qrows, true);
+    return { rows, qrows, currency };
+}
 // Quarters are fetched for every operating company: the caller only ever hands this function
 // non-nonEquity tickers (ETFs/indices are filtered out in main), so there is nothing left to
 // gate on. The store, merge and panel already handle any ticker. A company Yahoo has no
@@ -956,7 +999,7 @@ const QUARTERLY_FIELDS = {              // Yahoo timeseries key -> our short nam
 async function fetchAnnualEps(ticker, { crumb, cookie }, attempts = 3) {
     const now = Math.floor(Date.now() / 1000);
     const sym = ticker.replace('^', '%5E');
-    const types = [...Object.keys(FIELDS), ...Object.keys(QUARTERLY_FIELDS)];
+    const types = [...Object.keys(FIELDS), ...Object.keys(QUARTERLY_FIELDS), ...Object.keys(CODES), ...Object.keys(QUARTERLY_CODES)];
     const url = `https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/${sym}`
         + `?symbol=${sym}&type=${types.join(',')}`
         + `&period1=${now - 8 * 365 * DAY}&period2=${now}&crumb=${encodeURIComponent(crumb)}`;
@@ -966,23 +1009,7 @@ async function fetchAnnualEps(ticker, { crumb, cookie }, attempts = 3) {
             const res = await fetch(url, { headers: { 'User-Agent': UA, Cookie: cookie } });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const results = (await res.json()).timeseries?.result || [];
-            const rows = {}, qrows = {};   // asOfDate -> { eps, ni, rev, nic, opinc }
-            let currency = null;
-            const collect = (fields, bucket) => {
-                for (const r of results) {
-                    for (const [key, name] of Object.entries(fields)) {
-                        for (const x of r[key] || []) {
-                            if (!x?.asOfDate || typeof x.reportedValue?.raw !== 'number') continue;
-                            (bucket[x.asOfDate] ||= {})[name] = x.reportedValue.raw;
-                            // EPS is per-share and revenue is absolute, but both are filed in the
-                            // same reporting currency — any row carrying one settles it.
-                            if (x.currencyCode) currency = x.currencyCode;
-                        }
-                    }
-                }
-            };
-            collect(FIELDS, rows);
-            collect(QUARTERLY_FIELDS, qrows);
+            const { rows, qrows, currency } = collectSeries(results);   // asOfDate -> { eps, ni, rev, nic, opinc }
             // A successful response with no rows is a real answer — ETFs, gold, bitcoin have no
             // earnings. That gets cached. A thrown error does NOT (see the caller).
             //
@@ -1868,11 +1895,17 @@ function earningsToFetch(store, tickers, now = Date.now()) {
     return tickers.filter(t => {
         const e = store.eps[t];
         if (!e) return true;
+        const recheck = !e.checked || (now - Date.parse(e.checked)) / 86400e3 >= EARNINGS_DUE_RECHECK_DAYS;
+        // D142: income on file but EPS in no year is an entry fetched while Yahoo's old EPS name
+        // was empty (22 names added from 2 Dec 2026). Asked again on the due-window's cadence until
+        // a fetch fills it, rather than waiting for the monthly sweep.
+        if (missingEps(e)) return recheck;
         if (!dueForResults(e, now)) return false;
-        return !e.checked
-            || (now - Date.parse(e.checked)) / 86400e3 >= EARNINGS_DUE_RECHECK_DAYS;
+        return recheck;
     });
 }
+const missingEps = e => (e?.years || []).some(y => Number.isFinite(y.nic) || Number.isFinite(y.ni))
+    && !(e?.years || []).some(y => Number.isFinite(y.eps));
 
 // Recurring EPS: the trailing headline EPS scaled by the latest fiscal year's
 // normalized/reported ratio — i.e. headline with its one-offs removed, on the SAME trailing
@@ -3843,6 +3876,26 @@ function selftest() {
     // An empty-but-present entry is a real answer (ETFs have no earnings) and is NOT refetched.
     assert.deepStrictEqual(
         earningsToFetch({ v, updated: fresh7, eps: { A: ok, B: { currency: null, years: [] } } }, T), []);
+    // D142: income on file and EPS in no year is refetched once a day until it fills.
+    {
+        const now = Date.parse('2026-12-13T12:00:00Z');
+        const gap = c => ({ currency: 'JPY', checked: c, years: [{ date: '2025-12-31', nic: 5, ni: 5 }] });
+        assert.deepStrictEqual(earningsToFetch({ v, updated: new Date(now).toISOString(), eps: { A: gap('2026-12-12T09:00:00Z') } }, ['A'], now), ['A']);
+        assert.deepStrictEqual(earningsToFetch({ v, updated: new Date(now).toISOString(), eps: { A: gap('2026-12-13T09:00:00Z') } }, ['A'], now), [], 'not twice a day');
+        // The new codes fill only what the old names left empty, and their values sit in restatedValue.
+        const res = [
+            { meta: { type: ['annualNetIncome'] }, annualNetIncome: [{ asOfDate: '2025-12-31', reportedValue: { raw: 10 }, currencyCode: 'JPY' }] },
+            { meta: { type: ['annualDilutedEPS'] } },
+            { meta: { type: ['EQ4P8_12M'] }, EQ4P8_12M: [{ asOfDate: '2025-12-31', restatedValue: { raw: 2.5 } }] },
+            { meta: { type: ['annualTotalRevenue'] }, annualTotalRevenue: [{ asOfDate: '2024-12-31', reportedValue: { raw: 90 } }] },
+            { meta: { type: ['EQT07_12M'] }, EQT07_12M: [{ asOfDate: '2024-12-31', restatedValue: { raw: 91 } }, { asOfDate: '2025-12-31', restatedValue: { raw: 100 } }] },
+            { meta: { type: ['EQ4P8_3M'] }, EQ4P8_3M: [{ asOfDate: '2025-12-31', restatedValue: { raw: 0.7 } }] },
+        ];
+        const c = collectSeries(res);
+        assert.deepStrictEqual(c.rows['2025-12-31'], { ni: 10, eps: 2.5, rev: 100 });
+        assert.strictEqual(c.rows['2024-12-31'].rev, 90, 'the old name wins where it sent a value');
+        assert.deepStrictEqual([c.qrows['2025-12-31'].eps, c.currency], [0.7, 'JPY']);
+    }
     // An older shape forces one full refresh however fresh it is, so new fields actually appear.
     // A per-ticker sniff can't do this job: it cannot tell "never fetched revenue" from "Yahoo
     // has no revenue for this ticker", so the latter would refetch everything, every run.
