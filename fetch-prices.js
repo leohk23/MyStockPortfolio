@@ -3420,7 +3420,7 @@ async function main() {
             updated: new Date(now).toISOString(),
             note: 'What each price assumes, by the lens valuation-lenses.json gives it, against what its filings show. '
                 + 'Per share, in the quote currency. limit is the price at which the two meet; vsLimit is the price against it. strategy.md §6.7.',
-            settings: { years: forward.YEARS, longRun: forward.LONG_RUN, premium: forward.PREMIUM,
+            settings: { fadeYears: forward.YEARS, longRun: forward.LONG_RUN, maxCredit: forward.MAX_CREDIT, premium: forward.PREMIUM,
                 otherRate: forward.OTHER_RATE, maxRateAgeDays: forward.MAX_RATE_AGE_DAYS },
             usdRate: usd, names, noLens,
         }, null, 1) + '\n');

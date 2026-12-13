@@ -10,8 +10,9 @@
 //
 // Every setting below is a rule in strategy.md §6.7. Change it there first.
 
-const YEARS = 5;               // forecast years before the long-run rate takes over (D137; ten until 10 Dec)
-const LONG_RUN = 0.03;         // a year after them: ~2% inflation target + 1% real growth
+const YEARS = 10;              // the fade: growth steps from the credited rate to LONG_RUN, reaching it in year ten (D144)
+const LONG_RUN = 0.03;         // from then on: ~2% inflation target + 1% real growth
+const MAX_CREDIT = 0.25;       // the highest starting growth a limit credits (D144; the discount rate until 13 Dec)
 const PREMIUM = 0.05;          // over the US 10-year yield, for names that report in dollars
 const OTHER_RATE = 0.10;       // a fixed rate for other currencies until their yields are fetched
 const MAX_RATE_AGE_DAYS = 5;   // an older yield means no forward figure for a dollar name
@@ -40,15 +41,19 @@ function discountRate(reportingCcy, tnx, now = Date.now()) {
     return { r: round(tnx.price / 100 + PREMIUM), basis: `US 10-year ${tnx.price}% on ${on} + ${PREMIUM * 100}`, on };
 }
 
-// Value per share of a stream starting at `base`, growing at g a year for YEARS, then at LONG_RUN
-// forever, discounted at r.
+// Value per share of a stream starting at `base` whose growth starts from g and steps in equal
+// amounts to LONG_RUN, reaching it in year YEARS, then LONG_RUN forever, discounted at r (D144). A
+// fade, not one rate held: fast growth persisted but slowed in our own US filers (9.9% to 25% a year
+// over five years went on to a median of 10% to 23% over the next five), and a decline fades back
+// the same way. Over the first five years the fade credits about 0.7g + 0.9 points.
 function presentValue(base, g, r) {
     let pv = 0, cf = base;
-    for (let t = 1; t <= YEARS; t++) { cf *= 1 + g; pv += cf / (1 + r) ** t; }
+    for (let t = 1; t <= YEARS; t++) { cf *= 1 + g + (LONG_RUN - g) * t / YEARS; pv += cf / (1 + r) ** t; }
     return pv + cf * (1 + LONG_RUN) / (r - LONG_RUN) / (1 + r) ** YEARS;
 }
 
-// The growth at which that value equals the price. presentValue rises with g, so bisection; outside
+// The starting growth at which that value equals the price: what the price assumes, faded the same
+// way as the evidence is, so the two compare like for like. presentValue rises with g, so bisection; outside
 // −50%..+100% a year the answer says nothing useful, and null says so.
 function impliedGrowth(price, base, r) {
     if (!(price > 0) || !(base > 0) || !(r > LONG_RUN)) return null;
@@ -233,17 +238,19 @@ function evidenced(years, field) {
     return { why: `no ${LABEL[field] || field} per share at least three filed years apart` };
 }
 
-// The limit credits at most the discount rate a year. Growth above it makes each later year worth
-// more today than the one before, so the answer would rest on the years furthest from the evidence:
-// NVDA's 204% a year over three filed years, run for ten (as built, D134), put its limit at $3.2m a share. The
-// uncapped figure stays beside it. Decline is not floored: crediting it in full only lowers a limit.
+// The limit credits at most MAX_CREDIT as its starting growth (D144). Until 13 Dec it credited at most
+// the discount rate, which priced every name growing faster than that at the same 20 times its base:
+// a 12% grower and a 68% one got one limit. The cap that remains stops a hot streak deciding the
+// answer: NVDA's 204% a year over three filed years, run for ten (as built, D134), put its limit at
+// $3.2m a share. The uncapped figure stays beside it. Decline is not floored: crediting it in full
+// only lowers a limit.
 //
 // `mean` is the base's own average over the filed years the growth is measured across, so a reader
 // can see whether the base year is high or low for this company without a threshold deciding it.
 function dcf(price, base, baseOn, years, r, field) {
     const ev = evidenced(years, field);
     const assumes = impliedGrowth(price, base.v, r);
-    const credited = ev.g == null ? null : Math.min(ev.g, r);
+    const credited = ev.g == null ? null : Math.min(ev.g, MAX_CREDIT);
     const limit = credited != null ? presentValue(base.v, credited, r) : null;
     const key = ev.on || field;
     const span = years.filter(y => Number.isFinite(y[key]) && (!ev.from || y.fy >= ev.from));
@@ -254,7 +261,7 @@ function dcf(price, base, baseOn, years, r, field) {
             ...(mean != null ? { mean: round(mean), years: span.length } : {}) },
         assumes: assumes == null ? null : round(assumes),
         ...(assumes == null ? { assumesWhy: 'outside -50% to +100% a year' } : {}),
-        evidence: { ...ev, ...(ev.g > r ? { credited: round(credited) } : {}) },
+        evidence: { ...ev, ...(ev.g > MAX_CREDIT ? { credited: round(credited) } : {}) },
         limit: round(limit), vsLimit: limit > 0 ? round(price / limit - 1) : null,
     };
 }
@@ -349,17 +356,21 @@ function reading({ t, quote, years, ex, rate, lenses, today }) {
         vsLimit: limit > 0 ? round(price / limit - 1) : null };
 }
 
-module.exports = { YEARS, LONG_RUN, PREMIUM, OTHER_RATE, MAX_RATE_AGE_DAYS, discountRate, presentValue, impliedGrowth,
+module.exports = { YEARS, LONG_RUN, MAX_CREDIT, PREMIUM, OTHER_RATE, MAX_RATE_AGE_DAYS, discountRate, presentValue, impliedGrowth,
     cagr, perShareYears, edgarAgrees, growthOn, GROWTH_SPANS, payoutGrowth, lensFor, salesRecord, reading };
 
 if (require.main === module && process.argv.includes('--selftest')) {
     const assert = require('assert');
     const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b}`);
-    // presentValue at zero growth and r = LONG_RUN + 7% is a check against the closed form.
-    const flat = presentValue(1, 0, 0.10);
-    let want = 0; for (let t = 1; t <= YEARS; t++) want += 1 / 1.1 ** t; want += 1.03 / 0.07 / 1.1 ** YEARS;
-    assert.strictEqual(YEARS, 5, 'five forecast years (D137)');
-    near(flat, want, 1e-9, 'presentValue at g = 0');
+    // Starting at LONG_RUN there is nothing to fade: the closed form of 3% for ever.
+    assert.strictEqual(YEARS, 10, 'growth fades over ten years (D144)');
+    near(presentValue(1, 0.03, 0.10), 1.03 / 0.07, 1e-9, 'presentValue at g = LONG_RUN');
+    // From 13%, growth steps down a point a year: 12% in year one, 3% in year ten.
+    let cf = 1, want = 0; for (let t = 1; t <= 10; t++) { cf *= 1 + 0.13 - 0.01 * t; want += cf / 1.1 ** t; }
+    want += cf * 1.03 / 0.07 / 1.1 ** 10;
+    near(presentValue(1, 0.13, 0.10), want, 1e-9, 'the fade, worked by hand');
+    // D144: two names growing faster than the rate no longer get one limit.
+    assert.ok(presentValue(1, 0.20, 0.1) > presentValue(1, 0.12, 0.1) * 1.2, 'a 20% grower is worth more than a 12% one');
     near(impliedGrowth(presentValue(2, 0.12, 0.1), 2, 0.1), 0.12, 1e-9, 'impliedGrowth inverts presentValue');
     assert.strictEqual(impliedGrowth(100, -1, 0.1), null, 'no growth from a negative base');
     assert.strictEqual(impliedGrowth(1e9, 1, 0.1), null, 'past +100% a year is null');
@@ -399,11 +410,16 @@ if (require.main === module && process.argv.includes('--selftest')) {
     const fast = [{ fy: '2023-07-31', fcf: 1, rev: 10 }, { fy: '2026-07-31', fcf: 8, rev: 10 * 1.05 ** 3 }];
     const e = reading({ t: 'X', quote: { price: 100 }, years: fast, rate: { r: 0.1 }, lenses, today: '2026-12-06' }).cash.evidence;
     assert.strictEqual(e.limitedBy, 'revenue'); near(e.g, 0.05, 1e-3, 'revenue caps cash growth');
-    // Filed growth above the discount rate is credited at the rate, and the uncapped figure kept.
+    // Filed growth above MAX_CREDIT is credited at it, and the uncapped figure kept.
     const hot = [{ fy: '2023-01-31', fcf: 1, rev: 1 }, { fy: '2026-01-31', fcf: 27, rev: 27 }];
     const h = reading({ t: 'X', quote: { price: 100 }, years: hot, rate: { r: 0.1 }, lenses, today: '2026-12-06' });
-    near(h.cash.evidence.g, 2, 1e-3, 'tripling a year'); assert.strictEqual(h.cash.evidence.credited, 0.1);
-    near(h.limit, presentValue(27, 0.1, 0.1), 0.1, 'the limit credits the rate, not 200% (four figures)');
+    near(h.cash.evidence.g, 2, 1e-3, 'tripling a year'); assert.strictEqual(h.cash.evidence.credited, MAX_CREDIT);
+    near(h.limit, presentValue(27, MAX_CREDIT, 0.1), 0.1, 'the limit credits 25%, not 200% (four figures)');
+    // Above the rate but under the cap: credited in full, and no credited field.
+    const warm = reading({ t: 'X', quote: { price: 100 }, years: [{ fy: '2023-01-31', fcf: 1, rev: 1 }, { fy: '2026-01-31', fcf: 1.728, rev: 1.728 }],
+        rate: { r: 0.1 }, lenses, today: '2026-12-06' });
+    near(warm.cash.evidence.g, 0.2, 1e-3, '20% a year'); assert.strictEqual(warm.cash.evidence.credited, undefined);
+    near(warm.limit, presentValue(1.728, 0.2, 0.1), 0.01, '20% credited, not the 10% rate');
     // Stock pay off the base AND off the evidence years, so growth is measured on the base's own figure.
     const sp = [{ fy: '2023-07-31', fcf: 4, sbc: 1, fcfNet: 3, rev: 10 }, { fy: '2026-07-31', fcf: 8, sbc: 4, fcfNet: 4, rev: 20 }];
     const s = reading({ t: 'X', quote: { price: 100 }, years: sp, rate: { r: 0.1 }, lenses, today: '2026-12-06' }).cash;
