@@ -149,3 +149,71 @@ deadline does not break it: the security case stands without regulation. (Approv
 
 **Confidence** — medium on the need, low on regulation as the driver. The regulatory calendar is
 contested and may slip; the security case does not depend on it.
+
+---
+
+## T4 — Cheap intelligence becomes a personal agent for everyone, and the prize is the customer, not the model
+
+Leo's view, 13 Dec 2026. The cost of serving a model keeps falling until a free or very cheap tier
+pays for itself without subsidy. Once it does, the model stops being where firms compete. Chat
+becomes free; what people come to pay for is a **personal agent** that acts for them: it shops,
+books, plans and remembers. The contest moves to distribution, integration, trust and memory, and
+the rails an agent needs to act.
+
+**Implies**
+
+- *Tailwind* — whoever already owns the customer and can put an agent in front of them: the device
+  and its default assistant, the apps people open every day, the personal data an agent works with
+  (mail, calendar, photos, purchases), and the rails to act (payments, and a retailer's permission
+  to buy). Strongest where the company does **not** pay for the frontier model: renting a cheap
+  model is the cleanest version of this thesis. Chips **in the device** gain, because a model run
+  on the phone is paid for by its buyer; an edge in data-centre chips matters less once serving is
+  cheap for everyone.
+- *Headwind* — intermediaries an agent goes around: sites and apps paid for being where a person
+  searches and compares, and app-store fees on apps an agent no longer opens. And the build-out,
+  wherever it is priced as if intelligence stays dear: this thesis says that spend earns less than
+  expected, even at a company whose distribution wins.
+
+**Leo's bet on paying** — most users do not pay today, and he bets they will, as streaming users
+came to. ChatGPT had about 100 million paying subscribers against 1.2 billion weekly users on 2 Dec
+2026, about 8%, up from about 6.6% in February; Spotify converted about 40% of its users in 2025.
+The paid tier needs something the free one lacks, and the agent is the candidate: it runs longer,
+remembers more and acts. Paying is a marker here, not the break: an agent paid for by ads or
+commerce still bears the thesis out.
+
+**Where it already touches Leo** — Apple, Alphabet and Meta are 22% of the book, and Microsoft (8%)
+held about 27% of OpenAI after its October 2025 restructuring. Meta launched its personal agent,
+Muse, in the US on 8 Sep 2026 and the UK on 23 Nov: free, with $20 and $100 monthly plans, inside
+WhatsApp as well as its own app. OpenAI's agent, dots, followed within weeks, for Pro and Business
+subscribers first, with ChatGPT Wallet for checkout. Meta is making Leo's bet itself. Its weak
+point on this thesis is that it owns no phone: Muse runs on Apple's and Google's, whose owners
+decide what an agent may do there.
+
+**Where to look**
+
+- the paying share of the large assistants' users, and whether revenue per payer holds as cheaper
+  tiers spread
+- Muse and dots users and paid plans, where a filing or results call discloses them (Meta's Q4 2026
+  results, late January 2027, are the first)
+- who lets agents buy: Amazon blocked Muse in September 2026, and Walmart let it shop Black Friday.
+  A retailer that blocks is defending its own traffic; count who opens and who closes
+- whether iOS and Android let a third-party agent act across apps, or keep that for their own
+  assistant
+- capex against operating cash flow, from the filings: Apple 6% (year to Sep 2026), Alphabet 56%
+  and Meta 60% (2025), Microsoft 63% (year to Jun 2026), Amazon 94% (2025, warehouses included).
+  The thesis says the higher figures earn less than they are priced to
+- the price of serving a fixed level of capability, which is the premise
+
+**Relationship to T1 to T3** — T1 is how the premise comes true: cheap open weights force the price
+down. T2 is the same agents at work, compressing seat-priced software; T4 is the consumer side. T1
+says premium seats lose pricing power, which fits T4 if what people keep paying for is a ~$20 agent
+rather than a $200 chat seat. T3 applies to consumer agents too: each one holds credentials and a
+payment card.
+
+**Would break it** — the price of serving a fixed level of capability stops falling for a year; or,
+through 2027, assistants from companies with no device and no app people already use daily keep
+gaining users faster than those built into phones and existing apps. (Approved by Leo, 13 Dec
+2026.)
+
+**Confidence** — medium on the premise: the cost of serving has fallen fast and T1's mechanism is
+running. Low to medium on who captures it. The paying bet is Leo's own view, against today's 8%.
