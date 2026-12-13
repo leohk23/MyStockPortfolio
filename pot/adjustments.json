@@ -2,6 +2,17 @@
   "_README": "Source-backed earnings research. `normalizedEps` stores direct company-reported adjusted EPS by period, which is preferred when twelve contiguous months exist: quarters, half-years (\"months\": 6) or a mix, with \"derived\" naming the subtraction for a quarter the issuer never states alone; \"ccy\" is the issuer currency and is converted to the quote's (D70). Under `adjustments`, a directly stated `amountPerShare` may drive arithmetic. An absolute `amount` may do so only with `basis: after-tax attributable`; gross or pre-tax amounts stay as evidence with `arithmetic:false`.",
   "updated": "2026-11-29",
   "normalizedEps": {
+    "CI": {
+      "basis": "company-adjusted income from operations per diluted share",
+      "ccy": "USD",
+      "note": "Added 13 December 2026 from the Q3 release. Consolidated after-tax measure excludes investment results, acquired-intangible amortisation and special items; not owner earnings. These three observations do not establish twelve contiguous months, a research TTM or an adjusted historical percentile. No guidance is stored as actual earnings.",
+      "annual": [],
+      "quarters": [
+        { "end": "2025-09-30", "eps": 7.83, "source": "https://www.sec.gov/Archives/edgar/data/1739940/000114036126042030/ef20084818_ex99-1.htm" },
+        { "end": "2026-06-30", "eps": 7.78, "source": "https://www.sec.gov/Archives/edgar/data/1739940/000114036126042030/ef20084818_ex99-1.htm" },
+        { "end": "2026-09-30", "eps": 7.98, "source": "https://www.sec.gov/Archives/edgar/data/1739940/000114036126042030/ef20084818_ex99-1.htm" }
+      ]
+    },
     "WLY": {
       "basis": "company-adjusted diluted EPS",
       "ccy": "USD",
@@ -952,6 +963,30 @@
     }
   },
   "adjustments": {
+    "CI": [
+      {
+        "fy": "2025-12-31",
+        "amount": 356000000,
+        "ccy": "USD",
+        "basis": "after-tax attributable",
+        "arithmetic": false,
+        "what": "Nine-month 2025 gain on sale of businesses, after tax, in Exhibit 1 reconciliation from shareholders' net income. Includes Q3's USD241m, which must not be added again.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1739940/000114036126042030/ef20084818_ex99-1.htm",
+        "found": "2026-12-13",
+        "note": "Partial-year historical evidence, not a complete annual reconciliation. Retained as evidence only while the FY2025 bridge and fourth-quarter items remain unchecked. Already excluded from the issuer's adjusted per-share comparators; do not subtract again from them. No current TTM deduction."
+      },
+      {
+        "fy": "2026-12-31",
+        "amount": 6000000,
+        "ccy": "USD",
+        "basis": "after-tax attributable",
+        "arithmetic": false,
+        "what": "Nine-month 2026 gain on sale of businesses, after tax, in Exhibit 1 shareholders' net-income reconciliation. Q3 itself has no sale gain.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1739940/000114036126042030/ef20084818_ex99-1.htm",
+        "found": "2026-12-13",
+        "note": "Evidence only: current fiscal year is not filed annually and the full trailing bridge has not been reconciled. Do not deduct again from company-adjusted income per share, which already removes the gain."
+      }
+    ],
     "WLY": [
       {
         "fy": "2027-04-30",
