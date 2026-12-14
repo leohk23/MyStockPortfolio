@@ -228,13 +228,14 @@ function Assert-Merged($what) {
 # D145: the Deep dive's draft moved from gpt-6-astra to gpt-6.3-astra on 14 Dec 2026, Leo's choice.
 # OpenAI prices 6.3 per token as 6.2 but reportedly gives about three times the Codex allowance, and
 # a 6-astra draft was taking 78-88 points of the 5-hour window. The npm CLI had to go from 0.167.0
-# to 0.177.4 first: 0.167.0 refused 6.3 the way 0.153.4 refused 6.1-sol. The examiner stays on 6-astra.
+# to 0.177.4 first: 0.167.0 refused 6.3 the way 0.153.4 refused 6.1-sol. The Codex examiner followed the
+# same day (D146).
 $LANE_MODEL = @{
     'pot/brief-review.md'   = 'gpt-6.1-sol'
     'pot/brief-sweep.md'    = 'gpt-6.1-sol'
     'pot/brief-deepdive.md' = 'gpt-6.3-astra'
     # The Deep dive's second reader (D95), when Codex is the examiner (Tue and Thu).
-    'pot/brief-examine.md'  = 'gpt-6-astra'
+    'pot/brief-examine.md'  = 'gpt-6.3-astra'
 }
 
 # Reasoning effort, pinned per model (D96). Unpinned, a lane takes whatever ~/.codex/config.toml says,
