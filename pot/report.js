@@ -53,8 +53,11 @@ function summarise(file) {
     // whole blob found the first `brief-*.md` mentioned anywhere — and a deep dive reads the
     // sweep's output, while AGENTS.md names every brief — so a deep-dive run was being filed as a
     // sweep, and its proposal stamped with another run's model and token count.
+    // Codex's VS Code extension records the prompt only as an event (14 Dec 2026): Leo's own session,
+    // pasting a summary for a second opinion, was filed as a deep dive through the blob fallback.
     const asked = lines.find(l => l.payload?.item?.type === 'UserMessage')
-        ?.payload.item.content?.map(c => c.text).join(' ') || '';
+        ?.payload.item.content?.map(c => c.text).join(' ')
+        || lines.find(l => l.type === 'event_msg' && l.payload?.type === 'user_message')?.payload.message || '';
     // An ad-hoc `codex exec` in this repo is not a lane run, and the blob fallback below cannot
     // tell the difference: AGENTS.md names every brief, so it matches inside ANY transcript. Four
     // one-line verification probes on 8 Sep were filed as "review" runs on that basis. run-lane.ps1
@@ -1613,6 +1616,19 @@ function selftest() {
             const r = summarise(f);
             assert.strictEqual(r?.limits?.primary?.used, 100, 'the 5-hour reading before the null record');
             assert.strictEqual(r.limits.secondary.used, 82);
+            // A session whose prompt is only a user_message event is somebody at a desk, not a lane,
+            // even though AGENTS.md in its context names every brief.
+            fs.writeFileSync(f, [
+                { timestamp: '2026-12-13T23:52:21Z', type: 'session_meta', payload: { cwd: 'C:\\Users\\x\\MyStockPortfolio' } },
+                { timestamp: '2026-12-13T23:52:22Z', type: 'response_item', payload: { type: 'message', role: 'user',
+                    content: [{ text: '# AGENTS.md ... pot/brief-deepdive.md ...' }] } },
+                { timestamp: '2026-12-13T23:52:45Z', type: 'event_msg', payload: { type: 'user_message', message: '# The 3% debate' } },
+            ].map(l => JSON.stringify(l)).join('\n') + '\n');
+            assert.strictEqual(summarise(f), null, 'an interactive session is not a lane run');
+            fs.writeFileSync(f, [
+                { timestamp: '2026-12-13T09:27:00Z', type: 'event_msg', payload: { type: 'user_message', message: 'Follow the instructions in pot/brief-deepdive.md' } },
+            ].map(l => JSON.stringify(l)).join('\n') + '\n');
+            assert.strictEqual(summarise(f)?.brief, 'deepdive', 'a lane prompt as an event is still a lane');
         } finally { fs.rmSync(dir, { recursive: true, force: true }); }
     }
     // What a run added to each window. Newest first, as build() passes them; times in epoch seconds.
