@@ -1,5 +1,16 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 14 December 2026, 11:22 UTC
+
+| Date | Data wanted | Why and cadence |
+|---|---|---|
+| 2026-12-14 | A PDF reader for large results files, fifth sweep running. | Sweep 2026-12-14-1122. Adyen's H1 2026 shareholder letter and its H2 2025 interim statements are over WebFetch's 10MB limit, or compressed beyond it, so Adyen's net income and EPS could not be read from Adyen. They were found only in press and an aggregator and left out, so the candidate has no multiple. Same tooling fix as 11 to 13 December: a shared extractor that every lane can run on a downloaded IR PDF. |
+| 2026-12-14 | `pot/reading/` on GitHub runs. | Sweep 2026-12-14-1122. The folder is not in the cloud checkout, so the saved texts, and any unlisted article, cannot be read there. Wanted every run: either a way to reach the texts, or a line in the brief saying a cloud run works from `reading.md` alone. |
+| 2026-12-14 | Credit quality at platforms that lend: 90-day non-performing ratio and allowance against gross loans. | Sweep 2026-12-14-1122. MercadoLibre's allowance ($4,844m on $17,884m gross) came from its 10-Q. Sea's loan book (+60%) and NPL ratio (1.3%) came from press only. Wanted quarterly, on results dates, while either name is screened. |
+| 2026-12-14 | Which affordable listing of a high-priced name the broker carries. | Sweep 2026-12-14-1122. One ADYEN.AS share (€811) is more than the pot's £277.65 cash. The OTC receipt ADYEY ($8.65, provisional) would be placeable, but whether Trading 212 carries it was not checked. Wanted once per candidate whose single share exceeds the allocation. |
+| 2026-12-14 | China's November activity data. | Sweep 2026-12-14-1122. Not yet published when searched today. Wanted monthly from the National Bureau of Statistics, as on 29 August. |
+| 2026-12-14 | Off-universe prices for screened names. | Sweep 2026-12-14-1122. Fetched provisionally from Yahoo's chart endpoint: ADYEN.AS, ADYEY, MELI, SE, 2454.TW, 2020.HK, 0669.HK, NU, KSPI, 9843.T, 3038.T. ADYEN.AS is added, so its need ends once the pipeline fetches it. |
+
 ## Sweep additions, 13 December 2026, 09:09 UTC
 
 | Date | Data wanted | Why and cadence |
