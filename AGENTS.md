@@ -82,7 +82,9 @@ index.html + portfolio.js   all arithmetic in the browser
 
 ## The AI pot (early development)
 
-A second, AI-managed pot runs in parallel to the human book, funded £250/month. Two documents
+A second, AI-managed pot runs in parallel to the human book, funded £250/month. Leo calls it the
+**Augmented Investing Programme (AIP)** (14 Dec 2026, D147): use that name in anything he reads; the
+folder, the scripts and the decision log keep "pot". Two documents
 govern it, and both are required reading before touching anything under `pot/`, `signals.js`, or
 the macro data:
 

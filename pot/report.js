@@ -719,9 +719,9 @@ function writeActual(pos, prices, hist) {
     const verdict = !a.rows.length
         ? '**Nothing bought yet.**'
         : mature === 0
-            ? `**Every figure here is noise.** The pot is ${age} days old and none of its ${a.rows.length} `
+            ? `**Every figure here is noise.** AIP is ${age} days old and none of its ${a.rows.length} `
               + `holdings has been held ${NOISE_DAYS} trading days. Read this page for whether the arithmetic `
-              + 'works, not for whether the pot is any good.'
+              + 'works, not for whether AIP is any good.'
             : `**${mature} of ${a.rows.length} holdings have been held ${NOISE_DAYS} trading days** and can be `
               + 'read as something; the rest (†) are still noise.';
     const gain = a.total != null ? a.total - a.paidIn : null;
@@ -747,7 +747,7 @@ ${verdict}
 | Paid in | ${gbp2(a.paidIn)} |
 | Holdings at today's prices | ${gbp2(a.held)} |
 | Cash | ${gbp2(a.cash)} |
-| **Pot value** | **${gbp2(a.total)}** |
+| **AIP value** | **${gbp2(a.total)}** |
 | **Gain** | **${signed(gain)}${ret(gain, a.paidIn)}** |
 | Same contributions in ${BENCH} | ${gbp2(a.bench)}${ret(a.bench != null ? a.bench - a.paidIn : null, a.paidIn)} |
 | **Pot against ${BENCH}** | **${signed(vs)}** |
@@ -1333,7 +1333,7 @@ does not look exactly like a healthy one.
     fs.mkdirSync('pot/summaries', { recursive: true });
     const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
     const dated = 'pot/summaries/' + stamp + '.md';
-    const body = `# AI pot
+    const body = `# Augmented Investing Programme (AIP)
 
 `+ `_${when(new Date().toISOString())}, from \`npm run pot-report\`. Everything else hangs off this page._
 
@@ -1401,7 +1401,7 @@ ${rejections.length
             + rejections.map(r => `| \`${r.ticker}\` | ${r.listings.join(', ')} | ${r.date} | ${r.reason} | \`node pot/reject.js --lift ${r.ticker}\` |`).join(String.fromCharCode(10))
         : '_Nothing rejected._'}
 
-## The pot
+## AIP at a glance
 
 | cash | holdings | open theses | contributed |
 |---:|---:|---:|---:|
