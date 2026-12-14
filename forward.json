@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T17:22:10.278Z",
+ "updated": "2026-12-14T17:37:39.167Z",
  "note": "What each price assumes, by the lens valuation-lenses.json gives it, against what its filings show. Per share, in the quote currency. limit is the price at which the two meet; vsLimit is the price against it. strategy.md §6.7.",
  "settings": {
   "fadeYears": 10,
@@ -10,8 +10,8 @@
   "maxRateAgeDays": 5
  },
  "usdRate": {
-  "r": 0.09851,
-  "basis": "US 10-year 4.851% on 2026-12-14 + 5",
+  "r": 0.09847,
+  "basis": "US 10-year 4.847% on 2026-12-14 + 5",
   "on": "2026-12-14"
  },
  "names": {
@@ -46,7 +46,7 @@
     "years": 3
    },
    "limit": 39.66,
-   "vsLimit": 0.4978,
+   "vsLimit": 0.4977,
    "note": "net cash is not added: debt is not fetched"
   },
   "2638.HK": {
@@ -98,11 +98,11 @@
     "base": {
      "on": "free cash flow (no stock pay on file)",
      "fy": "2025-08-31",
-     "value": 0.6334,
-     "mean": 0.6558,
+     "value": 0.6335,
+     "mean": 0.656,
      "years": 4
     },
-    "assumes": 0.4313,
+    "assumes": 0.4312,
     "evidence": {
      "g": 0.04637,
      "on": "fcf",
@@ -113,18 +113,18 @@
      "to": "2025-08-31",
      "limitedBy": "fcf"
     },
-    "limit": 9.901,
-    "vsLimit": 2.776
+    "limit": 9.903,
+    "vsLimit": 2.775
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
-     "value": 0.8198,
-     "mean": 0.5418,
+     "value": 0.8553,
+     "mean": 0.5419,
      "years": 4
     },
-    "assumes": 0.3524,
+    "assumes": 0.3396,
     "evidence": {
      "g": 0.1387,
      "on": "norm",
@@ -135,15 +135,15 @@
      "to": "2025-08-31",
      "limitedBy": "revenue"
     },
-    "limit": 17.91,
-    "vsLimit": 1.087
+    "limit": 18.69,
+    "vsLimit": 1
    },
-   "limit": 17.91,
+   "limit": 18.69,
    "limitOn": "earnings",
-   "vsLimit": 1.087,
-   "pe": 45.6,
+   "vsLimit": 1,
+   "pe": 43.7,
    "peOn": "vendor recurring",
-   "peg": 3.29
+   "peg": 3.15
   },
   "7532.T": {
    "lens": "pe_growth",
@@ -204,17 +204,17 @@
    "lens": "pb_roe",
    "r": 0.1,
    "rate": "fixed 10% for JPY",
-   "bv": 936.9,
+   "bv": 933.1,
    "bvFy": "2026-03-31",
-   "pb": 2.408,
-   "assumes": 0.1985,
+   "pb": 2.418,
+   "assumes": 0.1992,
    "assumesIs": "return on equity",
    "evidence": {
     "roe": 0.1458,
     "years": 3
    },
-   "limit": 1550,
-   "vsLimit": 0.4559
+   "limit": 1543,
+   "vsLimit": 0.4619
   },
   "9961.HK": {
    "lens": "reverse_dcf",
@@ -242,18 +242,18 @@
      "limitedBy": "revenue",
      "credited": 0.25
     },
-    "limit": 612.7,
+    "limit": 612.8,
     "vsLimit": -0.4288
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
-     "value": 40.44,
+     "value": 7.687,
      "mean": 19.02,
      "years": 4
     },
-    "assumes": -0.1101,
+    "assumes": 0.3519,
     "evidence": {
      "g": 0.4298,
      "on": "norm",
@@ -265,17 +265,17 @@
      "limitedBy": "revenue",
      "credited": 0.25
     },
-    "limit": 1305,
-    "vsLimit": -0.7318
+    "limit": 248.1,
+    "vsLimit": 0.4108
    },
-   "limit": 1305,
-   "limitOn": "earnings",
-   "vsLimit": -0.7318
+   "limit": 612.8,
+   "limitOn": "cash",
+   "vsLimit": -0.4288
   },
   "GOOG": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -286,7 +286,7 @@
      "mean": 3.688,
      "years": 4
     },
-    "assumes": 0.4656,
+    "assumes": 0.4629,
     "evidence": {
      "g": 0.08532,
      "on": "fcfNet",
@@ -297,8 +297,8 @@
      "to": "2025-12-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 72.83,
-    "vsLimit": 2.665
+    "limit": 72.87,
+    "vsLimit": 2.634
    },
    "earnings": {
     "base": {
@@ -308,7 +308,7 @@
      "mean": 6.986,
      "years": 4
     },
-    "assumes": 0.1707,
+    "assumes": 0.1683,
     "evidence": {
      "g": 0.1528,
      "on": "norm",
@@ -319,17 +319,17 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 250.5,
-    "vsLimit": 0.0656
+    "limit": 250.6,
+    "vsLimit": 0.05668
    },
-   "limit": 250.5,
+   "limit": 250.6,
    "limitOn": "earnings",
-   "vsLimit": 0.0656
+   "vsLimit": 0.05668
   },
   "AAPL": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -340,7 +340,7 @@
      "mean": 6.208,
      "years": 6
     },
-    "assumes": 0.3073,
+    "assumes": 0.3061,
     "evidence": {
      "g": 0.08421,
      "on": "fcfNet",
@@ -351,8 +351,8 @@
      "to": "2026-09-30",
      "limitedBy": "revenue"
     },
-    "limit": 152.5,
-    "vsLimit": 1.189
+    "limit": 152.6,
+    "vsLimit": 1.18
    },
    "earnings": {
     "base": {
@@ -362,7 +362,7 @@
      "mean": 6.729,
      "years": 6
     },
-    "assumes": 0.2843,
+    "assumes": 0.2831,
     "evidence": {
      "g": 0.08421,
      "on": "eps",
@@ -373,17 +373,17 @@
      "to": "2026-09-30",
      "limitedBy": "revenue"
     },
-    "limit": 164.8,
-    "vsLimit": 1.025
+    "limit": 164.9,
+    "vsLimit": 1.016
    },
-   "limit": 164.8,
+   "limit": 164.9,
    "limitOn": "earnings",
-   "vsLimit": 1.025
+   "vsLimit": 1.016
   },
   "MSFT": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -394,7 +394,7 @@
      "mean": 7.447,
      "years": 6
     },
-    "assumes": 0.4253,
+    "assumes": 0.4229,
     "evidence": {
      "g": 0.02194,
      "on": "fcfNet",
@@ -406,7 +406,7 @@
      "limitedBy": "fcfNet"
     },
     "limit": 106.9,
-    "vsLimit": 3.067
+    "vsLimit": 3.037
    },
    "earnings": {
     "base": {
@@ -416,7 +416,7 @@
      "mean": 11.8,
      "years": 6
     },
-    "assumes": 0.1503,
+    "assumes": 0.1482,
     "evidence": {
      "g": 0.1505,
      "on": "eps",
@@ -427,17 +427,17 @@
      "to": "2026-06-30",
      "limitedBy": "revenue"
     },
-    "limit": 435,
-    "vsLimit": -0.0007069
+    "limit": 435.3,
+    "vsLimit": -0.00816
    },
-   "limit": 435,
+   "limit": 435.3,
    "limitOn": "earnings",
-   "vsLimit": -0.0007069
+   "vsLimit": -0.00816
   },
   "NVDA": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -448,7 +448,7 @@
      "mean": 1.435,
      "years": 5
     },
-    "assumes": 0.2592,
+    "assumes": 0.257,
     "evidence": {
      "g": 0.6968,
      "on": "fcfNet",
@@ -460,8 +460,8 @@
      "limitedBy": "revenue",
      "credited": 0.25
     },
-    "limit": 121.8,
-    "vsLimit": 0.03217
+    "limit": 121.9,
+    "vsLimit": 0.0244
    },
    "earnings": {
     "base": {
@@ -471,7 +471,7 @@
      "mean": 1.627,
      "years": 6
     },
-    "assumes": 0.05426,
+    "assumes": 0.05223,
     "evidence": {
      "g": 0.6772,
      "on": "eps",
@@ -483,15 +483,15 @@
      "limitedBy": "revenue",
      "credited": 0.25
     },
-    "limit": 252.6,
-    "vsLimit": -0.5024
+    "limit": 252.7,
+    "vsLimit": -0.5061
    },
-   "limit": 252.6,
+   "limit": 252.7,
    "limitOn": "earnings",
-   "vsLimit": -0.5024,
-   "pe": 16.45,
+   "vsLimit": -0.5061,
+   "pe": 16.33,
    "peOn": "vendor recurring",
-   "peg": 0.243
+   "peg": 0.241
   },
   "VOO": {
    "lens": "index_lookthrough",
@@ -499,8 +499,8 @@
   },
   "AMD": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -511,7 +511,7 @@
      "mean": 1.264,
      "years": 6
     },
-    "assumes": 0.6891,
+    "assumes": 0.6864,
     "evidence": {
      "g": 0.2116,
      "on": "fcfNet",
@@ -522,8 +522,8 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 90.13,
-    "vsLimit": 3.637
+    "limit": 90.19,
+    "vsLimit": 3.6
    },
    "earnings": {
     "base": {
@@ -533,7 +533,7 @@
      "mean": 1.609,
      "years": 6
     },
-    "assumes": 0.5555,
+    "assumes": 0.5529,
     "evidence": {
      "g": 0.05122,
      "on": "eps",
@@ -544,20 +544,20 @@
      "to": "2025-12-31",
      "limitedBy": "eps"
     },
-    "limit": 75.86,
-    "vsLimit": 4.509
+    "limit": 75.9,
+    "vsLimit": 4.466
    },
-   "limit": 90.13,
+   "limit": 90.19,
    "limitOn": "cash",
-   "vsLimit": 3.637,
-   "pe": 89.59,
+   "vsLimit": 3.6,
+   "pe": 88.94,
    "peOn": "vendor recurring",
-   "peg": 17.5
+   "peg": 17.4
   },
   "META": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -568,7 +568,7 @@
      "mean": 9.105,
      "years": 6
     },
-    "assumes": 0.4624,
+    "assumes": 0.4576,
     "evidence": {
      "g": 0.1101,
      "on": "fcfNet",
@@ -579,8 +579,8 @@
      "to": "2025-12-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 201.2,
-    "vsLimit": 2.315
+    "limit": 201.4,
+    "vsLimit": 2.266
    },
    "earnings": {
     "base": {
@@ -590,7 +590,7 @@
      "mean": 15.78,
      "years": 6
     },
-    "assumes": 0.1401,
+    "assumes": 0.136,
     "evidence": {
      "g": 0.1841,
      "on": "eps",
@@ -601,12 +601,12 @@
      "to": "2025-12-31",
      "limitedBy": "eps"
     },
-    "limit": 779.9,
-    "vsLimit": -0.1446
+    "limit": 780.4,
+    "vsLimit": -0.1573
    },
-   "limit": 779.9,
+   "limit": 780.4,
    "limitOn": "earnings",
-   "vsLimit": -0.1446
+   "vsLimit": -0.1573
   },
   "0001.HK": {
    "lens": "epv_midcycle",
@@ -641,7 +641,7 @@
      "mean": 21.31,
      "years": 4
     },
-    "assumes": 0.3345,
+    "assumes": 0.3324,
     "evidence": {
      "g": 0.1113,
      "on": "fcfNet",
@@ -652,18 +652,18 @@
      "to": "2025-12-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 595.5,
-    "vsLimit": 1.169
+    "limit": 595.6,
+    "vsLimit": 1.154
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
      "value": 37.61,
-     "mean": 21.65,
+     "mean": 21.66,
      "years": 4
     },
-    "assumes": 0.2682,
+    "assumes": 0.2662,
     "evidence": {
      "g": 0.1156,
      "on": "norm",
@@ -675,11 +675,11 @@
      "limitedBy": "revenue"
     },
     "limit": 756.5,
-    "vsLimit": 0.7077
+    "vsLimit": 0.696
    },
    "limit": 756.5,
    "limitOn": "earnings",
-   "vsLimit": 0.7077
+   "vsLimit": 0.696
   },
   "MC.PA": {
    "lens": "reverse_dcf",
@@ -740,26 +740,26 @@
   "DIS": {
    "lens": "epv_midcycle",
    "primaryLens": "sum_of_parts",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "midEps": 3.642,
    "years": 5,
    "from": "2022-09-30",
    "to": "2026-09-30",
-   "assumes": 0.7208,
+   "assumes": 0.7205,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": 0.09568,
     "years": 5
    },
-   "limit": 36.97,
-   "vsLimit": 2.581,
+   "limit": 36.99,
+   "vsLimit": 2.578,
    "note": "net cash is not added: debt is not fetched"
   },
   "BLK": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow (no stock pay on file)",
@@ -768,7 +768,7 @@
      "mean": 26.32,
      "years": 3
     },
-    "assumes": 0.3612,
+    "assumes": 0.3584,
     "evidence": {
      "why": "no free cash flow per share at least three filed years apart"
     },
@@ -783,7 +783,7 @@
      "mean": 35.75,
      "years": 4
     },
-    "assumes": 0.1743,
+    "assumes": 0.1717,
     "evidence": {
      "g": 0.01216,
      "on": "norm",
@@ -794,12 +794,12 @@
      "to": "2025-12-31",
      "limitedBy": "norm"
     },
-    "limit": 602.4,
-    "vsLimit": 0.8036
+    "limit": 602.8,
+    "vsLimit": 0.7876
    },
-   "limit": 602.4,
+   "limit": 602.8,
    "limitOn": "earnings",
-   "vsLimit": 0.8036
+   "vsLimit": 0.7876
   },
   "BYDDY": {
    "lens": "epv_midcycle",
@@ -821,8 +821,8 @@
   },
   "AMZN": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cashWhy": "free cash flow less stock pay per share is not positive (2025-12-31)",
    "earnings": {
     "base": {
@@ -832,7 +832,7 @@
      "mean": 3.444,
      "years": 6
     },
-    "assumes": 0.1619,
+    "assumes": 0.1596,
     "evidence": {
      "g": 0.1182,
      "on": "eps",
@@ -843,12 +843,12 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 216.1,
-    "vsLimit": 0.1693
+    "limit": 216.3,
+    "vsLimit": 0.1599
    },
-   "limit": 216.1,
+   "limit": 216.3,
    "limitOn": "earnings",
-   "vsLimit": 0.1693
+   "vsLimit": 0.1599
   },
   "OR.PA": {
    "lens": "reverse_dcf",
@@ -906,19 +906,19 @@
   },
   "BRK-B": {
    "lens": "pb_roe",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "bv": 332.5,
    "bvFy": "2025-12-31",
-   "pb": 1.69,
-   "assumes": 0.1458,
+   "pb": 1.688,
+   "assumes": 0.1456,
    "assumesIs": "return on equity",
    "evidence": {
     "roe": 0.1339,
     "years": 3
    },
-   "limit": 504.5,
-   "vsLimit": 0.114
+   "limit": 504.8,
+   "vsLimit": 0.1122
   },
   "IAU": {
    "lens": "none",
@@ -926,8 +926,8 @@
   },
   "QCOM": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -938,7 +938,7 @@
      "mean": 6.381,
      "years": 6
     },
-    "assumes": 0.2305,
+    "assumes": 0.2282,
     "evidence": {
      "g": -0.04428,
      "on": "fcfNet",
@@ -949,8 +949,8 @@
      "to": "2026-09-30",
      "limitedBy": "fcfNet"
     },
-    "limit": 55.09,
-    "vsLimit": 1.717
+    "limit": 55.12,
+    "vsLimit": 1.696
    },
    "earnings": {
     "base": {
@@ -960,7 +960,7 @@
      "mean": 8.723,
      "years": 6
     },
-    "assumes": -0.02314,
+    "assumes": -0.02523,
     "evidence": {
      "g": 0.06571,
      "on": "eps",
@@ -971,12 +971,12 @@
      "to": "2026-09-30",
      "limitedBy": "revenue"
     },
-    "limit": 208.4,
-    "vsLimit": -0.2819
+    "limit": 208.5,
+    "vsLimit": -0.2875
    },
-   "limit": 208.4,
+   "limit": 208.5,
    "limitOn": "earnings",
-   "vsLimit": -0.2819
+   "vsLimit": -0.2875
   },
   "RMS.PA": {
    "lens": "reverse_dcf",
@@ -1034,8 +1034,8 @@
   },
   "V": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -1046,7 +1046,7 @@
      "mean": 9.641,
      "years": 5
     },
-    "assumes": 0.2945,
+    "assumes": 0.2936,
     "evidence": {
      "g": 0.07807,
      "on": "fcfNet",
@@ -1057,8 +1057,8 @@
      "to": "2026-09-30",
      "limitedBy": "fcfNet"
     },
-    "limit": 200.4,
-    "vsLimit": 1.144
+    "limit": 200.5,
+    "vsLimit": 1.138
    },
    "earnings": {
     "base": {
@@ -1068,7 +1068,7 @@
      "mean": 9.934,
      "years": 5
     },
-    "assumes": 0.2549,
+    "assumes": 0.2541,
     "evidence": {
      "g": 0.1426,
      "on": "norm",
@@ -1079,17 +1079,17 @@
      "to": "2026-09-30",
      "limitedBy": "norm"
     },
-    "limit": 289.8,
-    "vsLimit": 0.4827
+    "limit": 289.9,
+    "vsLimit": 0.4785
    },
-   "limit": 289.8,
+   "limit": 289.9,
    "limitOn": "earnings",
-   "vsLimit": 0.4827
+   "vsLimit": 0.4785
   },
   "NFLX": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -1100,7 +1100,7 @@
      "mean": 0.9201,
      "years": 6
     },
-    "assumes": 0.2054,
+    "assumes": 0.2034,
     "evidence": {
      "g": 0.136,
      "on": "fcfNet",
@@ -1111,8 +1111,8 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 46.38,
-    "vsLimit": 0.2785
+    "limit": 46.41,
+    "vsLimit": 0.2698
    },
    "earnings": {
     "base": {
@@ -1122,7 +1122,7 @@
      "mean": 1.407,
      "years": 6
     },
-    "assumes": 0.06544,
+    "assumes": 0.06357,
     "evidence": {
      "g": 0.136,
      "on": "eps",
@@ -1133,15 +1133,15 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 76.6,
-    "vsLimit": -0.2259
+    "limit": 76.65,
+    "vsLimit": -0.2312
    },
-   "limit": 76.6,
+   "limit": 76.65,
    "limitOn": "earnings",
-   "vsLimit": -0.2259,
-   "pe": 17.14,
+   "vsLimit": -0.2312,
+   "pe": 17.03,
    "peOn": "vendor recurring",
-   "peg": 1.26
+   "peg": 1.25
   },
   "EWJ": {
    "lens": "index_lookthrough",
@@ -1149,8 +1149,8 @@
   },
   "TSLA": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -1173,8 +1173,8 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 29.5,
-    "vsLimit": 11.28
+    "limit": 29.52,
+    "vsLimit": 11.26
    },
    "earnings": {
     "base": {
@@ -1196,13 +1196,13 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 28.8,
-    "vsLimit": 11.58
+    "limit": 28.82,
+    "vsLimit": 11.56
    },
-   "limit": 29.5,
+   "limit": 29.52,
    "limitOn": "cash",
-   "vsLimit": 11.28,
-   "pe": 383.9,
+   "vsLimit": 11.26,
+   "pe": 383.7,
    "peOn": "vendor recurring",
    "peg": 16.9
   },
@@ -1210,24 +1210,24 @@
    "lens": "epv_midcycle",
    "r": 0.1,
    "rate": "fixed 10% for JPY",
-   "midEps": 0.6035,
+   "midEps": 0.6036,
    "years": 4,
    "from": "2022-03-31",
    "to": "2026-03-31",
-   "assumes": 0.5449,
+   "assumes": 0.5451,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": 0.1309,
     "years": 3
    },
-   "limit": 6.035,
-   "vsLimit": 1.197,
+   "limit": 6.036,
+   "vsLimit": 1.198,
    "note": "net cash is not added: debt is not fetched"
   },
   "NOW": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -1238,7 +1238,7 @@
      "mean": 1.181,
      "years": 6
     },
-    "assumes": 0.2309,
+    "assumes": 0.2305,
     "evidence": {
      "g": 0.2324,
      "on": "fcfNet",
@@ -1249,8 +1249,8 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 77.87,
-    "vsLimit": -0.005302
+    "limit": 77.92,
+    "vsLimit": -0.006707
    },
    "earnings": {
     "base": {
@@ -1260,7 +1260,7 @@
      "mean": 0.8977,
      "years": 6
     },
-    "assumes": 0.4059,
+    "assumes": 0.4055,
     "evidence": {
      "g": 0.2324,
      "on": "eps",
@@ -1271,13 +1271,13 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 43.23,
-    "vsLimit": 0.7919
+    "limit": 43.26,
+    "vsLimit": 0.7894
    },
-   "limit": 77.87,
+   "limit": 77.92,
    "limitOn": "cash",
-   "vsLimit": -0.005302,
-   "pe": 55.73,
+   "vsLimit": -0.006707,
+   "pe": 55.68,
    "peOn": "vendor recurring",
    "peg": 2.4
   },
@@ -1289,13 +1289,13 @@
     "base": {
      "on": "free cash flow less stock pay",
      "fy": "2025-12-31",
-     "value": 5.784,
-     "beforeStockPay": 5.791,
-     "stockPay": 0.007272,
-     "mean": 3.905,
+     "value": 5.782,
+     "beforeStockPay": 5.789,
+     "stockPay": 0.007269,
+     "mean": 3.904,
      "years": 4
     },
-    "assumes": 0.417,
+    "assumes": 0.4155,
     "evidence": {
      "g": 0.1801,
      "on": "fcfNet",
@@ -1306,18 +1306,18 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 146.4,
-    "vsLimit": 1.226
+    "limit": 146.3,
+    "vsLimit": 1.216
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
-     "value": 14.55,
-     "mean": 6.878,
+     "value": 14.54,
+     "mean": 6.876,
      "years": 4
     },
-    "assumes": 0.1456,
+    "assumes": 0.1443,
     "evidence": {
      "g": 0.1801,
      "on": "norm",
@@ -1328,12 +1328,12 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 368.2,
-    "vsLimit": -0.1149
+    "limit": 368.1,
+    "vsLimit": -0.1192
    },
-   "limit": 368.2,
+   "limit": 368.1,
    "limitOn": "earnings",
-   "vsLimit": -0.1149
+   "vsLimit": -0.1192
   },
   "CSUK.L": {
    "lens": "index_lookthrough",
@@ -1341,20 +1341,20 @@
   },
   "COIN": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "midEps": 3.31,
    "years": 5,
    "from": "2021-12-31",
    "to": "2025-12-31",
-   "assumes": 0.648,
+   "assumes": 0.6453,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": 0.1261,
     "years": 5
    },
-   "limit": 33.6,
-   "vsLimit": 1.841,
+   "limit": 33.61,
+   "vsLimit": 1.819,
    "note": "net cash is not added: debt is not fetched"
   },
   "SPOL.L": {
@@ -1385,8 +1385,8 @@
   },
   "GRMN": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -1397,7 +1397,7 @@
      "mean": 4.604,
      "years": 6
     },
-    "assumes": 0.3365,
+    "assumes": 0.3351,
     "evidence": {
      "g": 0.06396,
      "on": "fcfNet",
@@ -1408,8 +1408,8 @@
      "to": "2025-12-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 105.3,
-    "vsLimit": 1.601
+    "limit": 105.4,
+    "vsLimit": 1.588
    },
    "earnings": {
     "base": {
@@ -1419,7 +1419,7 @@
      "mean": 6.403,
      "years": 6
     },
-    "assumes": 0.1839,
+    "assumes": 0.1825,
     "evidence": {
      "g": 0.1065,
      "on": "eps",
@@ -1430,12 +1430,12 @@
      "to": "2025-12-31",
      "limitedBy": "eps"
     },
-    "limit": 207.7,
-    "vsLimit": 0.3187
+    "limit": 207.8,
+    "vsLimit": 0.3124
    },
-   "limit": 207.7,
+   "limit": 207.8,
    "limitOn": "earnings",
-   "vsLimit": 0.3187
+   "vsLimit": 0.3124
   },
   "BABA": {
    "lens": "reverse_dcf",
@@ -1450,7 +1450,7 @@
      "mean": 6.168,
      "years": 4
     },
-    "assumes": 0.1579,
+    "assumes": 0.1571,
     "evidence": {
      "g": 0.08962,
      "on": "norm",
@@ -1462,11 +1462,11 @@
      "limitedBy": "revenue"
     },
     "limit": 66.66,
-    "vsLimit": 0.2777
+    "vsLimit": 0.2744
    },
    "limit": 66.66,
    "limitOn": "earnings",
-   "vsLimit": 0.2777
+   "vsLimit": 0.2744
   },
   "ASEA": {
    "lens": "index_lookthrough",
@@ -1481,7 +1481,7 @@
    "primaryLens": "sum_of_parts",
    "r": 0.1,
    "rate": "fixed 10% for JPY",
-   "midEps": 0.2028,
+   "midEps": 0.2029,
    "years": 4,
    "from": "2023-03-31",
    "to": "2026-03-31",
@@ -1491,7 +1491,7 @@
     "rev": 0.103,
     "years": 3
    },
-   "limit": 2.028,
+   "limit": 2.029,
    "vsLimit": 1.154,
    "note": "net cash is not added: debt is not fetched"
   },
@@ -1501,7 +1501,7 @@
    "rate": "fixed 10% for JPY",
    "bv": 1.723,
    "bvFy": "2026-03-31",
-   "pb": 1.974,
+   "pb": 1.973,
    "assumes": 0.1681,
    "assumesIs": "return on equity",
    "evidence": {
@@ -1509,7 +1509,7 @@
     "years": 3
    },
    "limit": 1.091,
-   "vsLimit": 2.117
+   "vsLimit": 2.116
   },
   "WDEF.PA": {
    "lens": "index_lookthrough",
@@ -1517,21 +1517,21 @@
   },
   "DELL": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "lensDoubt": "sales per share rose in 5 of 6 filed years: a grower, which the no-growth lens averages as a cyclical",
-   "midEps": 5.82,
+   "midEps": 5.831,
    "years": 5,
    "from": "2022-01-28",
    "to": "2026-01-31",
-   "assumes": 0.8061,
+   "assumes": 0.8044,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": 0.07991,
     "years": 5
    },
-   "limit": 59.08,
-   "vsLimit": 4.157,
+   "limit": 59.22,
+   "vsLimit": 4.113,
    "note": "net cash is not added: debt is not fetched"
   },
   "XIACY": {
@@ -1593,10 +1593,10 @@
      "on": "free cash flow (no stock pay on file)",
      "fy": "2026-03-31",
      "value": 0.1262,
-     "mean": 0.23,
+     "mean": 0.2301,
      "years": 4
     },
-    "assumes": 0.6325,
+    "assumes": 0.6324,
     "evidence": {
      "g": 0.06101,
      "on": "fcf",
@@ -1608,17 +1608,17 @@
      "limitedBy": "fcf"
     },
     "limit": 2.082,
-    "vsLimit": 5.692
+    "vsLimit": 5.69
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
-     "value": 0.4927,
-     "mean": 0.3388,
+     "value": 0.4928,
+     "mean": 0.3389,
      "years": 4
     },
-    "assumes": 0.2118,
+    "assumes": 0.2117,
     "evidence": {
      "g": 0.1419,
      "on": "norm",
@@ -1630,12 +1630,12 @@
      "limitedBy": "norm"
     },
     "limit": 10.89,
-    "vsLimit": 0.2792
+    "vsLimit": 0.279
    },
    "limit": 10.89,
    "limitOn": "earnings",
-   "vsLimit": 0.2792,
-   "pe": 28.28,
+   "vsLimit": 0.279,
+   "pe": 28.27,
    "peOn": "vendor recurring",
    "peg": 1.99
   },
@@ -1667,8 +1667,8 @@
   },
   "AVGO": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -1679,7 +1679,7 @@
      "mean": 3.158,
      "years": 6
     },
-    "assumes": 0.5518,
+    "assumes": 0.5503,
     "evidence": {
      "g": 0.1181,
      "on": "fcfNet",
@@ -1690,8 +1690,8 @@
      "to": "2025-10-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 82.83,
-    "vsLimit": 3.266
+    "limit": 82.88,
+    "vsLimit": 3.248
    },
    "earnings": {
     "base": {
@@ -1701,7 +1701,7 @@
      "mean": 2.347,
      "years": 6
     },
-    "assumes": 0.3391,
+    "assumes": 0.3378,
     "evidence": {
      "g": 0.1838,
      "on": "eps",
@@ -1712,15 +1712,15 @@
      "to": "2025-10-31",
      "limitedBy": "revenue"
     },
-    "limit": 207.4,
-    "vsLimit": 0.7037
+    "limit": 207.6,
+    "vsLimit": 0.6962
    },
-   "limit": 207.4,
+   "limit": 207.6,
    "limitOn": "earnings",
-   "vsLimit": 0.7037,
-   "pe": 44.71,
+   "vsLimit": 0.6962,
+   "pe": 44.53,
    "peOn": "vendor recurring",
-   "peg": 2.43
+   "peg": 2.42
   },
   "000660.KS": {
    "lens": "epv_midcycle",
@@ -1754,7 +1754,7 @@
      "mean": 1.443,
      "years": 4
     },
-    "assumes": 0.1022,
+    "assumes": 0.102,
     "evidence": {
      "g": 0.1194,
      "on": "fcfNet",
@@ -1766,17 +1766,17 @@
      "limitedBy": "revenue"
     },
     "limit": 48.34,
-    "vsLimit": -0.06014
+    "vsLimit": -0.06095
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
-     "value": 1.99,
+     "value": 1.989,
      "mean": 1.337,
      "years": 4
     },
-    "assumes": 0.151,
+    "assumes": 0.1508,
     "evidence": {
      "g": 0.1194,
      "on": "norm",
@@ -1788,11 +1788,11 @@
      "limitedBy": "revenue"
     },
     "limit": 40.57,
-    "vsLimit": 0.1198
+    "vsLimit": 0.1188
    },
    "limit": 48.34,
    "limitOn": "cash",
-   "vsLimit": -0.06014
+   "vsLimit": -0.06095
   },
   "HKDU.SW": {
    "lens": "index_lookthrough",
@@ -1800,8 +1800,8 @@
   },
   "MWA": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -1812,7 +1812,7 @@
      "mean": 0.7053,
      "years": 6
     },
-    "assumes": 0.08558,
+    "assumes": 0.08506,
     "evidence": {
      "g": 0.06077,
      "on": "fcfNet",
@@ -1823,8 +1823,8 @@
      "to": "2026-09-30",
      "limitedBy": "revenue"
     },
-    "limit": 20.72,
-    "vsLimit": 0.09515
+    "limit": 20.74,
+    "vsLimit": 0.09306
    },
    "earnings": {
     "base": {
@@ -1834,7 +1834,7 @@
      "mean": 0.807,
      "years": 6
     },
-    "assumes": 0.02324,
+    "assumes": 0.02272,
     "evidence": {
      "g": 0.06077,
      "on": "eps",
@@ -1845,17 +1845,17 @@
      "to": "2026-09-30",
      "limitedBy": "revenue"
     },
-    "limit": 26.08,
-    "vsLimit": -0.1297
+    "limit": 26.09,
+    "vsLimit": -0.1314
    },
-   "limit": 26.08,
+   "limit": 26.09,
    "limitOn": "earnings",
-   "vsLimit": -0.1297
+   "vsLimit": -0.1314
   },
   "TW": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -1866,7 +1866,7 @@
      "mean": 3.097,
      "years": 6
     },
-    "assumes": 0.1877,
+    "assumes": 0.1866,
     "evidence": {
      "g": 0.1503,
      "on": "fcfNet",
@@ -1877,8 +1877,8 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 111,
-    "vsLimit": 0.1416
+    "limit": 111.1,
+    "vsLimit": 0.1374
    },
    "earnings": {
     "base": {
@@ -1888,7 +1888,7 @@
      "mean": 1.88,
      "years": 6
     },
-    "assumes": 0.2534,
+    "assumes": 0.2523,
     "evidence": {
      "g": 0.1503,
      "on": "eps",
@@ -1899,26 +1899,26 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 88.31,
-    "vsLimit": 0.4349
+    "limit": 88.36,
+    "vsLimit": 0.4297
    },
-   "limit": 111,
+   "limit": 111.1,
    "limitOn": "cash",
-   "vsLimit": 0.1416
+   "vsLimit": 0.1374
   },
   "AZN.L": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow (no stock pay on file)",
      "fy": "2025-12-31",
-     "value": 431.5,
-     "mean": 370.5,
+     "value": 431.7,
+     "mean": 370.7,
      "years": 4
     },
-    "assumes": 0.2482,
+    "assumes": 0.2479,
     "evidence": {
      "g": 0.06089,
      "on": "fcf",
@@ -1929,18 +1929,18 @@
      "to": "2025-12-31",
      "limitedBy": "fcf"
     },
-    "limit": 7273,
-    "vsLimit": 0.9489
+    "limit": 7280,
+    "vsLimit": 0.9469
    },
    "earnings": {
     "base": {
      "on": "trailing research EPS",
      "fy": null,
-     "value": 755.6,
-     "mean": 340.5,
+     "value": 755.9,
+     "mean": 340.6,
      "years": 4
     },
-    "assumes": 0.09014,
+    "assumes": 0.08987,
     "evidence": {
      "g": 0.09695,
      "on": "norm",
@@ -1951,12 +1951,12 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 14530,
-    "vsLimit": -0.02446
+    "limit": 14540,
+    "vsLimit": -0.02543
    },
-   "limit": 14530,
+   "limit": 14540,
    "limitOn": "earnings",
-   "vsLimit": -0.02446
+   "vsLimit": -0.02543
   },
   "EUZ.DE": {
    "lens": "reverse_dcf",
@@ -2012,19 +2012,19 @@
   },
   "EXPN.L": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
      "fy": "2026-03-31",
-     "value": 116.4,
+     "value": 116.5,
      "beforeStockPay": 128.1,
-     "stockPay": 11.68,
-     "mean": 95.9,
+     "stockPay": 11.69,
+     "mean": 95.94,
      "years": 4
     },
-    "assumes": 0.1964,
+    "assumes": 0.1961,
     "evidence": {
      "g": 0.0853,
      "on": "fcfNet",
@@ -2035,18 +2035,18 @@
      "to": "2026-03-31",
      "limitedBy": "revenue"
     },
-    "limit": 2145,
-    "vsLimit": 0.4883
+    "limit": 2147,
+    "vsLimit": 0.4869
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
      "value": 127.9,
-     "mean": 98.32,
+     "mean": 98.36,
      "years": 4
     },
-    "assumes": 0.1696,
+    "assumes": 0.1695,
     "evidence": {
      "g": 0.0853,
      "on": "norm",
@@ -2057,17 +2057,17 @@
      "to": "2026-03-31",
      "limitedBy": "revenue"
     },
-    "limit": 2358,
-    "vsLimit": 0.3543
+    "limit": 2359,
+    "vsLimit": 0.3534
    },
-   "limit": 2358,
+   "limit": 2359,
    "limitOn": "earnings",
-   "vsLimit": 0.3543
+   "vsLimit": 0.3534
   },
   "CME": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -2078,7 +2078,7 @@
      "mean": 8.532,
      "years": 6
     },
-    "assumes": 0.1993,
+    "assumes": 0.1984,
     "evidence": {
      "g": 0.05848,
      "on": "fcfNet",
@@ -2089,8 +2089,8 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 190,
-    "vsLimit": 0.6587
+    "limit": 190.1,
+    "vsLimit": 0.6537
    },
    "earnings": {
     "base": {
@@ -2100,7 +2100,7 @@
      "mean": 8.376,
      "years": 6
     },
-    "assumes": 0.1889,
+    "assumes": 0.188,
     "evidence": {
      "g": 0.05848,
      "on": "eps",
@@ -2111,12 +2111,12 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 197.1,
-    "vsLimit": 0.5991
+    "limit": 197.2,
+    "vsLimit": 0.5943
    },
-   "limit": 197.1,
+   "limit": 197.2,
    "limitOn": "earnings",
-   "vsLimit": 0.5991
+   "vsLimit": 0.5943
   },
   "UKT31.L": {
    "lens": "bond_yield",
@@ -2133,43 +2133,50 @@
    "cash": {
     "base": {
      "on": "free cash flow (no stock pay on file)",
-     "fy": "2024-12-31",
-     "value": 1.886,
-     "mean": 1.624,
-     "years": 3
+     "fy": "2025-12-31",
+     "value": 1.915,
+     "mean": 1.697,
+     "years": 4
     },
-    "assumes": 0.07645,
+    "assumes": 0.07216,
     "evidence": {
-     "why": "no free cash flow per share at least three filed years apart"
+     "g": 0.05268,
+     "on": "fcf",
+     "years": 3,
+     "fcf": 0.0753,
+     "rev": 0.05268,
+     "from": "2022-12-31",
+     "to": "2025-12-31",
+     "limitedBy": "revenue"
     },
-    "limit": null,
-    "vsLimit": null
+    "limit": 30.64,
+    "vsLimit": 0.07398
    },
    "earnings": {
     "base": {
      "on": "trailing research EPS",
      "fy": null,
      "value": 1.45,
-     "mean": 1.073,
+     "mean": 1.138,
      "years": 4
     },
     "assumes": 0.1493,
     "evidence": {
-     "g": 0.1076,
-     "on": "eps",
+     "g": 0.05268,
+     "on": "norm",
      "years": 3,
-     "eps": 0.1076,
-     "rev": null,
-     "from": "2021-12-31",
-     "to": "2024-12-31",
-     "limitedBy": "eps"
+     "norm": 0.06529,
+     "rev": 0.05268,
+     "from": "2022-12-31",
+     "to": "2025-12-31",
+     "limitedBy": "revenue"
     },
-    "limit": 28.34,
-    "vsLimit": 0.1614
+    "limit": 23.2,
+    "vsLimit": 0.4186
    },
-   "limit": 28.34,
-   "limitOn": "earnings",
-   "vsLimit": 0.1614
+   "limit": 30.64,
+   "limitOn": "cash",
+   "vsLimit": 0.07398
   },
   "SUPR.L": {
    "lens": "yield_growth",
@@ -2192,8 +2199,8 @@
   },
   "RMD": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -2204,7 +2211,7 @@
      "mean": 6.308,
      "years": 6
     },
-    "assumes": 0.145,
+    "assumes": 0.1437,
     "evidence": {
      "g": 0.1214,
      "on": "fcfNet",
@@ -2215,8 +2222,8 @@
      "to": "2026-06-30",
      "limitedBy": "revenue"
     },
-    "limit": 222.2,
-    "vsLimit": 0.08824
+    "limit": 222.4,
+    "vsLimit": 0.08342
    },
    "earnings": {
     "base": {
@@ -2226,7 +2233,7 @@
      "mean": 6.914,
      "years": 6
     },
-    "assumes": 0.121,
+    "assumes": 0.1198,
     "evidence": {
      "g": 0.1214,
      "on": "eps",
@@ -2237,12 +2244,12 @@
      "to": "2026-06-30",
      "limitedBy": "revenue"
     },
-    "limit": 242.2,
-    "vsLimit": -0.001425
+    "limit": 242.4,
+    "vsLimit": -0.005852
    },
-   "limit": 242.2,
+   "limit": 242.4,
    "limitOn": "earnings",
-   "vsLimit": -0.001425
+   "vsLimit": -0.005852
   },
   "HICL.L": {
    "lens": "yield_growth",
@@ -2504,8 +2511,8 @@
   },
   "ARM": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cashWhy": "free cash flow less stock pay per share is not positive (2026-03-31)",
    "earnings": {
     "base": {
@@ -2515,7 +2522,7 @@
      "mean": 0.6553,
      "years": 4
     },
-    "assumes": 0.8135,
+    "assumes": 0.8113,
     "evidence": {
      "g": 0.154,
      "on": "norm",
@@ -2526,32 +2533,32 @@
      "to": "2026-03-31",
      "limitedBy": "norm"
     },
-    "limit": 18.97,
-    "vsLimit": 7.14
+    "limit": 18.98,
+    "vsLimit": 7.089
    },
-   "limit": 18.97,
+   "limit": 18.98,
    "limitOn": "earnings",
-   "vsLimit": 7.14,
-   "pe": 192.2,
+   "vsLimit": 7.089,
+   "pe": 191.1,
    "peOn": "vendor recurring",
-   "peg": 12.5
+   "peg": 12.4
   },
   "INTC": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "why": "neither free cash flow nor recurring earnings per share is positive"
   },
   "GME": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "why": "mid-cycle EPS is not positive"
   },
   "IBKR": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
@@ -2560,7 +2567,7 @@
      "mean": 1.701,
      "years": 4
     },
-    "assumes": 0.235,
+    "assumes": 0.2336,
     "evidence": {
      "g": 0.2392,
      "on": "norm",
@@ -2571,17 +2578,17 @@
      "to": "2025-12-31",
      "limitedBy": "norm"
     },
-    "limit": 79.45,
-    "vsLimit": -0.01452
+    "limit": 79.5,
+    "vsLimit": -0.01905
    },
-   "limit": 79.45,
+   "limit": 79.5,
    "limitOn": "earnings",
-   "vsLimit": -0.01452
+   "vsLimit": -0.01905
   },
   "PLTR": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -2608,7 +2615,7 @@
      "mean": -0.2501,
      "years": 7
     },
-    "assumes": 0.6638,
+    "assumes": 0.6624,
     "evidence": {
      "why": "no EPS per share at least three filed years apart"
     },
@@ -2619,14 +2626,14 @@
    "limitOn": null,
    "vsLimit": null,
    "limitWhy": "no free cash flow less stock pay per share at least three filed years apart; no EPS per share at least three filed years apart",
-   "pe": 124.4,
+   "pe": 124,
    "peOn": "vendor recurring",
    "peg": null
   },
   "MRVL": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -2637,7 +2644,7 @@
      "mean": 0.65,
      "years": 6
     },
-    "assumes": 0.7587,
+    "assumes": 0.7553,
     "evidence": {
      "g": 0.05723,
      "on": "fcfNet",
@@ -2648,35 +2655,35 @@
      "to": "2026-01-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 15.4,
-    "vsLimit": 8.882
+    "limit": 15.41,
+    "vsLimit": 8.786
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
-     "value": 3.051,
+     "value": 1.588,
      "mean": -0.02715,
      "years": 6
     },
-    "assumes": 0.3721,
+    "assumes": 0.5742,
     "evidence": {
      "why": "no EPS per share at least three filed years apart"
     },
     "limit": null,
     "vsLimit": null
    },
-   "limit": 15.4,
+   "limit": 15.41,
    "limitOn": "cash",
-   "vsLimit": 8.882,
-   "pe": 49.88,
+   "vsLimit": 8.786,
+   "pe": 94.96,
    "peOn": "vendor recurring",
    "peg": null
   },
   "SPCX": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cashWhy": "free cash flow (no stock pay on file) per share is not positive (2025-12-31)",
    "earnings": {
     "base": {
@@ -2698,7 +2705,7 @@
    "limitOn": null,
    "vsLimit": null,
    "limitWhy": "no EPS per share at least three filed years apart",
-   "pe": 484.6,
+   "pe": 484.8,
    "peOn": "vendor recurring",
    "peg": null
   },
@@ -2718,11 +2725,11 @@
     "base": {
      "on": "free cash flow (no stock pay on file)",
      "fy": "2025-12-31",
-     "value": 0.9385,
+     "value": 0.9386,
      "mean": 1.345,
      "years": 3
     },
-    "assumes": 0.197,
+    "assumes": 0.1969,
     "evidence": {
      "why": "no free cash flow per share at least three filed years apart"
     },
@@ -2734,7 +2741,7 @@
      "on": "trailing vendor recurring EPS",
      "fy": null,
      "value": 1.018,
-     "mean": 0.9471,
+     "mean": 0.9472,
      "years": 5
     },
     "assumes": 0.1738,
@@ -2829,20 +2836,20 @@
   },
   "ROK": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "midEps": 9.682,
    "years": 5,
    "from": "2022-09-30",
    "to": "2026-09-30",
-   "assumes": 0.7456,
+   "assumes": 0.7446,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": 0.0607,
     "years": 5
    },
-   "limit": 98.28,
-   "vsLimit": 2.931,
+   "limit": 98.32,
+   "vsLimit": 2.916,
    "note": "net cash is not added: debt is not fetched"
   },
   "EPI-A.ST": {
@@ -2911,21 +2918,21 @@
   },
   "AMRC": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "lensDoubt": "sales per share rose in 12 of 15 filed years: a grower, which the no-growth lens averages as a cyclical",
    "midEps": 1.24,
    "years": 5,
    "from": "2021-12-31",
    "to": "2025-12-31",
-   "assumes": 0.358,
+   "assumes": 0.3514,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": 0.1145,
     "years": 5
    },
-   "limit": 12.58,
-   "vsLimit": 0.5576,
+   "limit": 12.59,
+   "vsLimit": 0.5419,
    "note": "net cash is not added: debt is not fetched"
   },
   "BME.L": {
@@ -2987,56 +2994,56 @@
   },
   "LRE.L": {
    "lens": "pb_roe",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
-   "bv": 470.2,
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
+   "bv": 470.4,
    "bvFy": "2024-12-31",
    "pb": 1.382,
-   "assumes": 0.1247,
+   "assumes": 0.1246,
    "assumesIs": "return on equity",
    "evidence": {
     "roe": 0.2076,
     "years": 3
    },
-   "limit": 1219,
-   "vsLimit": -0.4667
+   "limit": 1220,
+   "vsLimit": -0.4672
   },
   "AMSC": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "lensDoubt": "sales per share rose in 7 of 8 filed years: a grower, which the no-growth lens averages as a cyclical",
    "midEps": 0.1749,
    "years": 5,
    "from": "2022-03-31",
    "to": "2026-03-31",
-   "assumes": 0.9252,
+   "assumes": 0.9248,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": 0.1332,
     "years": 5
    },
-   "limit": 1.775,
-   "vsLimit": 12.36,
+   "limit": 1.776,
+   "vsLimit": 12.3,
    "note": "net cash is not added: debt is not fetched"
   },
   "OSIS": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "lensDoubt": "sales per share rose in 12 of 16 filed years: a grower, which the no-growth lens averages as a cyclical",
    "midEps": 7.367,
    "years": 5,
    "from": "2022-06-30",
    "to": "2026-06-30",
-   "assumes": 0.6325,
+   "assumes": 0.6312,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": 0.1062,
     "years": 5
    },
-   "limit": 74.78,
-   "vsLimit": 1.721,
+   "limit": 74.81,
+   "vsLimit": 1.712,
    "note": "net cash is not added: debt is not fetched"
   },
   "NVO": {
@@ -3047,11 +3054,11 @@
     "base": {
      "on": "free cash flow (no stock pay on file)",
      "fy": "2025-12-31",
-     "value": 0.9366,
+     "value": 0.9368,
      "mean": 1.862,
      "years": 4
     },
-    "assumes": 0.3335,
+    "assumes": 0.3322,
     "evidence": {
      "g": -0.227,
      "on": "fcf",
@@ -3062,8 +3069,8 @@
      "to": "2025-12-31",
      "limitedBy": "fcf"
     },
-    "limit": 5.121,
-    "vsLimit": 6.832
+    "limit": 5.122,
+    "vsLimit": 6.799
    },
    "earnings": {
     "base": {
@@ -3073,7 +3080,7 @@
      "mean": 2.739,
      "years": 4
     },
-    "assumes": -0.04888,
+    "assumes": -0.05002,
     "evidence": {
      "g": 0.1864,
      "on": "norm",
@@ -3084,12 +3091,12 @@
      "to": "2025-12-31",
      "limitedBy": "norm"
     },
-    "limit": 94.82,
-    "vsLimit": -0.577
+    "limit": 94.84,
+    "vsLimit": -0.5788
    },
-   "limit": 94.82,
+   "limit": 94.84,
    "limitOn": "earnings",
-   "vsLimit": -0.577
+   "vsLimit": -0.5788
   },
   "6862.HK": {
    "lens": "reverse_dcf",
@@ -3105,7 +3112,7 @@
      "mean": 1.287,
      "years": 4
     },
-    "assumes": -0.02109,
+    "assumes": -0.0211,
     "evidence": {
      "g": -0.09535,
      "on": "fcfNet",
@@ -3116,7 +3123,7 @@
      "to": "2025-12-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 7.672,
+    "limit": 7.673,
     "vsLimit": 0.3268
    },
    "earnings": {
@@ -3147,44 +3154,44 @@
   },
   "STNG": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "midEps": 10.14,
    "years": 4,
    "from": "2022-12-31",
    "to": "2025-12-31",
-   "assumes": -0.385,
+   "assumes": -0.3895,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": -0.08923,
     "years": 3
    },
-   "limit": 102.9,
-   "vsLimit": -0.278,
+   "limit": 103,
+   "vsLimit": -0.2803,
    "note": "net cash is not added: debt is not fetched"
   },
   "BBW": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "midEps": 3.504,
    "years": 5,
    "from": "2022-01-29",
    "to": "2026-01-31",
-   "assumes": -0.7971,
+   "assumes": -0.8157,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": 0.188,
     "years": 5
    },
-   "limit": 35.57,
-   "vsLimit": -0.4435,
+   "limit": 35.59,
+   "vsLimit": -0.4492,
    "note": "net cash is not added: debt is not fetched"
   },
   "ROST": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -3195,7 +3202,7 @@
      "mean": 4.335,
      "years": 6
     },
-    "assumes": 0.2313,
+    "assumes": 0.2304,
     "evidence": {
      "g": 0.05011,
      "on": "fcfNet",
@@ -3206,8 +3213,8 @@
      "to": "2026-01-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 101.4,
-    "vsLimit": 0.913
+    "limit": 101.5,
+    "vsLimit": 0.9071
    },
    "earnings": {
     "base": {
@@ -3217,7 +3224,7 @@
      "mean": 4.663,
      "years": 6
     },
-    "assumes": 0.1526,
+    "assumes": 0.1517,
     "evidence": {
      "g": 0.1468,
      "on": "eps",
@@ -3228,13 +3235,13 @@
      "to": "2026-01-31",
      "limitedBy": "revenue"
     },
-    "limit": 190.1,
-    "vsLimit": 0.0209
+    "limit": 190.2,
+    "vsLimit": 0.01772
    },
-   "limit": 190.1,
+   "limit": 190.2,
    "limitOn": "earnings",
-   "vsLimit": 0.0209,
-   "pe": 23.49,
+   "vsLimit": 0.01772,
+   "pe": 23.43,
    "peOn": "vendor recurring",
    "peg": 1.6
   },
@@ -3250,7 +3257,7 @@
      "mean": 7.702,
      "years": 4
     },
-    "assumes": -0.1138,
+    "assumes": -0.1141,
     "evidence": {
      "g": 0.4498,
      "on": "norm",
@@ -3263,11 +3270,11 @@
      "credited": 0.25
     },
     "limit": 326.5,
-    "vsLimit": -0.7356
+    "vsLimit": -0.736
    },
    "limit": 326.5,
    "limitOn": "earnings",
-   "vsLimit": -0.7356
+   "vsLimit": -0.736
   },
   "PRY.MI": {
    "lens": "reverse_dcf",
@@ -3325,19 +3332,19 @@
   },
   "AER": {
    "lens": "pb_roe",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "bv": 104.1,
    "bvFy": "2025-12-31",
-   "pb": 1.644,
-   "assumes": 0.1426,
+   "pb": 1.638,
+   "assumes": 0.1422,
    "assumesIs": "return on equity",
    "evidence": {
     "roe": 0.172,
     "years": 3
    },
-   "limit": 215.6,
-   "vsLimit": -0.2068
+   "limit": 215.7,
+   "vsLimit": -0.2099
   },
   "KSB3.DE": {
    "lens": "epv_midcycle",
@@ -3395,21 +3402,21 @@
   },
   "WCC": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "lensDoubt": "sales per share rose in 16 of 16 filed years: a grower, which the no-growth lens averages as a cyclical",
    "midEps": 12.56,
    "years": 5,
    "from": "2021-12-31",
    "to": "2025-12-31",
-   "assumes": 0.5695,
+   "assumes": 0.5668,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": 0.1243,
     "years": 5
    },
-   "limit": 127.5,
-   "vsLimit": 1.323,
+   "limit": 127.6,
+   "vsLimit": 1.309,
    "note": "net cash is not added: debt is not fetched"
   },
   "BBCA.JK": {
@@ -3430,8 +3437,8 @@
   },
   "INTU": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -3442,7 +3449,7 @@
      "mean": 12.79,
      "years": 6
     },
-    "assumes": -0.03705,
+    "assumes": -0.0384,
     "evidence": {
      "g": 0.1699,
      "on": "fcfNet",
@@ -3453,8 +3460,8 @@
      "to": "2026-07-31",
      "limitedBy": "revenue"
     },
-    "limit": 595,
-    "vsLimit": -0.5322
+    "limit": 595.4,
+    "vsLimit": -0.5346
    },
    "earnings": {
     "base": {
@@ -3464,7 +3471,7 @@
      "mean": 10.64,
      "years": 6
     },
-    "assumes": 0.01293,
+    "assumes": 0.01155,
     "evidence": {
      "g": 0.1686,
      "on": "eps",
@@ -3475,15 +3482,15 @@
      "to": "2026-07-31",
      "limitedBy": "eps"
     },
-    "limit": 490.6,
-    "vsLimit": -0.4327
+    "limit": 490.9,
+    "vsLimit": -0.4356
    },
-   "limit": 595,
+   "limit": 595.4,
    "limitOn": "cash",
-   "vsLimit": -0.5322,
-   "pe": 14.11,
+   "vsLimit": -0.5346,
+   "pe": 14.04,
    "peOn": "research",
-   "peg": 0.837
+   "peg": 0.833
   },
   "REL.L": {
    "lens": "reverse_dcf",
@@ -3644,27 +3651,27 @@
   },
   "CIEN": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
-   "lensDoubt": "sales per share rose in 4 of 5 filed years: a grower, which the no-growth lens averages as a cyclical",
-   "midEps": 1.466,
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
+   "lensDoubt": "sales per share rose in 5 of 6 filed years: a grower, which the no-growth lens averages as a cyclical",
+   "midEps": 1.99,
    "years": 5,
-   "from": "2021-10-30",
-   "to": "2025-10-31",
-   "assumes": 0.9415,
+   "from": "2022-10-31",
+   "to": "2026-10-31",
+   "assumes": 0.9203,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
-    "rev": 0.07735,
+    "rev": 0.1388,
     "years": 5
    },
-   "limit": 14.88,
-   "vsLimit": 16.1,
+   "limit": 20.21,
+   "vsLimit": 11.55,
    "note": "net cash is not added: debt is not fetched"
   },
   "WLY": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -3675,7 +3682,7 @@
      "mean": 3.213,
      "years": 6
     },
-    "assumes": -0.01528,
+    "assumes": -0.01517,
     "evidence": {
      "g": -0.05148,
      "on": "fcfNet",
@@ -3686,18 +3693,18 @@
      "to": "2026-04-30",
      "limitedBy": "fcfNet"
     },
-    "limit": 39.19,
-    "vsLimit": 0.1472
+    "limit": 39.21,
+    "vsLimit": 0.1477
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
-     "value": 4.6,
+     "value": 4.05,
      "mean": 1.266,
      "years": 6
     },
-    "assumes": -0.08379,
+    "assumes": -0.05042,
     "evidence": {
      "g": -0.01757,
      "on": "eps",
@@ -3708,12 +3715,12 @@
      "to": "2026-04-30",
      "limitedBy": "revenue"
     },
-    "limit": 57.88,
-    "vsLimit": -0.2232
+    "limit": 50.98,
+    "vsLimit": -0.1172
    },
-   "limit": 57.88,
+   "limit": 50.98,
    "limitOn": "earnings",
-   "vsLimit": -0.2232
+   "vsLimit": -0.1172
   },
   "8411.T": {
    "lens": "pb_roe",
@@ -3748,31 +3755,9 @@
   },
   "IOT": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
-   "cashWhy": "free cash flow less stock pay per share is not positive (2026-01-31)",
-   "earnings": {
-    "base": {
-     "on": "trailing vendor recurring EPS",
-     "fy": null,
-     "value": 0.16,
-     "mean": -0.5198,
-     "years": 5
-    },
-    "assumes": 0.9193,
-    "evidence": {
-     "why": "no EPS per share at least three filed years apart"
-    },
-    "limit": null,
-    "vsLimit": null
-   },
-   "limit": null,
-   "limitOn": null,
-   "vsLimit": null,
-   "limitWhy": "no EPS per share at least three filed years apart",
-   "pe": 257.9,
-   "peOn": "vendor recurring",
-   "peg": null
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
+   "why": "neither free cash flow nor recurring earnings per share is positive"
   },
   "2681.T": {
    "lens": "epv_midcycle",
@@ -3794,8 +3779,8 @@
   },
   "BRC": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -3806,7 +3791,7 @@
      "mean": 3.026,
      "years": 6
     },
-    "assumes": 0.1384,
+    "assumes": 0.1385,
     "evidence": {
      "g": 0.02119,
      "on": "fcfNet",
@@ -3817,18 +3802,18 @@
      "to": "2026-07-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 51.91,
-    "vsLimit": 0.5346
+    "limit": 51.94,
+    "vsLimit": 0.5352
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
-     "value": 4.216,
+     "value": 4.324,
      "mean": 3.532,
      "years": 6
     },
-    "assumes": 0.09214,
+    "assumes": 0.08531,
     "evidence": {
      "g": 0.09837,
      "on": "eps",
@@ -3839,17 +3824,17 @@
      "to": "2026-07-31",
      "limitedBy": "revenue"
     },
-    "limit": 81.48,
-    "vsLimit": -0.02238
+    "limit": 83.62,
+    "vsLimit": -0.04644
    },
-   "limit": 81.48,
+   "limit": 83.62,
    "limitOn": "earnings",
-   "vsLimit": -0.02238
+   "vsLimit": -0.04644
   },
   "LULU": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -3860,7 +3845,7 @@
      "mean": 7.421,
      "years": 6
     },
-    "assumes": -0.007711,
+    "assumes": -0.01036,
     "evidence": {
      "g": 0.1254,
      "on": "fcfNet",
@@ -3871,18 +3856,18 @@
      "to": "2026-01-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 153.8,
-    "vsLimit": -0.3873
+    "limit": 153.9,
+    "vsLimit": -0.3934
    },
    "earnings": {
     "base": {
      "on": "trailing own EPS",
      "fy": null,
-     "value": 10.79,
+     "value": 9.89,
      "mean": 9.794,
      "years": 6
     },
-    "assumes": -0.1129,
+    "assumes": -0.09296,
     "evidence": {
      "g": 0.2262,
      "on": "eps",
@@ -3893,20 +3878,20 @@
      "to": "2026-01-31",
      "limitedBy": "revenue"
     },
-    "limit": 328.4,
-    "vsLimit": -0.7131
+    "limit": 301.2,
+    "vsLimit": -0.6901
    },
-   "limit": 328.4,
+   "limit": 301.2,
    "limitOn": "earnings",
-   "vsLimit": -0.7131,
-   "pe": 8.733,
+   "vsLimit": -0.6901,
+   "pe": 9.439,
    "peOn": "own",
-   "peg": 0.386
+   "peg": 0.417
   },
   "ADUS": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -3917,7 +3902,7 @@
      "mean": 5.292,
      "years": 4
     },
-    "assumes": 0.1728,
+    "assumes": 0.1725,
     "evidence": {
      "g": -0.03913,
      "on": "fcfNet",
@@ -3928,8 +3913,8 @@
      "to": "2025-12-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 54.7,
-    "vsLimit": 1.177
+    "limit": 54.73,
+    "vsLimit": 1.174
    },
    "earnings": {
     "base": {
@@ -3939,7 +3924,7 @@
      "mean": 3.976,
      "years": 4
     },
-    "assumes": 0.1058,
+    "assumes": 0.1054,
     "evidence": {
      "g": 0.09386,
      "on": "norm",
@@ -3950,17 +3935,17 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 114,
-    "vsLimit": 0.04414
+    "limit": 114.1,
+    "vsLimit": 0.04285
    },
-   "limit": 114,
+   "limit": 114.1,
    "limitOn": "earnings",
-   "vsLimit": 0.04414
+   "vsLimit": 0.04285
   },
   "GWRE": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -3971,7 +3956,7 @@
      "mean": 0.1295,
      "years": 15
     },
-    "assumes": 0.4211,
+    "assumes": 0.4192,
     "evidence": {
      "why": "no free cash flow less stock pay per share at least three filed years apart"
     },
@@ -3982,11 +3967,11 @@
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
-     "value": 1.63,
+     "value": 1.68,
      "mean": -0.23,
      "years": 5
     },
-    "assumes": 0.5283,
+    "assumes": 0.5166,
     "evidence": {
      "why": "no EPS per share at least three filed years apart"
     },
@@ -3997,7 +3982,7 @@
    "limitOn": null,
    "vsLimit": null,
    "limitWhy": "no free cash flow less stock pay per share at least three filed years apart; no EPS per share at least three filed years apart",
-   "pe": 82.32,
+   "pe": 79.43,
    "peOn": "vendor recurring",
    "peg": null
   },
@@ -4013,7 +3998,7 @@
      "mean": 5.457,
      "years": 4
     },
-    "assumes": 0.2478,
+    "assumes": 0.2476,
     "evidence": {
      "g": -0.01519,
      "on": "fcf",
@@ -4025,7 +4010,7 @@
      "limitedBy": "fcf"
     },
     "limit": 67.61,
-    "vsLimit": 1.577
+    "vsLimit": 1.575
    },
    "earnings": {
     "base": {
@@ -4035,7 +4020,7 @@
      "mean": 7.586,
      "years": 4
     },
-    "assumes": 0.1375,
+    "assumes": 0.1372,
     "evidence": {
      "g": 0.0004561,
      "on": "norm",
@@ -4047,11 +4032,11 @@
      "limitedBy": "norm"
     },
     "limit": 105.6,
-    "vsLimit": 0.6503
+    "vsLimit": 0.6489
    },
    "limit": 105.6,
    "limitOn": "earnings",
-   "vsLimit": 0.6503
+   "vsLimit": 0.6489
   },
   "KBX.DE": {
    "lens": "epv_midcycle",
@@ -4291,20 +4276,20 @@
    "years": 4,
    "from": "2022-12-31",
    "to": "2025-12-31",
-   "assumes": 0.02099,
+   "assumes": 0.02097,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": 0.07698,
     "years": 3
    },
    "limit": 21.89,
-   "vsLimit": 0.02144,
+   "vsLimit": 0.02141,
    "note": "net cash is not added: debt is not fetched"
   },
   "YUMC": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -4315,7 +4300,7 @@
      "mean": 1.622,
      "years": 6
     },
-    "assumes": 0.1604,
+    "assumes": 0.1602,
     "evidence": {
      "g": 0.05634,
      "on": "fcfNet",
@@ -4326,8 +4311,8 @@
      "to": "2025-12-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 35.73,
-    "vsLimit": 0.4575
+    "limit": 35.75,
+    "vsLimit": 0.4566
    },
    "earnings": {
     "base": {
@@ -4337,7 +4322,7 @@
      "mean": 2.014,
      "years": 6
     },
-    "assumes": 0.09478,
+    "assumes": 0.09461,
     "evidence": {
      "g": 0.05177,
      "on": "eps",
@@ -4348,12 +4333,12 @@
      "to": "2025-12-31",
      "limitedBy": "eps"
     },
-    "limit": 44.49,
-    "vsLimit": 0.1706
+    "limit": 44.52,
+    "vsLimit": 0.1699
    },
-   "limit": 44.49,
+   "limit": 44.52,
    "limitOn": "earnings",
-   "vsLimit": 0.1706
+   "vsLimit": 0.1699
   },
   "METSO.HE": {
    "lens": "epv_midcycle",
@@ -4398,60 +4383,67 @@
    "cash": {
     "base": {
      "on": "free cash flow (no stock pay on file)",
-     "fy": "2024-12-31",
-     "value": 15.2,
-     "mean": 12.98,
-     "years": 3
+     "fy": "2025-12-31",
+     "value": 14.17,
+     "mean": 13.28,
+     "years": 4
     },
-    "assumes": 0.1732,
+    "assumes": 0.1931,
     "evidence": {
-     "why": "no free cash flow per share at least three filed years apart"
+     "g": 0.07629,
+     "on": "fcf",
+     "years": 3,
+     "fcf": 0.2356,
+     "rev": 0.07629,
+     "from": "2022-12-31",
+     "to": "2025-12-31",
+     "limitedBy": "revenue"
     },
-    "limit": null,
-    "vsLimit": null
+    "limit": 247.2,
+    "vsLimit": 0.5187
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
      "value": 18.4,
-     "mean": 9.735,
+     "mean": 11.81,
      "years": 4
     },
     "assumes": 0.1195,
     "evidence": {
-     "g": 0.008952,
-     "on": "eps",
+     "g": 0.05062,
+     "on": "norm",
      "years": 3,
-     "eps": 0.008952,
-     "rev": null,
-     "from": "2021-12-31",
-     "to": "2024-12-31",
-     "limitedBy": "eps"
+     "norm": 0.05062,
+     "rev": 0.07629,
+     "from": "2022-12-31",
+     "to": "2025-12-31",
+     "limitedBy": "norm"
     },
-    "limit": 250.4,
-    "vsLimit": 0.4993
+    "limit": 292.2,
+    "vsLimit": 0.2849
    },
-   "limit": 250.4,
+   "limit": 292.2,
    "limitOn": "earnings",
-   "vsLimit": 0.4993
+   "vsLimit": 0.2849
   },
   "CF": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "midEps": 8.84,
    "years": 5,
    "from": "2021-12-31",
    "to": "2025-12-31",
-   "assumes": 0.1729,
+   "assumes": 0.1767,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": 0.1791,
     "years": 5
    },
-   "limit": 89.74,
-   "vsLimit": 0.209,
+   "limit": 89.78,
+   "vsLimit": 0.2147,
    "note": "net cash is not added: debt is not fetched"
   },
   "DSV.CO": {
@@ -4515,19 +4507,19 @@
   },
   "BEZ.L": {
    "lens": "pb_roe",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
-   "bv": 601,
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
+   "bv": 601.2,
    "bvFy": "2025-12-31",
-   "pb": 2.177,
-   "assumes": 0.1792,
+   "pb": 2.176,
+   "assumes": 0.179,
    "assumesIs": "return on equity",
    "evidence": {
     "roe": 0.2325,
     "years": 3
    },
-   "limit": 1776,
-   "vsLimit": -0.2632
+   "limit": 1778,
+   "vsLimit": -0.2639
   },
   "008770.KS": {
    "lens": "epv_midcycle",
@@ -4561,11 +4553,11 @@
     "base": {
      "on": "free cash flow (no stock pay on file)",
      "fy": "2025-09-30",
-     "value": 1.388,
-     "mean": 0.757,
+     "value": 1.372,
+     "mean": 0.7349,
      "years": 4
     },
-    "assumes": 0.3034,
+    "assumes": 0.307,
     "evidence": {
      "why": "no free cash flow per share at least three filed years apart"
     },
@@ -4576,11 +4568,11 @@
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
-     "value": 1.369,
-     "mean": 0.6125,
+     "value": 1.326,
+     "mean": 0.5806,
      "years": 4
     },
-    "assumes": 0.3075,
+    "assumes": 0.3171,
     "evidence": {
      "why": "no EPS per share at least three filed years apart"
     },
@@ -4610,17 +4602,17 @@
   },
   "SAIL": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow (no stock pay on file)",
      "fy": "2026-01-31",
      "value": 0.1187,
-     "mean": -0.04315,
+     "mean": -0.03978,
      "years": 2
     },
-    "assumes": 0.8425,
+    "assumes": 0.8412,
     "evidence": {
      "why": "no free cash flow per share at least three filed years apart"
     },
@@ -4634,8 +4626,8 @@
   },
   "PANW": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -4646,7 +4638,7 @@
      "mean": 2.236,
      "years": 6
     },
-    "assumes": 0.7105,
+    "assumes": 0.7093,
     "evidence": {
      "g": 0.1524,
      "on": "fcfNet",
@@ -4657,8 +4649,8 @@
      "to": "2026-07-31",
      "limitedBy": "revenue"
     },
-    "limit": 71.54,
-    "vsLimit": 5.085
+    "limit": 71.59,
+    "vsLimit": 5.063
    },
    "earnings": {
     "base": {
@@ -4680,20 +4672,20 @@
      "to": "2026-07-31",
      "limitedBy": "norm"
     },
-    "limit": 4.165,
-    "vsLimit": 103.5
+    "limit": 4.167,
+    "vsLimit": 103.2
    },
-   "limit": 71.54,
+   "limit": 71.59,
    "limitOn": "cash",
-   "vsLimit": 5.085,
-   "pe": 753.5,
+   "vsLimit": 5.063,
+   "pe": 751.2,
    "peOn": "vendor recurring",
    "peg": null
   },
   "IBM": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -4704,7 +4696,7 @@
      "mean": 11.89,
      "years": 6
     },
-    "assumes": 0.1678,
+    "assumes": 0.1664,
     "evidence": {
      "g": -0.0768,
      "on": "fcfNet",
@@ -4716,7 +4708,7 @@
      "limitedBy": "fcfNet"
     },
     "limit": 110,
-    "vsLimit": 1.47
+    "vsLimit": 1.458
    },
    "earnings": {
     "base": {
@@ -4726,7 +4718,7 @@
      "mean": 6.687,
      "years": 6
     },
-    "assumes": 0.1328,
+    "assumes": 0.1314,
     "evidence": {
      "g": 0.02962,
      "on": "eps",
@@ -4737,12 +4729,12 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 186.3,
-    "vsLimit": 0.4576
+    "limit": 186.4,
+    "vsLimit": 0.4506
    },
-   "limit": 186.3,
+   "limit": 186.4,
    "limitOn": "earnings",
-   "vsLimit": 0.4576
+   "vsLimit": 0.4506
   },
   "SGSN.SW": {
    "lens": "reverse_dcf",
@@ -4867,13 +4859,13 @@
     "years": 3
    },
    "limit": 21.39,
-   "vsLimit": 0.4164,
+   "vsLimit": 0.4163,
    "note": "net cash is not added: debt is not fetched"
   },
   "NKE": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -4884,7 +4876,7 @@
      "mean": 2.469,
      "years": 6
     },
-    "assumes": 0.2653,
+    "assumes": 0.2655,
     "evidence": {
      "g": -0.2148,
      "on": "fcfNet",
@@ -4895,8 +4887,8 @@
      "to": "2026-05-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 5.8,
-    "vsLimit": 4.961
+    "limit": 5.803,
+    "vsLimit": 4.965
    },
    "earnings": {
     "base": {
@@ -4906,7 +4898,7 @@
      "mean": 3.089,
      "years": 6
     },
-    "assumes": 0.05715,
+    "assumes": 0.0573,
     "evidence": {
      "g": -0.1001,
      "on": "eps",
@@ -4917,12 +4909,12 @@
      "to": "2026-05-31",
      "limitedBy": "eps"
     },
-    "limit": 19.09,
-    "vsLimit": 0.8114
+    "limit": 19.1,
+    "vsLimit": 0.8125
    },
-   "limit": 19.09,
+   "limit": 19.1,
    "limitOn": "earnings",
-   "vsLimit": 0.8114
+   "vsLimit": 0.8125
   },
   "1038.HK": {
    "lens": "yield_growth",
@@ -4941,8 +4933,8 @@
   },
   "UNFI": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -4953,7 +4945,7 @@
      "mean": 2.416,
      "years": 6
     },
-    "assumes": -0.005684,
+    "assumes": -0.006175,
     "evidence": {
      "g": -0.006437,
      "on": "fcfNet",
@@ -4964,18 +4956,18 @@
      "to": "2026-07-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 54.83,
-    "vsLimit": 0.002833
+    "limit": 54.87,
+    "vsLimit": 0.0009841
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
-     "value": 2.318,
+     "value": 3.966,
      "mean": 0.7422,
      "years": 6
     },
-    "assumes": 0.1554,
+    "assumes": 0.007801,
     "evidence": {
      "g": -0.1161,
      "on": "eps",
@@ -4986,12 +4978,12 @@
      "to": "2026-07-31",
      "limitedBy": "eps"
     },
-    "limit": 19.99,
-    "vsLimit": 1.751
+    "limit": 34.22,
+    "vsLimit": 0.6048
    },
-   "limit": 54.83,
+   "limit": 54.87,
    "limitOn": "cash",
-   "vsLimit": 0.002833
+   "vsLimit": 0.0009841
   },
   "ALO.PA": {
    "lens": "epv_midcycle",
@@ -5071,8 +5063,8 @@
   },
   "MIR": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "why": "mid-cycle EPS is not positive"
   },
   "HLMA.L": {
@@ -5297,8 +5289,8 @@
     "base": {
      "on": "free cash flow (no stock pay on file)",
      "fy": "2025-12-31",
-     "value": 0.04328,
-     "mean": -0.6275,
+     "value": 0.04329,
+     "mean": -0.6276,
      "years": 4
     },
     "assumes": null,
@@ -5314,10 +5306,10 @@
      "on": "trailing research EPS",
      "fy": null,
      "value": 0.634,
-     "mean": 0.5514,
+     "mean": 0.5515,
      "years": 4
     },
-    "assumes": 0.1586,
+    "assumes": 0.1582,
     "evidence": {
      "g": -0.01455,
      "on": "norm",
@@ -5328,12 +5320,12 @@
      "to": "2025-12-31",
      "limitedBy": "norm"
     },
-    "limit": 7.9,
-    "vsLimit": 0.8823
+    "limit": 7.901,
+    "vsLimit": 0.8796
    },
-   "limit": 7.9,
+   "limit": 7.901,
    "limitOn": "earnings",
-   "vsLimit": 0.8823
+   "vsLimit": 0.8796
   },
   "OXB.L": {
    "lens": "reverse_dcf",
@@ -5343,26 +5335,26 @@
   },
   "BWLP": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "midEps": 2.362,
    "years": 4,
    "from": "2022-12-31",
    "to": "2025-12-31",
-   "assumes": -0.1144,
+   "assumes": -0.1193,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": 0.2712,
     "years": 3
    },
-   "limit": 23.98,
-   "vsLimit": -0.1027,
+   "limit": 23.99,
+   "vsLimit": -0.1066,
    "note": "net cash is not added: debt is not fetched"
   },
   "EB5.SI": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow (no stock pay on file)",
@@ -5371,7 +5363,7 @@
      "mean": 0.06561,
      "years": 4
     },
-    "assumes": 0.4202,
+    "assumes": 0.42,
     "evidence": {
      "g": -0.4157,
      "on": "fcf",
@@ -5382,8 +5374,8 @@
      "to": "2025-12-31",
      "limitedBy": "fcf"
     },
-    "limit": 0.1047,
-    "vsLimit": 21.72
+    "limit": 0.1048,
+    "vsLimit": 21.71
    },
    "earnings": {
     "base": {
@@ -5393,7 +5385,7 @@
      "mean": 0.223,
      "years": 4
     },
-    "assumes": -0.1911,
+    "assumes": -0.1913,
     "evidence": {
      "g": 0.03491,
      "on": "norm",
@@ -5404,12 +5396,12 @@
      "to": "2025-12-31",
      "limitedBy": "norm"
     },
-    "limit": 5.675,
-    "vsLimit": -0.5806
+    "limit": 5.678,
+    "vsLimit": -0.5809
    },
-   "limit": 5.675,
+   "limit": 5.678,
    "limitOn": "earnings",
-   "vsLimit": -0.5806
+   "vsLimit": -0.5809
   },
   "KWS.DE": {
    "lens": "reverse_dcf",
@@ -5483,8 +5475,8 @@
   },
   "FUL": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -5495,7 +5487,7 @@
      "mean": 2.748,
      "years": 6
     },
-    "assumes": 0.1848,
+    "assumes": 0.1851,
     "evidence": {
      "g": -0.1613,
      "on": "fcfNet",
@@ -5507,7 +5499,7 @@
      "limitedBy": "fcfNet"
     },
     "limit": 12.97,
-    "vsLimit": 2.644
+    "vsLimit": 2.648
    },
    "earnings": {
     "base": {
@@ -5517,7 +5509,7 @@
      "mean": 2.705,
      "years": 6
     },
-    "assumes": -0.00562,
+    "assumes": -0.005295,
     "evidence": {
      "g": 0.03141,
      "on": "eps",
@@ -5528,12 +5520,12 @@
      "to": "2025-11-30",
      "limitedBy": "eps"
     },
-    "limit": 54.26,
-    "vsLimit": -0.1292
+    "limit": 54.29,
+    "vsLimit": -0.1282
    },
-   "limit": 54.26,
+   "limit": 54.29,
    "limitOn": "earnings",
-   "vsLimit": -0.1292
+   "vsLimit": -0.1282
   },
   "ZAL.DE": {
    "lens": "reverse_dcf",
@@ -5662,7 +5654,7 @@
     "years": 3
    },
    "limit": 59.87,
-   "vsLimit": 0.7171,
+   "vsLimit": 0.717,
    "note": "net cash is not added: debt is not fetched"
   },
   "UPR.IR": {
@@ -5721,19 +5713,19 @@
   },
   "CTEC.L": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
      "fy": "2025-12-31",
-     "value": 9.829,
+     "value": 9.832,
      "beforeStockPay": 10.9,
      "stockPay": 1.071,
-     "mean": 8.134,
+     "mean": 8.138,
      "years": 4
     },
-    "assumes": 0.2188,
+    "assumes": 0.2186,
     "evidence": {
      "g": 0.05475,
      "on": "fcfNet",
@@ -5744,18 +5736,18 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 161.9,
-    "vsLimit": 0.8007
+    "limit": 162.1,
+    "vsLimit": 0.7989
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
      "value": 7.609,
-     "mean": 6.76,
+     "mean": 6.762,
      "years": 4
     },
-    "assumes": 0.2933,
+    "assumes": 0.2931,
     "evidence": {
      "g": 0.05475,
      "on": "norm",
@@ -5767,11 +5759,11 @@
      "limitedBy": "revenue"
     },
     "limit": 125.4,
-    "vsLimit": 1.326
+    "vsLimit": 1.325
    },
-   "limit": 161.9,
+   "limit": 162.1,
    "limitOn": "cash",
-   "vsLimit": 0.8007
+   "vsLimit": 0.7989
   },
   "9532.T": {
    "lens": "yield_growth",
@@ -5948,23 +5940,23 @@
   },
   "CSL.AX": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "why": "neither free cash flow nor recurring earnings per share is positive"
   },
   "DGE.L": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow (no stock pay on file)",
      "fy": "2026-06-30",
-     "value": 111.5,
-     "mean": 94.01,
+     "value": 111.6,
+     "mean": 94.05,
      "years": 4
     },
-    "assumes": 0.07643,
+    "assumes": 0.07616,
     "evidence": {
      "g": -0.02786,
      "on": "fcf",
@@ -5975,8 +5967,8 @@
      "to": "2026-06-30",
      "limitedBy": "revenue"
     },
-    "limit": 1349,
-    "vsLimit": 0.4744
+    "limit": 1351,
+    "vsLimit": 0.473
    },
    "earnings": {
     "base": {
@@ -5986,7 +5978,7 @@
      "mean": 110.6,
      "years": 4
     },
-    "assumes": 0.2615,
+    "assumes": 0.2613,
     "evidence": {
      "g": -0.2784,
      "on": "norm",
@@ -5997,12 +5989,12 @@
      "to": "2026-06-30",
      "limitedBy": "norm"
     },
-    "limit": 261.8,
-    "vsLimit": 6.601
+    "limit": 261.9,
+    "vsLimit": 6.597
    },
-   "limit": 1349,
+   "limit": 1351,
    "limitOn": "cash",
-   "vsLimit": 0.4744
+   "vsLimit": 0.473
   },
   "HLN.L": {
    "lens": "reverse_dcf",
@@ -6010,44 +6002,53 @@
    "rate": "fixed 10% for GBP",
    "cash": {
     "base": {
-     "on": "free cash flow (no stock pay on file)",
-     "fy": "2024-12-31",
-     "value": 21.59,
-     "mean": 19.81,
-     "years": 3
+     "on": "free cash flow less stock pay",
+     "fy": "2025-12-31",
+     "value": 23.69,
+     "beforeStockPay": 24.65,
+     "stockPay": 0.9544,
+     "mean": 20.25,
+     "years": 4
     },
-    "assumes": 0.06995,
+    "assumes": 0.04463,
     "evidence": {
-     "why": "no free cash flow per share at least three filed years apart"
+     "g": 0.01287,
+     "on": "fcfNet",
+     "years": 3,
+     "fcfNet": 0.08284,
+     "rev": 0.01287,
+     "from": "2022-12-31",
+     "to": "2025-12-31",
+     "limitedBy": "revenue"
     },
-    "limit": null,
-    "vsLimit": null
+    "limit": 327.1,
+    "vsLimit": 0.1249
    },
    "earnings": {
     "base": {
      "on": "trailing research EPS",
      "fy": null,
      "value": 19.9,
-     "mean": 13.39,
+     "mean": 13.98,
      "years": 4
     },
     "assumes": 0.09233,
     "evidence": {
-     "g": 0.01414,
-     "on": "eps",
+     "g": 0.01287,
+     "on": "norm",
      "years": 3,
-     "eps": 0.01414,
-     "rev": null,
-     "from": "2021-12-31",
-     "to": "2024-12-31",
-     "limitedBy": "eps"
+     "norm": 0.1667,
+     "rev": 0.01287,
+     "from": "2022-12-31",
+     "to": "2025-12-31",
+     "limitedBy": "revenue"
     },
-    "limit": 276.1,
-    "vsLimit": 0.333
+    "limit": 274.8,
+    "vsLimit": 0.3393
    },
-   "limit": 276.1,
-   "limitOn": "earnings",
-   "vsLimit": 0.333
+   "limit": 327.1,
+   "limitOn": "cash",
+   "vsLimit": 0.1249
   },
   "BN.PA": {
    "lens": "reverse_dcf",
@@ -6244,38 +6245,38 @@
   },
   "WDS.AX": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
-   "midEps": 3.262,
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
+   "midEps": 3.263,
    "years": 4,
    "from": "2022-12-31",
    "to": "2025-12-31",
-   "assumes": -0.03547,
+   "assumes": -0.03609,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": -0.1496,
     "years": 3
    },
-   "limit": 33.11,
-   "vsLimit": -0.03425,
+   "limit": 33.13,
+   "vsLimit": -0.03483,
    "note": "net cash is not added: debt is not fetched"
   },
   "MOS": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "midEps": 4.017,
    "years": 5,
    "from": "2021-12-31",
    "to": "2025-12-31",
-   "assumes": -0.9997,
+   "assumes": -0.9912,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": 0.1073,
     "years": 5
    },
-   "limit": 40.77,
-   "vsLimit": -0.4999,
+   "limit": 40.79,
+   "vsLimit": -0.4978,
    "note": "net cash is not added: debt is not fetched"
   },
   "TSCO.L": {
@@ -6456,37 +6457,37 @@
   },
   "LYB": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "midEps": 5.02,
    "years": 4,
    "from": "2022-12-31",
    "to": "2025-12-31",
-   "assumes": -0.09004,
+   "assumes": -0.08983,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": -0.152,
     "years": 3
    },
-   "limit": 50.96,
-   "vsLimit": -0.0826,
+   "limit": 50.98,
+   "vsLimit": -0.08242,
    "note": "net cash is not added: debt is not fetched"
   },
   "ITUB": {
    "lens": "pb_roe",
    "r": 0.1,
    "rate": "fixed 10% for BRL",
-   "bv": 3.162,
+   "bv": 3.163,
    "bvFy": "2025-12-31",
-   "pb": 2.102,
-   "assumes": 0.1771,
+   "pb": 2.095,
+   "assumes": 0.1766,
    "assumesIs": "return on equity",
    "evidence": {
     "roe": 0.196,
     "years": 3
    },
-   "limit": 7.499,
-   "vsLimit": -0.1139
+   "limit": 7.501,
+   "vsLimit": -0.1167
   },
   "SAF.PA": {
    "lens": "pe_growth",
@@ -6497,7 +6498,7 @@
      "on": "free cash flow (no stock pay on file)",
      "fy": "2025-12-31",
      "value": 9.38,
-     "mean": 6.824,
+     "mean": 7.544,
      "years": 4
     },
     "assumes": 0.2638,
@@ -6519,7 +6520,7 @@
      "on": "trailing research EPS",
      "fy": null,
      "value": 8.43,
-     "mean": 5.237,
+     "mean": 5.773,
      "years": 4
     },
     "assumes": 0.2952,
@@ -6639,20 +6640,20 @@
   },
   "SHEL.L": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
-   "midEps": 274.1,
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
+   "midEps": 274.2,
    "years": 4,
    "from": "2022-12-31",
    "to": "2025-12-31",
-   "assumes": 0.2258,
+   "assumes": 0.2252,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": -0.04453,
     "years": 3
    },
-   "limit": 2783,
-   "vsLimit": 0.2917,
+   "limit": 2785,
+   "vsLimit": 0.2907,
    "note": "net cash is not added: debt is not fetched"
   },
   "0700.HK": {
@@ -6669,7 +6670,7 @@
      "mean": 16.32,
      "years": 4
     },
-    "assumes": 0.06849,
+    "assumes": 0.06848,
     "evidence": {
      "g": 0.1233,
      "on": "fcfNet",
@@ -6703,11 +6704,11 @@
      "limitedBy": "revenue"
     },
     "limit": 603.2,
-    "vsLimit": -0.4177
+    "vsLimit": -0.4178
    },
    "limit": 603.2,
    "limitOn": "earnings",
-   "vsLimit": -0.4177
+   "vsLimit": -0.4178
   },
   "SAN.PA": {
    "lens": "reverse_dcf",
@@ -6763,8 +6764,8 @@
   },
   "CL": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -6775,7 +6776,7 @@
      "mean": 3.473,
      "years": 6
     },
-    "assumes": 0.1402,
+    "assumes": 0.1395,
     "evidence": {
      "g": 0.02859,
      "on": "fcfNet",
@@ -6786,8 +6787,8 @@
      "to": "2025-12-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 64.18,
-    "vsLimit": 0.5028
+    "limit": 64.22,
+    "vsLimit": 0.4992
    },
    "earnings": {
     "base": {
@@ -6797,7 +6798,7 @@
      "mean": 2.788,
      "years": 6
     },
-    "assumes": 0.2895,
+    "assumes": 0.2887,
     "evidence": {
      "g": -0.0346,
      "on": "eps",
@@ -6808,17 +6809,17 @@
      "to": "2025-12-31",
      "limitedBy": "eps"
     },
-    "limit": 30.08,
-    "vsLimit": 2.207
+    "limit": 30.1,
+    "vsLimit": 2.199
    },
-   "limit": 64.18,
+   "limit": 64.22,
    "limitOn": "cash",
-   "vsLimit": 0.5028
+   "vsLimit": 0.4992
   },
   "GD": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -6829,7 +6830,7 @@
      "mean": 11.8,
      "years": 6
     },
-    "assumes": 0.1921,
+    "assumes": 0.1911,
     "evidence": {
      "g": 0.07552,
      "on": "fcfNet",
@@ -6840,8 +6841,8 @@
      "to": "2025-12-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 245.6,
-    "vsLimit": 0.5193
+    "limit": 245.7,
+    "vsLimit": 0.5138
    },
    "earnings": {
     "base": {
@@ -6851,7 +6852,7 @@
      "mean": 12.64,
      "years": 6
     },
-    "assumes": 0.1336,
+    "assumes": 0.1326,
     "evidence": {
      "g": 0.07032,
      "on": "eps",
@@ -6862,20 +6863,20 @@
      "to": "2025-12-31",
      "limitedBy": "eps"
     },
-    "limit": 296.6,
-    "vsLimit": 0.2579
+    "limit": 296.8,
+    "vsLimit": 0.2533
    },
-   "limit": 296.6,
+   "limit": 296.8,
    "limitOn": "earnings",
-   "vsLimit": 0.2579,
-   "pe": 21.95,
+   "vsLimit": 0.2533,
+   "pe": 21.88,
    "peOn": "vendor recurring",
-   "peg": 3.12
+   "peg": 3.11
   },
   "EHC": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -6886,7 +6887,7 @@
      "mean": 2.406,
      "years": 6
     },
-    "assumes": 0.2644,
+    "assumes": 0.2643,
     "evidence": {
      "g": 0.06061,
      "on": "fcfNet",
@@ -6897,8 +6898,8 @@
      "to": "2025-12-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 63.21,
-    "vsLimit": 1.063
+    "limit": 63.25,
+    "vsLimit": 1.062
    },
    "earnings": {
     "base": {
@@ -6908,7 +6909,7 @@
      "mean": 3.851,
      "years": 6
     },
-    "assumes": 0.1184,
+    "assumes": 0.1182,
     "evidence": {
      "g": 0.1026,
      "on": "eps",
@@ -6920,11 +6921,11 @@
      "limitedBy": "revenue"
     },
     "limit": 123.2,
-    "vsLimit": 0.05867
+    "vsLimit": 0.05819
    },
    "limit": 123.2,
    "limitOn": "earnings",
-   "vsLimit": 0.05867
+   "vsLimit": 0.05819
   },
   "ULVR.L": {
    "lens": "reverse_dcf",
@@ -6934,13 +6935,13 @@
     "base": {
      "on": "free cash flow less stock pay",
      "fy": "2025-12-31",
-     "value": 248.1,
-     "beforeStockPay": 257.8,
-     "stockPay": 9.728,
-     "mean": 255.4,
+     "value": 248.2,
+     "beforeStockPay": 258,
+     "stockPay": 9.733,
+     "mean": 255.9,
      "years": 4
     },
-    "assumes": 0.1234,
+    "assumes": 0.1232,
     "evidence": {
      "g": -0.04485,
      "on": "fcfNet",
@@ -6951,15 +6952,15 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 2758,
-    "vsLimit": 0.861
+    "limit": 2759,
+    "vsLimit": 0.8601
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
      "value": 249.1,
-     "mean": 242.8,
+     "mean": 243.2,
      "years": 4
     },
     "assumes": 0.1222,
@@ -7184,31 +7185,31 @@
    "years": 4,
    "from": "2021-12-31",
    "to": "2025-12-31",
-   "assumes": -0.08171,
+   "assumes": -0.08173,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": 0.06482,
     "years": 3
    },
    "limit": 18.25,
-   "vsLimit": -0.07553,
+   "vsLimit": -0.07556,
    "note": "net cash is not added: debt is not fetched"
   },
   "GL9.IR": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
      "fy": "2025-12-31",
-     "value": 0.9629,
+     "value": 0.9628,
      "beforeStockPay": 1.043,
-     "stockPay": 0.08055,
-     "mean": 1.011,
+     "stockPay": 0.08054,
+     "mean": 1.01,
      "years": 4
     },
-    "assumes": 0.09344,
+    "assumes": 0.0933,
     "evidence": {
      "g": -0.1037,
      "on": "fcfNet",
@@ -7219,18 +7220,18 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 8.714,
-    "vsLimit": 1.098
+    "limit": 8.718,
+    "vsLimit": 1.097
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
      "value": 1.009,
-     "mean": 0.8225,
+     "mean": 0.8224,
      "years": 4
     },
-    "assumes": 0.08052,
+    "assumes": 0.08035,
     "evidence": {
      "g": -0.1037,
      "on": "norm",
@@ -7241,12 +7242,12 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 9.135,
-    "vsLimit": 1.001
+    "limit": 9.139,
+    "vsLimit": 1
    },
-   "limit": 9.135,
+   "limit": 9.139,
    "limitOn": "earnings",
-   "vsLimit": 1.001
+   "vsLimit": 1
   },
   "HDFCBANK.NS": {
    "lens": "pb_roe",
@@ -7313,57 +7314,57 @@
   },
   "SN.L": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
      "fy": "2025-12-31",
-     "value": 72.12,
-     "beforeStockPay": 75.96,
-     "stockPay": 3.834,
-     "mean": 35.28,
+     "value": 72.15,
+     "beforeStockPay": 75.99,
+     "stockPay": 3.835,
+     "mean": 35.33,
      "years": 4
     },
-    "assumes": 0.06566,
+    "assumes": 0.06539,
     "evidence": {
-     "g": 0.06495,
+     "g": 0.05794,
      "on": "fcfNet",
      "years": 3,
-     "fcfNet": 1.277,
-     "rev": 0.06495,
+     "fcfNet": 1.262,
+     "rev": 0.05794,
      "from": "2022-12-31",
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 1234,
-    "vsLimit": 0.002605
+    "limit": 1204,
+    "vsLimit": 0.02778
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
      "value": 59.45,
-     "mean": 46.39,
+     "mean": 46.59,
      "years": 4
     },
-    "assumes": 0.1188,
+    "assumes": 0.1186,
     "evidence": {
-     "g": 0.06495,
+     "g": 0.05794,
      "on": "norm",
      "years": 3,
-     "norm": 0.2018,
-     "rev": 0.06495,
+     "norm": 0.1939,
+     "rev": 0.05794,
      "from": "2022-12-31",
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 1017,
-    "vsLimit": 0.2164
+    "limit": 991.7,
+    "vsLimit": 0.2474
    },
-   "limit": 1234,
+   "limit": 1204,
    "limitOn": "cash",
-   "vsLimit": 0.002605
+   "vsLimit": 0.02778
   },
   "7733.T": {
    "lens": "reverse_dcf",
@@ -7473,20 +7474,20 @@
   },
   "EQNR.OL": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "midEps": 45.36,
    "years": 4,
    "from": "2022-12-31",
    "to": "2025-12-31",
-   "assumes": -0.2461,
+   "assumes": -0.2466,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": -0.04543,
     "years": 3
    },
-   "limit": 460.4,
-   "vsLimit": -0.1975,
+   "limit": 460.6,
+   "vsLimit": -0.1978,
    "note": "net cash is not added: debt is not fetched"
   },
   "RUI.PA": {
@@ -7617,8 +7618,8 @@
   },
   "ZBH": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -7629,7 +7630,7 @@
      "mean": 5.719,
      "years": 6
     },
-    "assumes": 0.03492,
+    "assumes": 0.03479,
     "evidence": {
      "g": 0.06963,
      "on": "fcfNet",
@@ -7640,8 +7641,8 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 121.1,
-    "vsLimit": -0.1202
+    "limit": 121.2,
+    "vsLimit": -0.1206
    },
    "earnings": {
     "base": {
@@ -7651,7 +7652,7 @@
      "mean": 3.174,
      "years": 5
     },
-    "assumes": 0.12,
+    "assumes": 0.1199,
     "evidence": {
      "g": 0.06307,
      "on": "eps",
@@ -7662,12 +7663,12 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 86.62,
-    "vsLimit": 0.2304
+    "limit": 86.67,
+    "vsLimit": 0.2297
    },
-   "limit": 121.1,
+   "limit": 121.2,
    "limitOn": "cash",
-   "vsLimit": -0.1202
+   "vsLimit": -0.1206
   },
   "COH.AX": {
    "lens": "reverse_dcf",
@@ -7713,7 +7714,7 @@
      "mean": 2.569,
      "years": 4
     },
-    "assumes": 0.1165,
+    "assumes": 0.1162,
     "evidence": {
      "g": 0.004687,
      "on": "fcfNet",
@@ -7725,7 +7726,7 @@
      "limitedBy": "fcfNet"
     },
     "limit": 33.28,
-    "vsLimit": 0.507
+    "vsLimit": 0.5052
    },
    "earnings": {
     "base": {
@@ -7735,7 +7736,7 @@
      "mean": 2.929,
      "years": 4
     },
-    "assumes": 0.08009,
+    "assumes": 0.07977,
     "evidence": {
      "g": 0.009266,
      "on": "norm",
@@ -7747,12 +7748,12 @@
      "limitedBy": "norm"
     },
     "limit": 38.63,
-    "vsLimit": 0.2984
+    "vsLimit": 0.2968
    },
    "limit": 38.63,
    "limitOn": "earnings",
-   "vsLimit": 0.2984,
-   "pe": 17.69,
+   "vsLimit": 0.2968,
+   "pe": 17.67,
    "peOn": "vendor recurring",
    "peg": 19.1
   },
@@ -7858,19 +7859,19 @@
   },
   "PRU.L": {
    "lens": "pb_roe",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
-   "bv": 604.1,
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
+   "bv": 604.3,
    "bvFy": "2025-12-31",
-   "pb": 1.521,
-   "assumes": 0.1342,
+   "pb": 1.52,
+   "assumes": 0.1341,
    "assumesIs": "return on equity",
    "evidence": {
     "roe": 0.1413,
     "years": 3
    },
-   "limit": 981.1,
-   "vsLimit": -0.06374
+   "limit": 982.1,
+   "vsLimit": -0.06465
   },
   "WKL.AS": {
    "lens": "reverse_dcf",
@@ -7984,33 +7985,33 @@
    "lens": "epv_midcycle",
    "r": 0.1,
    "rate": "fixed 10% for EUR",
-   "midEps": 2.635,
+   "midEps": 2.623,
    "years": 4,
    "from": "2022-12-31",
    "to": "2025-12-31",
-   "assumes": 0.1812,
+   "assumes": 0.1851,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": -0.02949,
     "years": 3
    },
-   "limit": 26.35,
-   "vsLimit": 0.2213,
+   "limit": 26.22,
+   "vsLimit": 0.2271,
    "note": "net cash is not added: debt is not fetched"
   },
   "BXB.AX": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
      "value": 1.02,
-     "mean": 0.7639,
+     "mean": 0.7641,
      "years": 3
     },
-    "assumes": 0.1431,
+    "assumes": 0.1429,
     "evidence": {
      "why": "no EPS per share at least three filed years apart"
     },
@@ -8138,49 +8139,49 @@
     "base": {
      "on": "free cash flow (no stock pay on file)",
      "fy": "2025-12-31",
-     "value": 4.203,
-     "mean": 3.988,
+     "value": 3.821,
+     "mean": 3.892,
      "years": 4
     },
-    "assumes": 0.3415,
+    "assumes": 0.3703,
     "evidence": {
-     "g": -0.004936,
+     "g": -0.03605,
      "on": "fcf",
      "years": 3,
-     "fcf": 0.04897,
-     "rev": -0.004936,
+     "fcf": 0.01617,
+     "rev": -0.03605,
      "from": "2022-12-31",
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 54.3,
-    "vsLimit": 2.404
+    "limit": 43.9,
+    "vsLimit": 3.21
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
-     "value": 5.498,
-     "mean": 4.987,
+     "value": 4.998,
+     "mean": 4.863,
      "years": 4
     },
-    "assumes": 0.2619,
+    "assumes": 0.2899,
     "evidence": {
-     "g": -0.004936,
+     "g": -0.03605,
      "on": "norm",
      "years": 3,
-     "norm": 0.06222,
-     "rev": -0.004936,
+     "norm": 0.02901,
+     "rev": -0.03605,
      "from": "2022-12-31",
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 71.02,
-    "vsLimit": 1.602
+    "limit": 57.43,
+    "vsLimit": 2.218
    },
-   "limit": 71.02,
+   "limit": 57.43,
    "limitOn": "earnings",
-   "vsLimit": 1.602
+   "vsLimit": 2.218
   },
   "BNR.DE": {
    "lens": "reverse_dcf",
@@ -8277,22 +8278,22 @@
    "lens": "pb_roe",
    "r": 0.1,
    "rate": "fixed 10% for EUR",
-   "bv": 256.2,
+   "bv": 253.7,
    "bvFy": "2025-12-31",
-   "pb": 2.236,
-   "assumes": 0.1865,
+   "pb": 2.258,
+   "assumes": 0.1881,
    "assumesIs": "return on equity",
    "evidence": {
     "roe": 0.1711,
     "years": 3
    },
-   "limit": 516.5,
-   "vsLimit": 0.1091
+   "limit": 511.3,
+   "vsLimit": 0.1202
   },
   "CPG.L": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -8300,48 +8301,48 @@
      "value": 1.407,
      "beforeStockPay": 1.456,
      "stockPay": 0.04824,
-     "mean": 1.096,
+     "mean": 1.121,
      "years": 4
     },
-    "assumes": 0.1834,
+    "assumes": 0.1832,
     "evidence": {
-     "g": 0.1915,
+     "g": 0.08981,
      "on": "fcfNet",
      "years": 3,
-     "fcfNet": 0.2664,
-     "rev": 0.1915,
+     "fcfNet": 0.2112,
+     "rev": 0.08981,
      "from": "2022-09-30",
      "to": "2025-09-30",
      "limitedBy": "revenue"
     },
-    "limit": 37.94,
-    "vsLimit": -0.02823
+    "limit": 26.38,
+    "vsLimit": 0.3976
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
      "value": 1.541,
-     "mean": 1.046,
+     "mean": 1.072,
      "years": 4
     },
-    "assumes": 0.1577,
+    "assumes": 0.1576,
     "evidence": {
-     "g": 0.1915,
+     "g": 0.08981,
      "on": "norm",
      "years": 3,
-     "norm": 0.2068,
-     "rev": 0.1915,
+     "norm": 0.1542,
+     "rev": 0.08981,
      "from": "2022-09-30",
      "to": "2025-09-30",
      "limitedBy": "revenue"
     },
-    "limit": 41.55,
-    "vsLimit": -0.1126
+    "limit": 28.89,
+    "vsLimit": 0.2763
    },
-   "limit": 41.55,
+   "limit": 28.89,
    "limitOn": "earnings",
-   "vsLimit": -0.1126
+   "vsLimit": 0.2763
   },
   "1929.HK": {
    "lens": "reverse_dcf",
@@ -8522,8 +8523,8 @@
   },
   "INFY": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -8534,7 +8535,7 @@
      "mean": 0.7743,
      "years": 4
     },
-    "assumes": 0.02023,
+    "assumes": 0.01965,
     "evidence": {
      "g": 0.03916,
      "on": "fcfNet",
@@ -8546,7 +8547,7 @@
      "limitedBy": "revenue"
     },
     "limit": 13.62,
-    "vsLimit": -0.06795
+    "vsLimit": -0.06996
    },
    "earnings": {
     "base": {
@@ -8556,7 +8557,7 @@
      "mean": 0.7459,
      "years": 4
     },
-    "assumes": 0.04524,
+    "assumes": 0.04466,
     "evidence": {
      "g": 0.03895,
      "on": "norm",
@@ -8567,12 +8568,12 @@
      "to": "2026-03-31",
      "limitedBy": "norm"
     },
-    "limit": 12.4,
-    "vsLimit": 0.02357
+    "limit": 12.41,
+    "vsLimit": 0.02136
    },
    "limit": 13.62,
    "limitOn": "cash",
-   "vsLimit": -0.06795
+   "vsLimit": -0.06996
   },
   "TCS.NS": {
    "lens": "reverse_dcf",
@@ -8646,15 +8647,15 @@
   },
   "CI": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow (no stock pay on file)",
      "fy": "2019-12-31",
      "value": 22.21
     },
-    "assumes": -0.0398,
+    "assumes": -0.04008,
     "evidence": {
      "why": "no free cash flow per share at least three filed years apart"
     },
@@ -8669,7 +8670,7 @@
      "mean": 18.62,
      "years": 6
     },
-    "assumes": 0.0002203,
+    "assumes": -0.00006767,
     "evidence": {
      "g": -0.006885,
      "on": "eps",
@@ -8680,20 +8681,20 @@
      "to": "2025-12-31",
      "limitedBy": "eps"
     },
-    "limit": 250.1,
-    "vsLimit": 0.02705
+    "limit": 250.2,
+    "vsLimit": 0.02594
    },
-   "limit": 250.1,
+   "limit": 250.2,
    "limitOn": "earnings",
-   "vsLimit": 0.02705,
+   "vsLimit": 0.02594,
    "pe": 13.45,
    "peOn": "vendor recurring",
    "peg": null
   },
   "UNH": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -8715,8 +8716,8 @@
      "to": "2025-12-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 192.2,
-    "vsLimit": 0.7565
+    "limit": 192.3,
+    "vsLimit": 0.756
    },
    "earnings": {
     "base": {
@@ -8726,7 +8727,7 @@
      "mean": 17.98,
      "years": 6
     },
-    "assumes": 0.09334,
+    "assumes": 0.09326,
     "evidence": {
      "g": -0.03765,
      "on": "eps",
@@ -8737,12 +8738,12 @@
      "to": "2025-12-31",
      "limitedBy": "eps"
     },
-    "limit": 207.4,
-    "vsLimit": 0.6276
+    "limit": 207.5,
+    "vsLimit": 0.6272
    },
-   "limit": 207.4,
+   "limit": 207.5,
    "limitOn": "earnings",
-   "vsLimit": 0.6276,
+   "vsLimit": 0.6272,
    "pe": 18.98,
    "peOn": "vendor recurring",
    "peg": null
@@ -8755,11 +8756,11 @@
     "base": {
      "on": "trailing research EPS",
      "fy": null,
-     "value": 3.788,
-     "mean": 3.492,
+     "value": 3.789,
+     "mean": 3.493,
      "years": 3
     },
-    "assumes": 0.1304,
+    "assumes": 0.1303,
     "evidence": {
      "g": -0.01537,
      "on": "norm",
@@ -8770,12 +8771,12 @@
      "to": "2025-12-31",
      "limitedBy": "norm"
     },
-    "limit": 47.06,
-    "vsLimit": 0.7073
+    "limit": 47.07,
+    "vsLimit": 0.7071
    },
-   "limit": 47.06,
+   "limit": 47.07,
    "limitOn": "earnings",
-   "vsLimit": 0.7073
+   "vsLimit": 0.7071
   },
   "ROCK-B.CO": {
    "lens": "epv_midcycle",
@@ -8791,7 +8792,7 @@
     "rev": null
    },
    "limit": 107.7,
-   "vsLimit": 0.6523,
+   "vsLimit": 0.6524,
    "note": "net cash is not added: debt is not fetched"
   },
   "4507.T": {
@@ -9031,8 +9032,8 @@
    "r": 0.1,
    "rate": "fixed 10% for BRL",
    "dps": 0.1688,
-   "yield": 0.03546,
-   "assumes": 0.06233,
+   "yield": 0.03542,
+   "assumes": 0.06237,
    "assumesIs": "payout growth a year",
    "evidence": {
     "dps": 0.4942,
@@ -9097,19 +9098,19 @@
   },
   "HSBA.L": {
    "lens": "pb_roe",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
-   "bv": 877.2,
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
+   "bv": 877.6,
    "bvFy": "2025-12-31",
    "pb": 1.385,
-   "assumes": 0.1249,
+   "assumes": 0.1248,
    "assumesIs": "return on equity",
    "evidence": {
     "roe": 0.1171,
     "years": 3
    },
-   "limit": 1116,
-   "vsLimit": 0.08924
+   "limit": 1117,
+   "vsLimit": 0.08819
   },
   "RMV.L": {
    "lens": "reverse_dcf",
@@ -9212,55 +9213,55 @@
   },
   "FCX": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "midEps": 1.879,
    "years": 5,
    "from": "2021-12-31",
    "to": "2025-12-31",
-   "assumes": 0.6118,
+   "assumes": 0.6115,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": 0.1296,
     "years": 5
    },
    "limit": 19.08,
-   "vsLimit": 1.576,
+   "vsLimit": 1.574,
    "note": "net cash is not added: debt is not fetched"
   },
   "ANTO.L": {
    "lens": "epv_midcycle",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
-   "midEps": 89.32,
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
+   "midEps": 89.35,
    "years": 4,
    "from": "2022-12-31",
    "to": "2025-12-31",
-   "assumes": 0.6779,
+   "assumes": 0.6776,
    "assumesIs": "share of the price paying for growth",
    "evidence": {
     "rev": 0.1371,
     "years": 3
    },
-   "limit": 906.7,
-   "vsLimit": 2.105,
+   "limit": 907.4,
+   "vsLimit": 2.102,
    "note": "net cash is not added: debt is not fetched"
   },
   "VESTA.MX": {
    "lens": "pb_roe",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
-   "bv": 63.51,
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
+   "bv": 63.47,
    "bvFy": "2025-12-31",
-   "pb": 1.107,
-   "assumes": 0.1058,
+   "pb": 1.112,
+   "assumes": 0.1061,
    "assumesIs": "return on equity",
    "evidence": {
     "roe": 0.1004,
     "years": 3
    },
    "limit": 65.31,
-   "vsLimit": 0.07656
+   "vsLimit": 0.08045
   },
   "D05.SI": {
    "lens": "pb_roe",
@@ -9280,19 +9281,19 @@
   },
   "FFH.TO": {
    "lens": "pb_roe",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
-   "bv": 1642,
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
+   "bv": 1643,
    "bvFy": "2025-12-31",
-   "pb": 1.697,
-   "assumes": 0.1463,
+   "pb": 1.693,
+   "assumes": 0.1459,
    "assumesIs": "return on equity",
    "evidence": {
     "roe": 0.1857,
     "years": 3
    },
-   "limit": 3733,
-   "vsLimit": -0.2533
+   "limit": 3737,
+   "vsLimit": -0.2555
   },
   "DG.PA": {
    "lens": "yield_growth",
@@ -9469,8 +9470,8 @@
   },
   "CHKP": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
@@ -9481,7 +9482,7 @@
      "mean": 7.772,
      "years": 6
     },
-    "assumes": 0.09821,
+    "assumes": 0.09756,
     "evidence": {
      "g": 0.03963,
      "on": "fcfNet",
@@ -9493,7 +9494,7 @@
      "limitedBy": "fcfNet"
     },
     "limit": 137.2,
-    "vsLimit": 0.2397
+    "vsLimit": 0.2368
    },
    "earnings": {
     "base": {
@@ -9503,7 +9504,7 @@
      "mean": 7.089,
      "years": 6
     },
-    "assumes": 0.1141,
+    "assumes": 0.1135,
     "evidence": {
      "g": 0.1004,
      "on": "eps",
@@ -9514,15 +9515,15 @@
      "to": "2025-12-31",
      "limitedBy": "eps"
     },
-    "limit": 161.8,
-    "vsLimit": 0.05099
+    "limit": 161.9,
+    "vsLimit": 0.04854
    },
-   "limit": 161.8,
+   "limit": 161.9,
    "limitOn": "earnings",
-   "vsLimit": 0.05099,
-   "pe": 20.46,
+   "vsLimit": 0.04854,
+   "pe": 20.43,
    "peOn": "vendor recurring",
-   "peg": 2.04
+   "peg": 2.03
   },
   "RAA.DE": {
    "lens": "epv_midcycle",
@@ -9562,19 +9563,19 @@
   },
   "1299.HK": {
    "lens": "pb_roe",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "bv": 32.06,
    "bvFy": "2025-12-31",
    "pb": 2.213,
-   "assumes": 0.1816,
+   "assumes": 0.1815,
    "assumesIs": "return on equity",
    "evidence": {
     "roe": 0.1348,
     "years": 3
    },
-   "limit": 49.07,
-   "vsLimit": 0.4459
+   "limit": 49.1,
+   "vsLimit": 0.445
   },
   "HO.PA": {
    "lens": "pe_growth",
@@ -9670,11 +9671,11 @@
      "limitedBy": "revenue"
     },
     "limit": 30.85,
-    "vsLimit": 0.5146
+    "vsLimit": 0.5145
    },
    "limit": 30.85,
    "limitOn": "earnings",
-   "vsLimit": 0.5146
+   "vsLimit": 0.5145
   },
   "1605.T": {
    "lens": "epv_midcycle",
@@ -9718,7 +9719,7 @@
      "limitedBy": "fcf"
     },
     "limit": 25.8,
-    "vsLimit": 0.7116
+    "vsLimit": 0.7115
    },
    "earnings": {
     "base": {
@@ -9766,19 +9767,19 @@
   },
   "NOVN.SW": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
      "fy": "2025-12-31",
-     "value": 6.266,
-     "beforeStockPay": 6.752,
-     "stockPay": 0.4854,
-     "mean": 5.154,
+     "value": 6.268,
+     "beforeStockPay": 6.754,
+     "stockPay": 0.4856,
+     "mean": 5.155,
      "years": 4
     },
-    "assumes": 0.1169,
+    "assumes": 0.1166,
     "evidence": {
      "g": 0.123,
      "on": "fcfNet",
@@ -9789,18 +9790,18 @@
      "to": "2025-12-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 132.4,
-    "vsLimit": -0.02186
+    "limit": 132.5,
+    "vsLimit": -0.02272
    },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
-     "value": 4.539,
-     "mean": 4.385,
+     "value": 4.54,
+     "mean": 4.386,
      "years": 4
     },
-    "assumes": 0.2076,
+    "assumes": 0.2074,
     "evidence": {
      "g": 0.1351,
      "on": "norm",
@@ -9811,12 +9812,12 @@
      "to": "2025-12-31",
      "limitedBy": "revenue"
     },
-    "limit": 100.2,
-    "vsLimit": 0.2929
+    "limit": 100.3,
+    "vsLimit": 0.2917
    },
-   "limit": 132.4,
+   "limit": 132.5,
    "limitOn": "cash",
-   "vsLimit": -0.02186
+   "vsLimit": -0.02272
   },
   "BKG.L": {
    "lens": "pb_roe",
@@ -9994,15 +9995,34 @@
   },
   "OKTA": {
    "lens": "pe_growth",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
+   "cash": {
+    "base": {
+     "on": "free cash flow less stock pay",
+     "fy": "2026-01-31",
+     "value": 1.845,
+     "beforeStockPay": 4.878,
+     "stockPay": 3.033,
+     "mean": -0.9483,
+     "years": 7
+    },
+    "assumes": 0.6115,
+    "evidence": {
+     "why": "no free cash flow less stock pay per share at least three filed years apart"
+    },
+    "limit": null,
+    "vsLimit": null
+   },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
-     "value": 2.275
+     "value": 2.275,
+     "mean": -2.223,
+     "years": 7
     },
-    "assumes": 0.5436,
+    "assumes": 0.5432,
     "evidence": {
      "why": "no EPS per share at least three filed years apart"
     },
@@ -10012,26 +10032,26 @@
    "limit": null,
    "limitOn": null,
    "vsLimit": null,
-   "limitWhy": "no EPS per share at least three filed years apart",
-   "pe": 86.34,
+   "limitWhy": "no free cash flow less stock pay per share at least three filed years apart; no EPS per share at least three filed years apart",
+   "pe": 86.29,
    "peOn": "vendor recurring",
    "peg": null
   },
   "HIK.L": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
    "cash": {
     "base": {
      "on": "free cash flow less stock pay",
      "fy": "2025-12-31",
-     "value": 33.64,
-     "beforeStockPay": 41.7,
-     "stockPay": 8.059,
-     "mean": 97.13,
+     "value": 33.65,
+     "beforeStockPay": 41.71,
+     "stockPay": 8.062,
+     "mean": 97.17,
      "years": 4
     },
-    "assumes": 0.365,
+    "assumes": 0.3647,
     "evidence": {
      "g": -0.3409,
      "on": "fcfNet",
@@ -10042,8 +10062,8 @@
      "to": "2025-12-31",
      "limitedBy": "fcfNet"
     },
-    "limit": 117.8,
-    "vsLimit": 12.91
+    "limit": 117.9,
+    "vsLimit": 12.9
    },
    "earnings": {
     "base": {
@@ -10053,7 +10073,7 @@
      "mean": 129.1,
      "years": 4
     },
-    "assumes": -0.02516,
+    "assumes": -0.02531,
     "evidence": {
      "g": 0.1017,
      "on": "norm",
@@ -10064,12 +10084,12 @@
      "to": "2025-12-31",
      "limitedBy": "norm"
     },
-    "limit": 2623,
-    "vsLimit": -0.3751
+    "limit": 2624,
+    "vsLimit": -0.3754
    },
-   "limit": 2623,
+   "limit": 2624,
    "limitOn": "earnings",
-   "vsLimit": -0.3751
+   "vsLimit": -0.3754
   },
   "6869.T": {
    "lens": "reverse_dcf",
@@ -10179,25 +10199,57 @@
   },
   "MDT": {
    "lens": "reverse_dcf",
-   "r": 0.09851,
-   "rate": "US 10-year 4.851% on 2026-12-14 + 5",
+   "r": 0.09847,
+   "rate": "US 10-year 4.847% on 2026-12-14 + 5",
+   "cash": {
+    "base": {
+     "on": "free cash flow less stock pay",
+     "fy": "2026-04-30",
+     "value": 3.861,
+     "beforeStockPay": 4.216,
+     "stockPay": 0.3551,
+     "mean": 3.639,
+     "years": 6
+    },
+    "assumes": 0.1614,
+    "evidence": {
+     "g": 0.02855,
+     "on": "fcfNet",
+     "years": 5,
+     "fcfNet": 0.02855,
+     "rev": 0.049,
+     "from": "2021-04-30",
+     "to": "2026-04-30",
+     "limitedBy": "fcfNet"
+    },
+    "limit": 57.76,
+    "vsLimit": 0.6212
+   },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
-     "value": 4.312
+     "value": 5.498,
+     "mean": 3.219,
+     "years": 6
     },
-    "assumes": 0.131,
+    "assumes": 0.06358,
     "evidence": {
-     "why": "no EPS per share at least three filed years apart"
+     "g": 0.049,
+     "on": "eps",
+     "years": 5,
+     "eps": 0.06971,
+     "rev": 0.049,
+     "from": "2021-04-30",
+     "to": "2026-04-30",
+     "limitedBy": "revenue"
     },
-    "limit": null,
-    "vsLimit": null
+    "limit": 88.75,
+    "vsLimit": 0.0552
    },
-   "limit": null,
-   "limitOn": null,
-   "vsLimit": null,
-   "limitWhy": "no EPS per share at least three filed years apart"
+   "limit": 88.75,
+   "limitOn": "earnings",
+   "vsLimit": 0.0552
   },
   "7269.T": {
    "lens": "epv_midcycle",
