@@ -224,10 +224,15 @@ function Assert-Merged($what) {
 # run the npm Codex CLI, and 0.153.4 refused 6.1-sol ("not supported when using Codex with a ChatGPT
 # account") while Leo's editor, which bundles its own, used it: check `codex --version` and probe a
 # new model before pinning it here, as D79 says for Claude.
+#
+# D145: the Deep dive's draft moved from gpt-6-astra to gpt-6.3-astra on 14 Dec 2026, Leo's choice.
+# OpenAI prices 6.3 per token as 6.2 but reportedly gives about three times the Codex allowance, and
+# a 6-astra draft was taking 78-88 points of the 5-hour window. The npm CLI had to go from 0.167.0
+# to 0.177.4 first: 0.167.0 refused 6.3 the way 0.153.4 refused 6.1-sol. The examiner stays on 6-astra.
 $LANE_MODEL = @{
     'pot/brief-review.md'   = 'gpt-6.1-sol'
     'pot/brief-sweep.md'    = 'gpt-6.1-sol'
-    'pot/brief-deepdive.md' = 'gpt-6-astra'
+    'pot/brief-deepdive.md' = 'gpt-6.3-astra'
     # The Deep dive's second reader (D95), when Codex is the examiner (Tue and Thu).
     'pot/brief-examine.md'  = 'gpt-6-astra'
 }
@@ -238,6 +243,7 @@ $LANE_MODEL = @{
 # sol too (Review and Sweep). A model not listed keeps the config's setting.
 $LANE_EFFORT = @{
     'gpt-6-astra'     = 'high'
+    'gpt-6.3-astra'   = 'high'
     'claude-opus-5-5' = 'high'
     'gpt-5.6-sol'     = 'high'
     'gpt-6.1-sol'     = 'high'
@@ -267,6 +273,9 @@ $LANE_COST = @{
     # in the Deep dive, which is what this table exists to prevent. Replace with the highest of its
     # first week's runs from the `of 5h` and `of week` columns of pot/runs.md (D112).
     'gpt-6.1-sol'  = @{ review = @{ w = 4; h = 27 }; sweep = @{ w = 5; h = 41 }; deepdive = @{ w = 14; h = 87 } }
+    # PROVISIONAL (D145): gpt-6.3-astra is priced at 6-astra's figures until its own drafts are measured,
+    # for the reason given for 6.1-sol above. Replace with the highest of its first week's runs (D112).
+    'gpt-6.3-astra' = @{ review = @{ w = 4; h = 27 }; sweep = @{ w = 5; h = 41 }; deepdive = @{ w = 14; h = 87 }; examine = @{ w = 8; h = 45 } }
 }
 
 # Current allowance, read from the newest session log rather than by probing — a probe costs tokens
