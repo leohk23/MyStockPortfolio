@@ -738,7 +738,7 @@
     <dialog id="vault">
         <form method="dialog">
             <p><b>Unlock holdings</b></p>
-            <p class="muted">Quantities, costs and trades are encrypted, because this repo is public. Skip to browse prices, the watchlist and the pot without them.</p>
+            <p class="muted">Quantities, costs and trades are encrypted, because this repo is public. Skip to browse prices, the watchlist and AIP without them.</p>
             <input type="password" name="pass" autocomplete="current-password" aria-label="Passphrase" placeholder="Passphrase">
             <label><input type="checkbox" name="remember"> Remember on this device</label>
             <p id="vault-msg" class="loss" hidden>That passphrase did not open it.</p>
@@ -879,7 +879,7 @@
             <button data-dim="calendar" aria-pressed="false">Calendar</button>
             <button data-dim="world" aria-pressed="false" title="47 single-country ETFs, ranked by how far each sits below its own all-time high. A monitor, not a buy list.">World</button>
             <button data-dim="macro" aria-pressed="false" title="Index, volatility, rate, currency and commodity levels — the state the Sweep is handed rather than asked to look up.">Macro</button>
-            <button data-dim="pot" aria-pressed="false" title="What the AI pot has produced: the summary, every proposal awaiting a decision, and the sweeps behind them. Rendered from the same markdown the agents write.">Pot</button>
+            <button data-dim="pot" aria-pressed="false" title="What the Augmented Investing Programme (AIP) has produced: the summary, every proposal awaiting a decision, and the sweeps behind them. Rendered from the same markdown the agents write.">AIP</button>
         </div>
     </div>
 
@@ -1028,7 +1028,7 @@
          HTML in pot.json comes from pot/bundle.js, and a document that is not on disk simply
          does not appear here. -->
     <div id="pot" hidden>
-        <nav id="pot-list" aria-label="Pot documents"></nav>
+        <nav id="pot-list" aria-label="AIP documents"></nav>
         <div id="pot-pick">
             <button type="button" id="pot-browse" aria-expanded="false" aria-controls="pot-list"></button>
             <span id="pot-when" class="muted"></span>
@@ -4560,7 +4560,7 @@
                 : `<li>${escapeHTML(c.ticker)} ${escapeHTML(c.event === 'date' ? '' : `${c.event}${c.sec ? ` (${c.sec})` : ''} `)}reopening, for the ${c.doc ? potLink(c.doc, 'Deep dive') : 'Deep dive'}`
                     + `${c.leo ? ' (your booking)' : ''}: <span class="muted">${escapeHTML(BOOKING[c.status] ? BOOKING[c.status](c) : c.status)}.</span> ${escapeHTML(c.why)}</li>`);
             document.getElementById('cal-pot').innerHTML = !POT?.calendar ? ''
-                : `<h4>Pot lanes</h4><ul>${laneItems.join('') || `<li class="muted">${sel < today ? 'No lane ran.' : 'Nothing due.'}</li>`}${later}</ul>`
+                : `<h4>AIP lanes</h4><ul>${laneItems.join('') || `<li class="muted">${sel < today ? 'No lane ran.' : 'Nothing due.'}</li>`}${later}</ul>`
                 + (checkItems.length ? `<h4>Booked to look at</h4><ul>${checkItems.join('')}</ul>` : '');
             // Say who is missing and why, rather than quietly showing a shorter list. These are all
             // real companies — Yahoo simply publishes no forward date for most of Hong Kong, Paris
@@ -4574,7 +4574,7 @@
             const conf = upcoming.filter(e => !e.estimate && !e.notice).length;
             const cal = POT?.calendar;
             document.getElementById('cal-none').innerHTML =
-                (cal ? `Pot lanes: what ran is each run's own stamp; what is due is the timetable in pot-design §4.2 and the night `
+                (cal ? `AIP lanes: what ran is each run's own stamp; what is due is the timetable in pot-design §4.2 and the night `
                     + `the Review is next due, expected rather than promised, since a sleeping laptop or a spent allowance skips a run. `
                     + `Booked dates are the newest Review's next checks and the Deep dive's reopenings, as of ${escapeHTML(stamp(cal.generated))}; each laptop cycle rebuilds them. ` : '')
                 + `Results: ${filed} of these ${upcoming.length} are <b>filed</b> — the company's own announcement to `
@@ -4769,7 +4769,7 @@ function buildPotNav(nav, docs) {
         `<details class="pot-fold"${open ? ' open' : ''} data-search="${escapeHTML(search.toLowerCase())}"><summary>${summary}</summary>${inner}</details>`;
     const parts = [];
 
-    parts.push(`<input type="search" id="pot-filter" placeholder="Filter: ticker or date (MWA, 09-18)" aria-label="Filter pot documents">`);
+    parts.push(`<input type="search" id="pot-filter" placeholder="Filter: ticker or date (MWA, 09-18)" aria-label="Filter AIP documents">`);
     parts.push(section('Start here', [...of('summary'), ...of('actual'), ...of('paper')].map(plain).join('')));
 
     // Current = what is awaiting Leo, then what the pot bought. The bundle's own `proposal` kind is
@@ -4882,7 +4882,7 @@ function renderPot() {
     if (!docs.length) {
         browse.textContent = 'Pages';
         when.textContent = '';
-        body.innerHTML = '<p class="muted">No pot report yet. Run <code>npm run pot-report</code> '
+        body.innerHTML = '<p class="muted">No AIP report yet. Run <code>npm run pot-report</code> '
             + 'to generate one, or wait for the daily cycle.</p>';
         return;
     }
