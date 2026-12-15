@@ -93,7 +93,10 @@ function run() {
     if (!dry && !owner) throw new Error('GITHUB_REPOSITORY_OWNER is not set: run this in pot-alert.yml, or with --dry');
     const open = (title, text) => {
         if (dry) { console.log(`--- would open: ${title}\n${text}\n`); return; }
-        gh(['issue', 'create', '--title', title, '--assignee', owner, '--body-file', '-'], text);
+        // D148: the email for a new issue Leo is assigned to carries none of its body, while a comment
+        // on that thread is mailed in full, so the call goes in a comment as well.
+        const url = gh(['issue', 'create', '--title', title, '--assignee', owner, '--body-file', '-'], text).trim().split('\n').pop();
+        gh(['issue', 'comment', url, '--body-file', '-'], text);
         console.log(`opened: ${title}`);
     };
 

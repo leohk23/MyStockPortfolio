@@ -3,7 +3,11 @@
 //
 // The same path as the sale alert (sell-alert.js, D114): a GitHub issue assigned to the repository's
 // owner, which GitHub emails, opened by pot-alert.yml with the workflow's own token, so no mail
-// credential exists anywhere. The issue carries the whole proposal, so it can be read in the email.
+// credential exists anywhere. The proposal goes in a COMMENT, not the issue body (D148, 15 Dec):
+// Leo does not watch the repository, so the email he gets for a new issue is the assignment notice,
+// which carries none of the body, while a comment on a thread he is assigned to is mailed in full.
+// A proposal sent before its second reader finished (Claude at its limit, then examined by hand) gets
+// one more comment once its stamp names the examiner, carrying the examined text.
 //
 // A proposal is sent once its cycle has stamped it: the draft and the examination are both committed
 // with `model: pending`, and only the report at the cycle's end writes the models in, so a stamped
@@ -77,26 +81,44 @@ function due(found, issues, now) {
         && !issues.some(i => i.title === title(p)));
 }
 
-function body(p, link) {
-    const who = p.examiner
-        ? `Drafted by \`${p.drafter}\` and examined by \`${p.examiner}\`.`
-        : `Drafted by \`${p.drafter}\`. **Not examined:** no second reader finished, so this is the draft alone.`;
+const who = p => p.examiner
+    ? `Drafted by \`${p.drafter}\` and examined by \`${p.examiner}\`.`
+    : `Drafted by \`${p.drafter}\`. **Not examined:** no second reader finished, so this is the draft alone.`;
+
+// The proposal's own text, inert and inside GitHub's limit.
+function proposalText(p) {
     let text = inert(p.text.replace(/\r/g, '').replace(/^(?:(?:model|examined): [^\n]*\n)+/, '').trim());
     if (text.length > MAX_BODY) {
         const cut = text.lastIndexOf('\n## ', MAX_BODY);
         text = text.slice(0, cut > 0 ? cut : MAX_BODY) + '\n\n*Cut here for length: the rest is in the committed file.*';
     }
+    return text;
+}
+
+// The issue body: what it is and where the file is. The proposal itself follows as a comment.
+function body(p, link) {
     return [
-        `The Deep dive of ${p.when} proposes **${p.side} ${p.ticker}**. ${who}`,
+        `The Deep dive of ${p.when} proposes **${p.side} ${p.ticker}**. ${who(p)}`,
         '',
         `The proposal as committed, with its links: ${link}`,
         '',
-        'Close this issue once you have decided on it. It is the whole proposal below, with links shown as text.',
-        '',
-        '---',
-        '',
-        text,
+        'Close this issue once you have decided on it. The whole proposal is the first comment, with links shown as text.',
     ].join('\n');
+}
+
+const EXAMINED = 'The second reader has now finished';
+function comment(p, later) {
+    const lead = !later ? `**${p.side} ${p.ticker}**, as proposed. ${who(p)}`
+        : p.withdrawn ? `${EXAMINED}, after this alert was sent: **withdrawn**. Examined by \`${p.examiner}\`. Nothing to place; the reason is below.`
+            : `${EXAMINED}, after this alert was sent. Examined by \`${p.examiner}\`. This is the proposal as it now stands.`;
+    return [lead, '', '---', '', proposalText(p)].join('\n');
+}
+
+// Sent before the examiner finished, and examined since: the issue's body says "Not examined" and
+// no comment yet says it has been.
+function examinedLate(p, issue, comments) {
+    return !!(p && p.examiner && issue && /\*\*Not examined:\*\*/.test(issue.body || '')
+        && !comments.some(c => (c.body || '').startsWith(EXAMINED)));
 }
 
 const gh = (args, input) => execFileSync('gh', args, { encoding: 'utf8', input, stdio: [input ? 'pipe' : 'ignore', 'pipe', 'inherit'] });
@@ -109,9 +131,10 @@ function run() {
     // A permalink, since archive.js moves the file to archive/ once it is no longer current.
     const sha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
     const linkTo = p => `${repoUrl}/blob/${sha}/${DIR}/${p.file}`;
-    const open = (t, text) => {
-        if (dry) { console.log(`--- would open: ${t}\n${text}\n`); return; }
-        gh(['issue', 'create', '--title', t, '--assignee', owner, '--body-file', '-'], text);
+    const open = (t, text, first) => {
+        if (dry) { console.log(`--- would open: ${t}\n${text}\n--- first comment:\n${first}\n`); return; }
+        const url = gh(['issue', 'create', '--title', t, '--assignee', owner, '--body-file', '-'], text).trim().split('\n').pop();
+        gh(['issue', 'comment', url, '--body-file', '-'], first);
         console.log(`opened: ${t}`);
     };
 
@@ -122,13 +145,24 @@ function run() {
     if (test) {
         const p = found.filter(p => p.drafter && !p.withdrawn).sort((a, b) => b.at - a.at)[0];
         if (!p) { console.log('no stamped proposal to test with'); return; }
-        open(`Pot proposal test: ${p.side} ${p.ticker}, close me`, body(p, linkTo(p)));
+        open(`Pot proposal test: ${p.side} ${p.ticker}, close me`, body(p, linkTo(p)), comment(p));
         return;
     }
-    const issues = dry ? [] : JSON.parse(gh(['issue', 'list', '--state', 'all', '--limit', '500', '--json', 'title']));
-    const todo = due(found, issues, Date.now());
-    if (!todo.length) { console.log('no new proposal to send'); return; }
-    for (const p of todo) open(title(p), body(p, linkTo(p)));
+    const issues = dry ? [] : JSON.parse(gh(['issue', 'list', '--state', 'all', '--limit', '500', '--json', 'title,number,body']));
+    const now = Date.now();
+    const todo = due(found, issues, now);
+    for (const p of todo) open(title(p), body(p, linkTo(p)), comment(p));
+    // Examined after the alert went out: one more comment, with the examined text.
+    let late = 0;
+    for (const p of found.filter(p => p.drafter && now - p.at <= WINDOW_MS)) {
+        const issue = issues.find(i => i.title === title(p));
+        if (!issue || !/\*\*Not examined:\*\*/.test(issue.body || '')) continue;
+        const comments = JSON.parse(gh(['issue', 'view', String(issue.number), '--json', 'comments'])).comments || [];
+        if (!examinedLate(p, issue, comments)) continue;
+        gh(['issue', 'comment', String(issue.number), '--body-file', '-'], comment(p, true));
+        console.log(`examined since sent: ${title(p)}`); late++;
+    }
+    if (!todo.length && !late) console.log('no new proposal to send');
 }
 
 function selftest() {
@@ -154,8 +188,20 @@ function selftest() {
     const alone = read('2026-11-05-0910-NFLX.md', md('model: `gpt-6-astra`, lane: deepdive'));
     assert.strictEqual(due([alone], [], now).length, 1);
     assert.ok(body(alone, 'L').includes('**Not examined:**'));
-    // The body drops the stamps and keeps the text, with nothing in it able to notify or link.
-    const b = body(p, 'https://github.com/x/blob/abc/pot/proposals/2026-11-05-0910-NFLX.md');
+    // D148: the body says what it is and links the file; the proposal is the first comment, since
+    // the assignment email carries no body.
+    const head = body(p, 'https://github.com/x/blob/abc/pot/proposals/2026-11-05-0910-NFLX.md');
+    assert.ok(!head.includes('## 1. Order') && head.includes('with its links: https://github.com/x/blob/abc/'));
+    // A proposal sent unexamined and examined since gets one comment, once.
+    const issue = { title: title(alone), body: body(alone, 'L') };
+    assert.ok(examinedLate(p, issue, []), 'examined since: comment');
+    assert.ok(!examinedLate(p, issue, [{ body: comment(p, true) }]), 'and only once');
+    assert.ok(!examinedLate(alone, issue, []), 'still unexamined: nothing');
+    assert.ok(!examinedLate(p, { title: title(p), body: body(p, 'L') }, []), 'examined when sent: nothing');
+    const wd = read('2026-11-05-0910-NFLX.md', md(stamped, '**Withdrawn by the second reader:** the outlook.'));
+    assert.ok(comment(wd, true).includes('**withdrawn**'));
+    // The comment drops the stamps and keeps the text, with nothing in it able to notify or link.
+    const b = comment(p) + '\n' + head;
     assert.ok(!b.includes('lane: deepdive') && b.includes('## 1. Order') && b.includes('limit @' + WJ + ' $66.50'));
     assert.ok(b.includes('@' + WJ + 'someone') && b.includes('#' + WJ + '12') && b.includes('repo#' + WJ + '3') && b.includes('GH' + WJ + '-4'));
     // The link written here, above the proposal, is the only one that works.
@@ -174,10 +220,10 @@ function selftest() {
         assert.ok(!out.includes(live), `inert left ${JSON.stringify(live)} in place`);
     // A long proposal is cut at a section, inside GitHub's limit.
     const long = read('2026-11-05-0910-NFLX.md', md(stamped) + '\n## 5. Numbers\n\n' + 'x'.repeat(70000));
-    const lb = body(long, 'L');
+    const lb = comment(long);
     assert.ok(lb.length < 65536 && lb.includes('## 2. Thesis') && !lb.includes('## 5. Numbers') && lb.includes('Cut here for length'));
     console.log('selftest ok');
 }
 
 if (require.main === module) process.argv.includes('--selftest') ? selftest() : run();
-module.exports = { read, due, body, inert };
+module.exports = { read, due, body, comment, examinedLate, inert };
