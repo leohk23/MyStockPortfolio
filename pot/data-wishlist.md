@@ -1,5 +1,13 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Deep dive additions, 15 December 2026, 01:19 UTC
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2026-12-15 | NEM.DE Build cash attributable to the parent, paid units versus subscription migration, and a bridge for other income and hedge settlement. | [Q3 statement](https://ir.nemetschek.com/media/document/89ad8c3b-6664-4969-84ba-558f4357e4bc/assets/DE0006452907-Q3-2026-EQ-E-00.pdf) separates minority profit but only publishes group cash flows. Check each quarter starting with FY2026, including final HCSS accounting. Use parent profit and actual distributions separately until a cash split is published. |
+| 2026-12-15 | Trading routes for JD Logistics and Adyen. | [Gettex 822](https://www.trading212.com/trading-instruments/invest/822.DE) and [ADYEY](https://www.trading212.com/trading-instruments/invest/ADYEY.US) are listed. Need independently covered quotes, histories, execution spreads and, for ADYEY and JDLGY, actual depositary charges. Check before first use and on fee changes. |
+| 2026-12-15 | Comparable Nielsen Netflix TV shares for September and October 2026. | [The Gauge](https://www.nielsen.com/data-center/the-gauge/) did not establish the like-for-like comparison. Check the two outstanding calls by 31 December. |
+
 ## Sweep additions, 15 December 2026, 00:23 UTC
 
 | Date | Data wanted | Source, workaround and cadence |

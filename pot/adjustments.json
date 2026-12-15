@@ -2,6 +2,26 @@
   "_README": "Source-backed earnings research. `normalizedEps` stores direct company-reported adjusted EPS by period, which is preferred when twelve contiguous months exist: quarters, half-years (\"months\": 6) or a mix, with \"derived\" naming the subtraction for a quarter the issuer never states alone; \"ccy\" is the issuer currency and is converted to the quote's (D70). Under `adjustments`, a directly stated `amountPerShare` may drive arithmetic. An absolute `amount` may do so only with `basis: after-tax attributable`; gross or pre-tax amounts stay as evidence with `arithmetic:false`.",
   "updated": "2026-11-29",
   "normalizedEps": {
+    "NEM.DE": {
+      "basis": "company-adjusted EPS before PPA amortisation, attributable to the parent",
+      "ccy": "EUR",
+      "note": "15 December 2026. Use the Q3 table on page 2 consistently. The broader presentation also reverses the HCSS deferred revenue haircut and is excluded. Q4 2025 is a difference of rounded figures, using the FY table and the 9M comparator on page 2 of https://ir.nemetschek.com/media/document/89ad8c3b-6664-4969-84ba-558f4357e4bc/assets/DE0006452907-Q3-2026-EQ-E-00.pdf. Neither this basis nor reported EPS removes the HCSS currency hedge. No comparable adjusted percentile.",
+      "annual": [
+        { "end": "2022-12-31", "eps": 1.62, "source": "https://ir.nemetschek.com/media/document/b26659fa-1299-4d6b-a2e8-d293ab7b3a66/assets/DE0006452907-JA-2025-EQ-E-00.pdf?disposition=inline" },
+        { "end": "2023-12-31", "eps": 1.59, "source": "https://ir.nemetschek.com/media/document/b26659fa-1299-4d6b-a2e8-d293ab7b3a66/assets/DE0006452907-JA-2025-EQ-E-00.pdf?disposition=inline" },
+        { "end": "2024-12-31", "eps": 1.74, "source": "https://ir.nemetschek.com/media/document/b26659fa-1299-4d6b-a2e8-d293ab7b3a66/assets/DE0006452907-JA-2025-EQ-E-00.pdf?disposition=inline" },
+        { "end": "2025-12-31", "eps": 2.15, "source": "https://ir.nemetschek.com/media/document/b26659fa-1299-4d6b-a2e8-d293ab7b3a66/assets/DE0006452907-JA-2025-EQ-E-00.pdf?disposition=inline" }
+      ],
+      "quarters": [
+        { "end": "2025-03-31", "eps": 0.46, "source": "https://ir.nemetschek.com/media/document/f18252d2-145d-418a-a82b-67fe66eec334/assets/DE0006452907-Q1-2026-EQ-E-01.pdf?disposition=inline" },
+        { "end": "2025-06-30", "eps": 0.52, "source": "https://ir.nemetschek.com/media/document/8ef227e8-a6cf-4491-9362-6422d085c0c6/assets/DE0006452907-Q2-2026-EQ-E-00.pdf?disposition=inline" },
+        { "end": "2025-09-30", "eps": 0.55, "source": "https://ir.nemetschek.com/media/document/89ad8c3b-6664-4969-84ba-558f4357e4bc/assets/DE0006452907-Q3-2026-EQ-E-00.pdf" },
+        { "end": "2025-12-31", "eps": 0.63, "derived": "FY €2.15 less 9M €1.52 from https://ir.nemetschek.com/media/document/89ad8c3b-6664-4969-84ba-558f4357e4bc/assets/DE0006452907-Q3-2026-EQ-E-00.pdf", "source": "https://ir.nemetschek.com/media/document/b26659fa-1299-4d6b-a2e8-d293ab7b3a66/assets/DE0006452907-JA-2025-EQ-E-00.pdf?disposition=inline" },
+        { "end": "2026-03-31", "eps": 0.60, "source": "https://ir.nemetschek.com/media/document/f18252d2-145d-418a-a82b-67fe66eec334/assets/DE0006452907-Q1-2026-EQ-E-01.pdf?disposition=inline" },
+        { "end": "2026-06-30", "eps": 0.65, "source": "https://ir.nemetschek.com/media/document/8ef227e8-a6cf-4491-9362-6422d085c0c6/assets/DE0006452907-Q2-2026-EQ-E-00.pdf?disposition=inline" },
+        { "end": "2026-09-30", "eps": 0.59, "source": "https://ir.nemetschek.com/media/document/89ad8c3b-6664-4969-84ba-558f4357e4bc/assets/DE0006452907-Q3-2026-EQ-E-00.pdf" }
+      ]
+    },
     "CI": {
       "basis": "company-adjusted income from operations per diluted share",
       "ccy": "USD",
@@ -18,9 +38,17 @@
       "ccy": "USD",
       "note": "Added 12 December 2026 from the issuer's Q2 FY2027 reconciliation. Excludes acquisition/integration costs, restructuring, acquired-intangible amortisation and specified FX/disposal items. Not owner earnings. One quarter does not establish adjusted TTM earnings or a historical percentile. FY2026 annual EPS below is the actual comparative in the outlook table, not the FY2027 forecast.",
       "annual": [
+        { "end": "2025-04-30", "eps": 3.64, "source": "https://newsroom.wiley.com/press-releases/press-release-details/2026/Research-and-AI-Momentum-Record-Margins-and-Cash-Flow-Growth-Highlight-Wileys-Fourth-Quarter-and-Fiscal-2026-Results/default.aspx" },
         { "end": "2026-04-30", "eps": 4.19, "source": "https://www.sec.gov/Archives/edgar/data/107140/000162828026077832/ex991earningsrelease.htm" }
       ],
       "quarters": [
+        { "end": "2025-01-31", "eps": 0.84, "source": "https://newsroom.wiley.com/press-releases/press-release-details/2026/AI-Momentum-Material-Margin-Expansion-and-Cash-Flow-Growth-Highlight-Wileys-Third-Quarter-2026/default.aspx" },
+        { "end": "2025-04-30", "eps": 1.37, "source": "https://newsroom.wiley.com/press-releases/press-release-details/2026/Research-and-AI-Momentum-Record-Margins-and-Cash-Flow-Growth-Highlight-Wileys-Fourth-Quarter-and-Fiscal-2026-Results/default.aspx" },
+        { "end": "2025-07-31", "eps": 0.49, "source": "https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx" },
+        { "end": "2025-10-31", "eps": 1.10, "source": "https://www.sec.gov/Archives/edgar/data/107140/000162828026077832/ex991earningsrelease.htm" },
+        { "end": "2026-01-31", "eps": 0.97, "source": "https://newsroom.wiley.com/press-releases/press-release-details/2026/AI-Momentum-Material-Margin-Expansion-and-Cash-Flow-Growth-Highlight-Wileys-Third-Quarter-2026/default.aspx" },
+        { "end": "2026-04-30", "eps": 1.67, "source": "https://newsroom.wiley.com/press-releases/press-release-details/2026/Research-and-AI-Momentum-Record-Margins-and-Cash-Flow-Growth-Highlight-Wileys-Fourth-Quarter-and-Fiscal-2026-Results/default.aspx" },
+        { "end": "2026-07-31", "eps": 0.44, "source": "https://newsroom.wiley.com/press-releases/press-release-details/2026/Wiley-Reports-First-Quarter-2027-Results-Q1-in-Line-With-Expectations-and-Full-Year-Outlook-Reaffirmed/default.aspx" },
         { "end": "2026-10-31", "eps": 1.19, "source": "https://www.sec.gov/Archives/edgar/data/107140/000162828026077832/ex991earningsrelease.htm" }
       ]
     },
@@ -219,9 +247,14 @@
       "basis": "company-adjusted (non-IFRS) diluted EPS",
       "ccy": "CNY",
       "note": "Added 19 November 2026. Q3 2026 IFRS diluted EPS RMB6.947 against non-IFRS RMB7.227; Q3 2025 IFRS RMB6.779 against non-IFRS RMB7.575. Non-IFRS excludes share-based compensation, investee gains and losses, intangible amortisation and impairments. Two non-contiguous quarters do not establish research TTM or an adjusted historical percentile. Read via a text extraction of the issuer PDF, not opened first-hand. Second reader of 2026-11-19-1252 independently opened the issuer releases and HKEX accounts, and appended Q2 2026 non-IFRS diluted EPS RMB7.433 versus IFRS RMB6.104 from the 12 August issuer release. Coverage is now three scattered quarters, still insufficient for adjusted TTM or an adjusted historical percentile.",
-      "annual": [],
+      "annual": [
+        { "end": "2025-12-31", "eps": 27.877, "source": "https://static.www.tencent.com/uploads/2026/03/18/f78591955e05a6db4e31e128bdaefefa.pdf" }
+      ],
       "quarters": [
+        { "end": "2025-03-31", "eps": 6.583, "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300334.pdf" },
         { "end": "2025-09-30", "eps": 7.575, "source": "https://www.tencent.com/wp-content/uploads/2026/11/Tencent-Announces-2026-Third-Quarter-Results.pdf" },
+        { "end": "2025-12-31", "eps": 6.966, "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300334.pdf" },
+        { "end": "2026-03-31", "eps": 7.364, "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0513/2026051300334.pdf" },
         { "end": "2026-06-30", "eps": 7.433, "source": "https://www.prnewswire.com/apac/news-releases/tencent-announces-2026-second-quarter-results-302849608.html" },
         { "end": "2026-09-30", "eps": 7.227, "source": "https://www.tencent.com/wp-content/uploads/2026/11/Tencent-Announces-2026-Third-Quarter-Results.pdf" }
       ]
@@ -963,6 +996,17 @@
     }
   },
   "adjustments": {
+    "NEM.DE": [
+      {
+        "fy": "2026-12-31",
+        "amount": 7900000,
+        "ccy": "EUR",
+        "arithmetic": false,
+        "what": "H1 2026 other financial income from the EUR/USD forward for the HCSS purchase obligation, fair value at 30 June (p. 17). Pre-tax evidence only. The nine-month discussion repeats the effect without separately stating a settlement amount. Do not deduct it twice or treat it as after-tax parent income.",
+        "source": "https://ir.nemetschek.com/media/document/8ef227e8-a6cf-4491-9362-6422d085c0c6/assets/DE0006452907-Q2-2026-EQ-E-00.pdf?disposition=inline",
+        "found": "2026-12-15"
+      }
+    ],
     "CI": [
       {
         "fy": "2025-12-31",
