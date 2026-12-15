@@ -207,13 +207,15 @@ function renamedOutput(dir, run, claimed) {
 // The file as the drafter committed it against the file now, both without the provenance lines and
 // without the Second reader section, so an examination that only appended its section reads as
 // such. Lines compared as a multiset, so an edited line counts once added and once removed.
+// A section headed "Added by Leo" is left out the same way (D149): Leo's own amendment, made after
+// the examination, is not the second reader's work.
 const withoutReview = text => {
     const out = [];
     let inSection = false;
     for (const [i, raw] of text.replace(/\r/g, '').split('\n').entries()) {
         const l = raw.trim();
         if (i === 0 || /^examined:/i.test(l)) continue;
-        if (/^##+ Second reader/i.test(l)) { inSection = true; continue; }
+        if (/^##+ (?:Second reader|Added by Leo)/i.test(l)) { inSection = true; continue; }
         if (inSection && /^#{1,2} /.test(l)) inSection = false;
         if (!inSection && l) out.push(l);
     }
@@ -1748,6 +1750,9 @@ function selftest() {
         // A section that ends at the next top-level heading: what follows it still counts.
         const after = sectionOnly + '\n## 6. The case against\nNew risk.\n';
         assert.strictEqual(amendments(draft, after), '+2 -0 lines outside its Second reader section');
+        // D149: Leo's own amendment, under its heading inside a section, is not counted as the examiner's.
+        const byLeo = sectionOnly.replace('Falsifier B.\n', 'Falsifier B.\n\n### Added by Leo, 15 Dec: a test\n\n- Warning: X.\n\n## 4. Review date\n');
+        assert.strictEqual(amendments(draft + '\n## 4. Review date\n', byLeo), 'Second reader section only, no amendments');
         const log = '=== 2026-10-25T01:25:22Z  claude  pot/brief-examine.md ===\n01:27:34    You\'ve hit your session limit\n=== 2026-10-25T02:00:00Z  codex  pot/brief-sweep.md ===\nfine\n';
         assert.strictEqual(examinerHitLimit({ started: '2026-10-25T01:25:25Z' }, log), true);
         assert.strictEqual(examinerHitLimit({ started: '2026-10-25T03:00:00Z' }, log), false, 'no matching header');
