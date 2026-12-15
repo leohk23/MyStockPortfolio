@@ -1,5 +1,17 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 15 December 2026, 00:23 UTC
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2026-12-15 | China producer output prices versus purchasing prices, including consumer goods. | Sweep 2026-12-15-0023. Read the [NBS November release](https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966055.html), which distinguishes upstream inflation from weak consumer selling prices. Wanted monthly, carried into weekly sweeps; extends the recurring Chinese activity/input-price requests. November activity was not found on the English release index at the cutoff. |
+| 2026-12-15 | Japan business conditions and next-quarter expectations by firm size. | Read the [BoJ December Tankan](https://www.boj.or.jp/en/statistics/tk/yoshi/tk2612.htm). Wanted quarterly with the latest observation available to weekly sweeps; stronger current conditions are not the same as an improving forward outlook. |
+| 2026-12-15 | UK storage support through licence modification, investment decision and financing. | Read [Ofgem's award announcement](https://www.ofgem.gov.uk/press-release/ofgem-gives-green-light-first-wave-long-duration-electricity-storage-projects), its licence decision and SSE's response. Wanted on milestones while SSE.L is tracked. A support award must not be stored as a construction commitment or an unconditional guaranteed return. |
+| 2026-12-15 | SSE.L and 2618.HK quotes and independent valuation histories. | Neither is present in prices.json. Yahoo quote-page reads failed; direct chart requests failed in the network sandbox, and escalation requests returned approval-request failures. Added both symbols to watchlist.json without provisional prices. Needed at the next independent pipeline refresh, then supplied by the existing feed. No generated file changed in this lane. |
+| 2026-12-15 | JD Logistics customer growth on comparable definitions, cash after leases/capex and parent transactions. | Read the [company's Q3 HKEX filing](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1117/2026111700530.pdf); external-customer classification changed after the on-demand delivery acquisition. Cash-return reconciliation remains outstanding. Wanted on results dates while 2618.HK is tracked. |
+| 2026-12-15 | Adyen revenue-definition reconciliation for the forward growth input. | earnings.json mixes a much larger FY2022 revenue with smaller subsequent revenues; forward.json consequently credits negative revenue-per-share growth. [The issuer's FY2023 net-revenue release](https://www.adyen.com/press-and-media/adyen-publishes-h2-2023-financial-results) describes growth, not that collapse. Needed once now: reconcile gross/net revenue and pass-through costs against annual filings before interpreting the growth-limited forward value. Do not manually replace filed data or invent a corrected limit from this sweep. Preserve comparable definitions on later results dates. |
+| 2026-12-15 | Burry's new Hong Kong follow-up full text. | [His public preview](https://michaeljburry.substack.com/) supplies a lead, not access to the paywalled article. The new piece is not among the saved texts; all existing saved articles were available locally and read. Wanted when a new article is saved, rather than a recurring weekly scrape. |
+
 ## Sweep additions, 14 December 2026, 11:22 UTC
 
 | Date | Data wanted | Why and cadence |
