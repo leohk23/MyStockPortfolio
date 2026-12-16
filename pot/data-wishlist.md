@@ -362,7 +362,7 @@ it is approximate and deliberately conservative — a near-miss phrasing is unde
 <!-- tally:start -->
 | reached for | sweeps | |
 |---|---:|---|
-| volume / units | 85 | **earns a feed** |
+| volume / units | 86 | **earns a feed** |
 | margin | 78 | **earns a feed** |
 | cash conversion | 54 | **earns a feed** |
 | return on capital | 38 | **earns a feed** |
@@ -373,7 +373,7 @@ it is approximate and deliberately conservative — a near-miss phrasing is unde
 | same-store / comparable sales | 14 | **earns a feed** |
 | pricing / realisation | 2 | – |
 
-733 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
+742 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
 <!-- tally:end -->
 
 ## Entries
@@ -384,12 +384,12 @@ every report run. Do not hand-edit between the markers.
 <!-- entries:start -->
 | date | wanted | detail |
 |---|---|---|
-| 2026-12-16 | US producer prices: final demand, goods, services and the core measure. | Sweep 2026-12-16-0630. Read the [BLS November PPI release](https://www.bls.gov/news.release/ppi.nr0.htm) of 15 December. Wanted monthly, carried into weekly sweeps: with the Fed now raising rates, the goods/services split decided whether falling oil means falling inflation (it did not: services +0.5% in the month). |
-| 2026-12-16 | Fed funds target range and the FOMC statement. | Sweep 2026-12-16-0630. Read the [9 December statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm). We carry the 5y and 10y yields but not the policy rate itself. Wanted on each meeting date; a single number, free to fetch. |
-| 2026-12-16 | China's November activity: industry, retail sales, fixed-asset and property investment. | Sweep 2026-12-16-0630. Read the [NBS release of 15 December](https://www.stats.gov.cn/english/PressRelease/202612/t20261215_1966085.html), which the 14 and 15 December sweeps could not yet find. Wanted monthly; third reach in a week for NBS series. |
-| 2026-12-16 | China's imports by commodity (chips, crude, copper, iron ore). | Sweep 2026-12-16-0630. November imports rose 41.8%, but the customs breakdown reached this lane only through press summaries, and the customs site was not read. Not cited. Wanted monthly from the General Administration of Customs; it separates price from volume, which the headline does not. |
 | 2026-12-16 | Bank-sector index and incident log for cyber disruptions. | Sweep 2026-12-16-0630. The bank sell-off was measured from local quotes of six watched banks rather than an index. Standard Chartered's 5 December suspension was found only in syndicated press. Wanted weekly while the cyber story runs: a bank index level (KBW or Stoxx Banks) and the issuers' own statements. |
+| 2026-12-16 | China's imports by commodity (chips, crude, copper, iron ore). | Sweep 2026-12-16-0630. November imports rose 41.8%, but the customs breakdown reached this lane only through press summaries, and the customs site was not read. Not cited. Wanted monthly from the General Administration of Customs; it separates price from volume, which the headline does not. |
+| 2026-12-16 | China's November activity: industry, retail sales, fixed-asset and property investment. | Sweep 2026-12-16-0630. Read the [NBS release of 15 December](https://www.stats.gov.cn/english/PressRelease/202612/t20261215_1966085.html), which the 14 and 15 December sweeps could not yet find. Wanted monthly; third reach in a week for NBS series. |
+| 2026-12-16 | Fed funds target range and the FOMC statement. | Sweep 2026-12-16-0630. Read the [9 December statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm). We carry the 5y and 10y yields but not the policy rate itself. Wanted on each meeting date; a single number, free to fetch. |
 | 2026-12-16 | Off-universe prices for screened names. | Sweep 2026-12-16-0630. Fetched provisionally from Yahoo's chart endpoint by script: STAN.L, SE and YUBICO.ST. The page-reading tool misdated the same endpoint's output to 2025 twice, so only the scripted read was used. STAN.L and SE are added; their need ends at the next pipeline fetch. |
+| 2026-12-16 | US producer prices: final demand, goods, services and the core measure. | Sweep 2026-12-16-0630. Read the [BLS November PPI release](https://www.bls.gov/news.release/ppi.nr0.htm) of 15 December. Wanted monthly, carried into weekly sweeps: with the Fed now raising rates, the goods/services split decided whether falling oil means falling inflation (it did not: services +0.5% in the month). |
 | 2026-12-13 | Follow-up on fresh-candidate and receipt coverage. | The 09:27 price snapshot has Suzuki 7269.T price/EPS but no peBands, and KEPCO 015760.KS no usable EPS or peBands. T212 pages confirm TCEHY and RNMBY availability, but neither receipt has a local quote/ceiling. A price/fundamentals fetch, not a transplanted home-listing multiple, is needed before research/order eligibility. No executable BCA Indonesian route or board lot was certified; HKXCY depositary/recurring custody charges also remain unverified. |
 | 2026-12-13 | HKEX annual-results calendar correction. | Issuer notice dated 11 December sets the results board meeting for 25 February 2027, versus 24 February in the local quote. Use the issuer date: https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/annouce/documents/2026/20261211noticeboardmeeting_e.pdf . HKXCY is the intended affordable receipt but is not watched, so D127 cannot book it; do not book 0388.HK as a proxy. |
 | 2026-12-13 | Wiley and Guidewire quarter freshness, Cigna revenue scope, Stevanato operating-profit basis. | Wiley's 8 December October-quarter release and Guidewire's 3 December October-quarter release are out, but local quarters stop in July. Wiley Q1 statutory operating profit implied by H1 less Q2 is USD2.937m versus stored USD30.501m. Stevanato nine-month statutory operating profit is EUR138.1m versus stored quarter sum EUR150.407m, reflecting the Q2 disposal-loss basis. Cigna issuer revenue USD73683m includes USD287m investment income omitted from local USD73396m; label the scope, do not overwrite one with the other. Official releases and reconciliation details are linked in proposals/2026-12-13-0935-ranking.md. Needed on each results update. |
