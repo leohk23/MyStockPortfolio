@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-16T06:30:10.934Z",
- "pricesAt": "2026-12-16T06:22:57.207Z",
+ "generated": "2026-12-16T06:54:22.481Z",
+ "pricesAt": "2026-12-16T06:54:14.579Z",
  "vix": {
   "close": 25.4,
   "day": 0.0321
@@ -11,7 +11,7 @@
    "rule": "6.1 valuation",
    "ticker": "NW0.DE",
    "where": "HELD",
-   "pe": 8.1989898989899,
+   "pe": 8.036633663366338,
    "pctile": 0,
    "window": "5y",
    "weeks": 47,
@@ -19,7 +19,7 @@
    "floorDate": "2026-12-18",
    "p5": 12.4052,
    "median": 22.7587,
-   "vsFloor": -0.2989260362217804,
+   "vsFloor": -0.312808688969864,
    "cheapOn": "earnings",
    "cash": "no operating cash flow history",
    "ceiling": {
@@ -31,6 +31,56 @@
    "forward": {
     "lens": "none",
     "why": "judgement, in the Deep dive"
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "NVO",
+   "where": "watchlist",
+   "pe": 10.073232323232324,
+   "pctile": 0.06667,
+   "window": "5y",
+   "weeks": 195,
+   "floor": 11.0513,
+   "floorDate": "2026-03-27",
+   "p5": 11.7296,
+   "median": 31.9204,
+   "vsFloor": -0.08850249986586878,
+   "cheapOn": "both",
+   "cash": {
+    "pocf": 10.3715,
+    "pctile": 0.06667,
+    "median": 24.5271,
+    "weeks": 195,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 41.2299,
+    "on": "earnings",
+    "multiple": 12.4642,
+    "earnings": 41.2299,
+    "cash": 41.2299
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 94.77,
+    "limitOn": "earnings",
+    "vsLimit": -0.5791,
+    "cash": {
+     "on": "free cash flow (no stock pay on file)",
+     "base": 0.9361,
+     "assumes": 0.332,
+     "evidence": -0.227,
+     "limit": 5.118
+    },
+    "earnings": {
+     "on": "trailing research EPS",
+     "base": 3.663,
+     "assumes": -0.05019,
+     "evidence": 0.1864,
+     "limit": 94.77
+    }
    }
   },
   {
@@ -146,34 +196,34 @@
    "rule": "6.1 valuation",
    "ticker": "1276.HK",
    "where": "watchlist",
-   "pe": 29.907894736842106,
+   "pe": 29.88157894736842,
    "pctile": 0.04819,
    "window": "5y",
    "weeks": 83,
-   "floor": 31.1489,
+   "floor": 31.1461,
    "floorDate": "2026-11-20",
-   "p5": 32.9778,
-   "median": 50.8266,
-   "vsFloor": -0.03984106222556483,
+   "p5": 32.9603,
+   "median": 50.822,
+   "vsFloor": -0.0405996594318897,
    "cheapOn": "both",
    "cash": {
-    "pocf": 22.6333,
+    "pocf": 22.6213,
     "pctile": 0.04819,
-    "median": 43.3887,
+    "median": 43.3849,
     "weeks": 83,
     "window": "5y"
    },
    "ceiling": {
     "price": 47.5999,
     "on": "earnings",
-    "multiple": 34.5454,
+    "multiple": 34.5423,
     "earnings": 47.5999,
     "cash": 47.5999
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 31.74337166837743,
-    "recurringVsFloor": 0.011257459967423777,
+    "recurringPe": 31.712783561299517,
+    "recurringVsFloor": 0.010373131763888432,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    },
@@ -182,11 +232,11 @@
     "r": 0.1,
     "limit": 30.73,
     "limitOn": "earnings",
-    "vsLimit": 0.4794,
+    "vsLimit": 0.478,
     "cash": {
      "on": "free cash flow (no stock pay on file)",
-     "base": 1.478,
-     "assumes": 0.2359,
+     "base": 1.479,
+     "assumes": 0.2357,
      "evidence": null,
      "why": "no free cash flow per share at least three filed years apart",
      "limit": null
@@ -194,14 +244,14 @@
     "earnings": {
      "on": "trailing vendor recurring EPS",
      "base": 1.432,
-     "assumes": 0.2452,
+     "assumes": 0.2449,
      "evidence": 0.1336,
      "limit": 30.73
     }
    },
    "valueTrap": {
     "why": "48% above its forward limit (reverse_dcf): the price assumes more than the filings show",
-    "vsLimit": 0.4794
+    "vsLimit": 0.478
    }
   },
   {
@@ -269,7 +319,7 @@
    "vsFloor": -0.018515857819420556,
    "cheapOn": "both",
    "cash": {
-    "pocf": 17.3468,
+    "pocf": 17.3567,
     "pctile": 0,
     "median": 27.0292,
     "weeks": 195,
@@ -301,56 +351,6 @@
      "assumes": 0.1466,
      "evidence": 0.1194,
      "limit": 318.3
-    }
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "NVO",
-   "where": "watchlist",
-   "pe": 10.89616817630541,
-   "pctile": 0.06667,
-   "window": "5y",
-   "weeks": 195,
-   "floor": 11.0478,
-   "floorDate": "2026-03-27",
-   "p5": 11.7259,
-   "median": 31.9104,
-   "vsFloor": -0.013725069578974125,
-   "cheapOn": "both",
-   "cash": {
-    "pocf": 10.3682,
-    "pctile": 0.06667,
-    "median": 24.5194,
-    "weeks": 195,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 41.2299,
-    "on": "earnings",
-    "multiple": 12.4603,
-    "earnings": 41.2299,
-    "cash": 41.2299
-   },
-   "forward": {
-    "lens": "reverse_dcf",
-    "r": 0.1,
-    "limit": 94.8,
-    "limitOn": "earnings",
-    "vsLimit": -0.5792,
-    "cash": {
-     "on": "free cash flow (no stock pay on file)",
-     "base": 0.9364,
-     "assumes": 0.3319,
-     "evidence": -0.227,
-     "limit": 5.12
-    },
-    "earnings": {
-     "on": "trailing research EPS",
-     "base": 3.664,
-     "assumes": -0.05028,
-     "evidence": 0.1864,
-     "limit": 94.8
     }
    }
   },
@@ -412,23 +412,23 @@
    "pctile": 0.005587,
    "window": "5y",
    "weeks": 179,
-   "floor": 12.361,
+   "floor": 12.3599,
    "floorDate": "2026-11-20",
-   "p5": 14.2104,
-   "median": 17.1999,
-   "vsFloor": -0.0034803658585401687,
+   "p5": 14.2091,
+   "median": 17.1984,
+   "vsFloor": -0.0033916781185457934,
    "cheapOn": "earnings",
    "cash": {
-    "pocf": 17.1788,
+    "pocf": 17.1772,
     "pctile": 0.8812,
-    "median": 9.39449,
+    "median": 9.39365,
     "weeks": 261,
     "window": "5y"
    },
    "ceiling": {
     "price": 96.485,
     "on": "earnings",
-    "multiple": 14.7096,
+    "multiple": 14.7083,
     "earnings": 96.485,
     "cash": 29.6073
    },
@@ -439,28 +439,78 @@
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 22.856292097347403,
-    "recurringVsFloor": 0.9794653102052884,
+    "recurringPe": 22.854212728886736,
+    "recurringVsFloor": 0.9794566573604664,
     "epsBasis": "research",
     "floorBasis": "vendor recurring"
    },
    "forward": {
     "lens": "reverse_dcf",
     "r": 0.1,
-    "limit": 66.41,
+    "limit": 66.42,
     "limitOn": "earnings",
-    "vsLimit": 0.2482,
+    "vsLimit": 0.2481,
     "earnings": {
      "on": "trailing research EPS",
      "base": 3.627,
      "assumes": 0.1513,
      "evidence": 0.08962,
-     "limit": 66.41
+     "limit": 66.42
     }
    },
    "valueTrap": {
     "why": "25% above its forward limit (reverse_dcf): the price assumes more than the filings show",
-    "vsLimit": 0.2482
+    "vsLimit": 0.2481
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "FUL",
+   "where": "watchlist",
+   "pe": 12.629526462395544,
+   "pctile": 0,
+   "window": "5y",
+   "weeks": 261,
+   "floor": 12.6648,
+   "floorDate": "2026-12-18",
+   "p5": 14.7054,
+   "median": 23.8982,
+   "vsFloor": -0.0027851634139074433,
+   "cheapOn": "both",
+   "cash": {
+    "pocf": 9.50887,
+    "pctile": 0.01471,
+    "median": 11.5955,
+    "weeks": 204,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 66.8586,
+    "on": "earnings",
+    "multiple": 18.6756,
+    "earnings": 66.8586,
+    "cash": 48.6322
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.09839,
+    "limit": 54.35,
+    "limitOn": "earnings",
+    "vsLimit": -0.1658,
+    "cash": {
+     "on": "free cash flow less stock pay",
+     "base": 1.794,
+     "assumes": 0.1726,
+     "evidence": -0.1613,
+     "limit": 12.99
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 3.59,
+     "assumes": -0.017,
+     "evidence": 0.03141,
+     "limit": 54.35
+    }
    }
   },
   {
@@ -633,6 +683,67 @@
   },
   {
    "rule": "6.1 valuation",
+   "ticker": "RMS.PA",
+   "where": "HELD",
+   "pe": 27.86046511627907,
+   "pctile": 0,
+   "window": "5y",
+   "weeks": 195,
+   "floor": 27.8152,
+   "floorDate": "2026-12-18",
+   "p5": 30.9148,
+   "median": 52.1883,
+   "vsFloor": 0.0016273518176777024,
+   "cheapOn": "both",
+   "cash": {
+    "pocf": 23.4157,
+    "pctile": 0,
+    "median": 46.9961,
+    "weeks": 195,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 1598,
+    "on": "cash",
+    "multiple": 31.2339,
+    "earnings": 1593.67,
+    "cash": 1598
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 27.090772177460387,
+    "recurringVsFloor": 0.0016294844642927853,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 834.5,
+    "limitOn": "earnings",
+    "vsLimit": 0.4356,
+    "cash": {
+     "on": "free cash flow less stock pay",
+     "base": 38.85,
+     "assumes": 0.2367,
+     "evidence": 0.04124,
+     "limit": 595.9
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 44.22,
+     "assumes": 0.1995,
+     "evidence": 0.09792,
+     "limit": 834.5
+    }
+   },
+   "valueTrap": {
+    "why": "44% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 0.4356
+   }
+  },
+  {
+   "rule": "6.1 valuation",
    "ticker": "INTU",
    "where": "watchlist",
    "pe": 15.53784860557769,
@@ -683,59 +794,49 @@
   },
   {
    "rule": "6.1 valuation",
-   "ticker": "0700.HK",
+   "ticker": "TOM.OL",
    "where": "watchlist",
-   "pe": 11.474511481194364,
-   "pctile": 0.04615,
+   "pe": 23.46820809248555,
+   "pctile": 0.005128,
    "window": "5y",
    "weeks": 195,
-   "floor": 11.4345,
-   "floorDate": "2024-03-08",
-   "p5": 12.1757,
-   "median": 20.3992,
-   "vsFloor": 0.003499189400005598,
+   "floor": 23.3573,
+   "floorDate": "2026-12-11",
+   "p5": 26.8171,
+   "median": 42.724,
+   "vsFloor": 0.004748326753758025,
    "cheapOn": "both",
    "cash": {
-    "pocf": 9.03347,
-    "pctile": 0.005128,
-    "median": 15.5882,
+    "pocf": 13.1226,
+    "pctile": 0.02051,
+    "median": 25.7211,
     "weeks": 195,
     "window": "5y"
    },
    "ceiling": {
-    "price": 434.6,
-    "on": "cash",
-    "multiple": 11.4326,
-    "earnings": 352,
-    "cash": 434.6
-   },
-   "epsStale": {
-    "mrq": "2026-09-30",
-    "behind": 2,
-    "period": 91,
-    "impliedLag": 169,
-    "why": "the trailing EPS in use is summed to 2026-06-30; with the next results on 2027-03-17 and a 91-day cycle, that implies a 169-day reporting lag — about 2 periods of earnings we do not have"
+    "price": 95.295,
+    "on": "earnings",
+    "multiple": 28.3005,
+    "earnings": 95.295,
+    "cash": 91
    },
    "forward": {
     "lens": "reverse_dcf",
     "r": 0.1,
-    "limit": 700,
+    "limit": 47.23,
     "limitOn": "earnings",
-    "vsLimit": -0.5095,
-    "cash": {
-     "on": "free cash flow less stock pay",
-     "base": 20.64,
-     "assumes": 0.0634,
-     "evidence": 0.1233,
-     "limit": 426.7
-    },
+    "vsLimit": 0.7193,
     "earnings": {
      "on": "trailing research EPS",
-     "base": 33.85,
-     "assumes": -0.06884,
-     "evidence": 0.1233,
-     "limit": 700
+     "base": 3.802,
+     "assumes": 0.1323,
+     "evidence": -0.01537,
+     "limit": 47.23
     }
+   },
+   "valueTrap": {
+    "why": "72% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 0.7193
    }
   },
   {
@@ -790,164 +891,6 @@
   },
   {
    "rule": "6.1 valuation",
-   "ticker": "TOM.OL",
-   "where": "watchlist",
-   "pe": 23.46820809248555,
-   "pctile": 0.005128,
-   "window": "5y",
-   "weeks": 195,
-   "floor": 23.3445,
-   "floorDate": "2026-12-11",
-   "p5": 26.8025,
-   "median": 42.7006,
-   "vsFloor": 0.005299239327702487,
-   "cheapOn": "both",
-   "cash": {
-    "pocf": 13.1155,
-    "pctile": 0.02051,
-    "median": 25.7071,
-    "weeks": 195,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 95.295,
-    "on": "earnings",
-    "multiple": 28.2851,
-    "earnings": 95.295,
-    "cash": 91
-   },
-   "forward": {
-    "lens": "reverse_dcf",
-    "r": 0.1,
-    "limit": 47.25,
-    "limitOn": "earnings",
-    "vsLimit": 0.7184,
-    "earnings": {
-     "on": "trailing research EPS",
-     "base": 3.804,
-     "assumes": 0.1322,
-     "evidence": -0.01537,
-     "limit": 47.25
-    }
-   },
-   "valueTrap": {
-    "why": "72% above its forward limit (reverse_dcf): the price assumes more than the filings show",
-    "vsLimit": 0.7184
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "RMS.PA",
-   "where": "HELD",
-   "pe": 28.115465853086132,
-   "pctile": 0,
-   "window": "5y",
-   "weeks": 195,
-   "floor": 27.8152,
-   "floorDate": "2026-12-18",
-   "p5": 30.9148,
-   "median": 52.1883,
-   "vsFloor": 0.010795027649850741,
-   "cheapOn": "both",
-   "cash": {
-    "pocf": 23.4157,
-    "pctile": 0,
-    "median": 46.9961,
-    "weeks": 195,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 1598,
-    "on": "cash",
-    "multiple": 31.2339,
-    "earnings": 1593.67,
-    "cash": 1598
-   },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 27.33867783946856,
-    "recurringVsFloor": 0.010795322145346953,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
-   },
-   "forward": {
-    "lens": "reverse_dcf",
-    "r": 0.1,
-    "limit": 826.9,
-    "limitOn": "earnings",
-    "vsLimit": 0.4487,
-    "cash": {
-     "on": "free cash flow less stock pay",
-     "base": 38.85,
-     "assumes": 0.2367,
-     "evidence": 0.04124,
-     "limit": 595.9
-    },
-    "earnings": {
-     "on": "trailing vendor recurring EPS",
-     "base": 43.82,
-     "assumes": 0.2021,
-     "evidence": 0.09792,
-     "limit": 826.9
-    }
-   },
-   "valueTrap": {
-    "why": "45% above its forward limit (reverse_dcf): the price assumes more than the filings show",
-    "vsLimit": 0.4487
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "FUL",
-   "where": "watchlist",
-   "pe": 12.844192634560908,
-   "pctile": 0,
-   "window": "5y",
-   "weeks": 261,
-   "floor": 12.6648,
-   "floorDate": "2026-12-18",
-   "p5": 14.7054,
-   "median": 23.8982,
-   "vsFloor": 0.01416466383684778,
-   "cheapOn": "both",
-   "cash": {
-    "pocf": 9.50887,
-    "pctile": 0.01471,
-    "median": 11.5955,
-    "weeks": 204,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 66.8586,
-    "on": "earnings",
-    "multiple": 18.6756,
-    "earnings": 66.8586,
-    "cash": 48.6322
-   },
-   "forward": {
-    "lens": "reverse_dcf",
-    "r": 0.09839,
-    "limit": 54.35,
-    "limitOn": "earnings",
-    "vsLimit": -0.1658,
-    "cash": {
-     "on": "free cash flow less stock pay",
-     "base": 1.794,
-     "assumes": 0.1726,
-     "evidence": -0.1613,
-     "limit": 12.99
-    },
-    "earnings": {
-     "on": "trailing vendor recurring EPS",
-     "base": 3.59,
-     "assumes": -0.017,
-     "evidence": 0.03141,
-     "limit": 54.35
-    }
-   }
-  },
-  {
-   "rule": "6.1 valuation",
    "ticker": "IOT",
    "where": "watchlist",
    "pe": 172.66666666666666,
@@ -980,35 +923,35 @@
    "pctile": 0.02564,
    "window": "5y",
    "weeks": 195,
-   "floor": 24.6764,
+   "floor": 24.6832,
    "floorDate": "2026-04-10",
-   "p5": 28.8377,
-   "median": 44.4895,
-   "vsFloor": 0.01586117140950427,
+   "p5": 28.8458,
+   "median": 44.5019,
+   "vsFloor": 0.015581310776945134,
    "cheapOn": "both",
    "cash": {
-    "pocf": 13.1953,
+    "pocf": 13.1989,
     "pctile": 0.02564,
-    "median": 45.1705,
+    "median": 45.1832,
     "weeks": 195,
     "window": "5y"
    },
    "ceiling": {
     "price": 18.8999,
     "on": "cash",
-    "multiple": 16.8621,
+    "multiple": 16.8668,
     "earnings": 17.7099,
     "cash": 18.8999
    },
    "forward": {
     "lens": "reverse_dcf",
     "r": 0.1,
-    "limit": 7.898,
+    "limit": 7.896,
     "limitOn": "earnings",
-    "vsLimit": 0.8726,
+    "vsLimit": 0.8731,
     "cash": {
      "on": "free cash flow (no stock pay on file)",
-     "base": 0.04327,
+     "base": 0.04326,
      "assumes": null,
      "evidence": null,
      "why": "no free cash flow per share at least three filed years apart",
@@ -1016,15 +959,15 @@
     },
     "earnings": {
      "on": "trailing research EPS",
-     "base": 0.6338,
-     "assumes": 0.1571,
+     "base": 0.6337,
+     "assumes": 0.1572,
      "evidence": -0.01455,
-     "limit": 7.898
+     "limit": 7.896
     }
    },
    "valueTrap": {
     "why": "87% above its forward limit (reverse_dcf): the price assumes more than the filings show",
-    "vsLimit": 0.8726
+    "vsLimit": 0.8731
    }
   },
   {
@@ -1131,6 +1074,60 @@
   },
   {
    "rule": "6.1 valuation",
+   "ticker": "MDT",
+   "where": "watchlist",
+   "pe": 18.130769230769232,
+   "pctile": 0.007663,
+   "window": "5y",
+   "weeks": 261,
+   "floor": 17.5915,
+   "floorDate": "2026-12-11",
+   "p5": 21.3592,
+   "median": 26.3354,
+   "vsFloor": 0.030655102223757558,
+   "cheapOn": "earnings",
+   "cash": {
+    "pocf": 16.5554,
+    "pctile": 0.3989,
+    "median": 16.9392,
+    "weeks": 183,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 116.433,
+    "on": "earnings",
+    "multiple": 22.4341,
+    "earnings": 116.433,
+    "cash": 85.3899
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.09839,
+    "limit": 89.02,
+    "limitOn": "earnings",
+    "vsLimit": 0.05906,
+    "cash": {
+     "on": "free cash flow less stock pay",
+     "base": 3.861,
+     "assumes": 0.163,
+     "evidence": 0.02855,
+     "limit": 57.83
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 5.509,
+     "assumes": 0.06458,
+     "evidence": 0.049,
+     "limit": 89.02
+    }
+   },
+   "valueTrap": {
+    "why": "6% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 0.05906
+   }
+  },
+  {
+   "rule": "6.1 valuation",
    "ticker": "NKE",
    "where": "watchlist",
    "pe": 16.249999999999996,
@@ -1181,60 +1178,6 @@
    "valueTrap": {
     "why": "77% above its forward limit (reverse_dcf): the price assumes more than the filings show",
     "vsLimit": 0.7679
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "MDT",
-   "where": "watchlist",
-   "pe": 18.165703275529864,
-   "pctile": 0.007663,
-   "window": "5y",
-   "weeks": 261,
-   "floor": 17.5915,
-   "floorDate": "2026-12-11",
-   "p5": 21.3592,
-   "median": 26.3354,
-   "vsFloor": 0.03264095020492075,
-   "cheapOn": "earnings",
-   "cash": {
-    "pocf": 16.5554,
-    "pctile": 0.3989,
-    "median": 16.9392,
-    "weeks": 183,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 116.433,
-    "on": "earnings",
-    "multiple": 22.4341,
-    "earnings": 116.433,
-    "cash": 85.3899
-   },
-   "forward": {
-    "lens": "reverse_dcf",
-    "r": 0.09839,
-    "limit": 88.85,
-    "limitOn": "earnings",
-    "vsLimit": 0.0611,
-    "cash": {
-     "on": "free cash flow less stock pay",
-     "base": 3.861,
-     "assumes": 0.163,
-     "evidence": 0.02855,
-     "limit": 57.83
-    },
-    "earnings": {
-     "on": "trailing vendor recurring EPS",
-     "base": 5.498,
-     "assumes": 0.0651,
-     "evidence": 0.049,
-     "limit": 88.85
-    }
-   },
-   "valueTrap": {
-    "why": "6% above its forward limit (reverse_dcf): the price assumes more than the filings show",
-    "vsLimit": 0.0611
    }
   },
   {
@@ -1407,6 +1350,116 @@
   },
   {
    "rule": "6.1 valuation",
+   "ticker": "2618.HK",
+   "where": "watchlist",
+   "pe": 7.34375,
+   "pctile": 0.02817,
+   "window": "5y",
+   "weeks": 142,
+   "floor": 6.99449,
+   "floorDate": "2026-12-04",
+   "p5": 8.1472,
+   "median": 11.6384,
+   "vsFloor": 0.04993359058344504,
+   "cheapOn": "both",
+   "cash": {
+    "pocf": 2.73704,
+    "pctile": 0.05641,
+    "median": 3.5088,
+    "weeks": 195,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 11.1,
+    "on": "earnings",
+    "multiple": 9.13936,
+    "earnings": 11.1,
+    "cash": 9.77731
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 7.845035511304363,
+    "recurringVsFloor": 0.049930073408364306,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "epv_midcycle",
+    "r": 0.1,
+    "limit": 5.518,
+    "vsLimit": 0.7035,
+    "assumes": 0.413,
+    "assumesIs": "share of the price paying for growth",
+    "evidence": {
+     "rev": null
+    }
+   },
+   "valueTrap": {
+    "why": "70% above its forward limit (epv_midcycle): the price assumes more than the filings show",
+    "vsLimit": 0.7035
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "SE",
+   "where": "watchlist",
+   "pe": 26.34172661870504,
+   "pctile": 0.02158,
+   "window": "5y",
+   "weeks": 139,
+   "floor": 24.8532,
+   "floorDate": "2026-11-20",
+   "p5": 29.6151,
+   "median": 217.986,
+   "vsFloor": 0.05989275500559432,
+   "cheapOn": "both",
+   "cash": {
+    "pocf": 9.12729,
+    "pctile": 0.02158,
+    "median": 23.843,
+    "weeks": 139,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 87.2699,
+    "on": "earnings",
+    "multiple": 34.631,
+    "earnings": 87.2699,
+    "cash": 87.2699
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 26.886911952063976,
+    "recurringVsFloor": 0.08276565648199585,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.09839,
+    "limit": null,
+    "vsLimit": null,
+    "cash": {
+     "on": "free cash flow less stock pay",
+     "base": 6.205,
+     "assumes": -0.0349,
+     "evidence": null,
+     "why": "no free cash flow less stock pay per share at least three filed years apart",
+     "limit": null
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 2.724,
+     "assumes": 0.1902,
+     "evidence": null,
+     "why": "no EPS per share at least three filed years apart",
+     "limit": null
+    },
+    "limitWhy": "no free cash flow less stock pay per share at least three filed years apart; no EPS per share at least three filed years apart"
+   }
+  },
+  {
+   "rule": "6.1 valuation",
    "ticker": "NFLX",
    "where": "HELD",
    "pe": 16.927745664739884,
@@ -1490,29 +1543,140 @@
   },
   {
    "rule": "6.1 valuation",
+   "ticker": "0700.HK",
+   "where": "watchlist",
+   "pe": 12.27630637079456,
+   "pctile": 0.04103,
+   "window": "5y",
+   "weeks": 195,
+   "floor": 11.4335,
+   "floorDate": "2024-03-08",
+   "p5": 12.1618,
+   "median": 20.3974,
+   "vsFloor": 0.07371376838190913,
+   "cheapOn": "both",
+   "cash": {
+    "pocf": 9.01688,
+    "pctile": 0.005128,
+    "median": 15.5868,
+    "weeks": 195,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 434.6,
+    "on": "cash",
+    "multiple": 11.4315,
+    "earnings": 352,
+    "cash": 434.6
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1,
+    "limit": 700.1,
+    "limitOn": "earnings",
+    "vsLimit": -0.5101,
+    "cash": {
+     "on": "free cash flow less stock pay",
+     "base": 20.64,
+     "assumes": 0.06306,
+     "evidence": 0.1233,
+     "limit": 426.8
+    },
+    "earnings": {
+     "on": "trailing research EPS",
+     "base": 33.85,
+     "assumes": -0.06917,
+     "evidence": 0.1233,
+     "limit": 700.1
+    }
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "WALMEX.MX",
+   "where": "watchlist",
+   "pe": 17.357894736842105,
+   "pctile": 0.07692,
+   "window": "5y",
+   "weeks": 195,
+   "floor": 15.8336,
+   "floorDate": "2026-09-11",
+   "p5": 16.6274,
+   "median": 19.7826,
+   "vsFloor": 0.09626962515423565,
+   "cheapOn": "both",
+   "cash": {
+    "pocf": 10.5008,
+    "pctile": 0.07179,
+    "median": 13.4337,
+    "weeks": 195,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 50.58,
+    "on": "cash",
+    "multiple": 10.6546,
+    "earnings": 50.13,
+    "cash": 50.58
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 17.44764296345412,
+    "recurringVsFloor": 0.10471469585876236,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "pe_growth",
+    "r": 0.1,
+    "limit": 38.63,
+    "limitOn": "earnings",
+    "vsLimit": 0.2807,
+    "cash": {
+     "on": "free cash flow less stock pay",
+     "base": 2.485,
+     "assumes": 0.1127,
+     "evidence": 0.004687,
+     "limit": 33.28
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 2.835,
+     "assumes": 0.07635,
+     "evidence": 0.009266,
+     "limit": 38.63
+    }
+   },
+   "valueTrap": {
+    "why": "28% above its forward limit (pe_growth): the price assumes more than the filings show",
+    "vsLimit": 0.2807
+   }
+  },
+  {
+   "rule": "6.1 valuation",
    "ticker": "1211.HK",
    "where": "HELD",
-   "pe": 14.098984771573603,
+   "pe": 14.441558441558442,
    "pctile": 0.005128,
    "window": "5y",
    "weeks": 195,
-   "floor": 13.0968,
+   "floor": 13.0957,
    "floorDate": "2026-12-04",
-   "p5": 17.3787,
-   "median": 23.0304,
-   "vsFloor": 0.07652134655592224,
+   "p5": 17.3772,
+   "median": 23.0283,
+   "vsFloor": 0.10277101961395285,
    "cheapOn": "earnings",
    "cash": {
-    "pocf": 7.32314,
+    "pocf": 7.33568,
     "pctile": 0.7538,
-    "median": 5.05708,
+    "median": 5.05663,
     "weeks": 195,
     "window": "5y"
    },
    "ceiling": {
     "price": 76.08,
     "on": "earnings",
-    "multiple": 18.1992,
+    "multiple": 18.1976,
     "earnings": 76.08,
     "cash": 26.6206
    },
@@ -1523,8 +1687,8 @@
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 13.193771494803244,
-    "recurringVsFloor": 0.07651529820522551,
+    "recurringPe": 13.514334674234044,
+    "recurringVsFloor": 0.10276988586067981,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    },
@@ -1532,8 +1696,8 @@
     "lens": "epv_midcycle",
     "r": 0.1,
     "limit": 39.51,
-    "vsLimit": 0.4061,
-    "assumes": 0.2888,
+    "vsLimit": 0.4072,
+    "assumes": 0.2894,
     "assumesIs": "share of the price paying for growth",
     "evidence": {
      "rev": 0.2202,
@@ -1542,155 +1706,7 @@
    },
    "valueTrap": {
     "why": "41% above its forward limit (epv_midcycle): the price assumes more than the filings show",
-    "vsLimit": 0.4061
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "2618.HK",
-   "where": "watchlist",
-   "pe": 7.6138211382113825,
-   "pctile": 0.02817,
-   "window": "5y",
-   "weeks": 142,
-   "floor": 6.99512,
-   "floorDate": "2026-12-04",
-   "p5": 8.14793,
-   "median": 11.6394,
-   "vsFloor": 0.08844753745630984,
-   "cheapOn": "both",
-   "cash": {
-    "pocf": 2.73145,
-    "pctile": 0.05641,
-    "median": 3.50911,
-    "weeks": 195,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 11.1,
-    "on": "earnings",
-    "multiple": 9.14018,
-    "earnings": 11.1,
-    "cash": 9.77731
-   },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 8.133576515546292,
-    "recurringVsFloor": 0.08844898189075234,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
-   },
-   "forward": {
-    "lens": "epv_midcycle",
-    "r": 0.1,
-    "limit": 5.517,
-    "vsLimit": 0.6973,
-    "assumes": 0.4108,
-    "assumesIs": "share of the price paying for growth",
-    "evidence": {
-     "rev": null
-    }
-   },
-   "valueTrap": {
-    "why": "70% above its forward limit (epv_midcycle): the price assumes more than the filings show",
-    "vsLimit": 0.6973
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "BBCA.JK",
-   "where": "watchlist",
-   "pe": 11.651199869179509,
-   "pctile": 0.0359,
-   "window": "5y",
-   "weeks": 195,
-   "floor": 10.6638,
-   "floorDate": "2026-10-30",
-   "p5": 12.5268,
-   "median": 23.3042,
-   "vsFloor": 0.09259362227156442,
-   "cheapOn": "both",
-   "cash": {
-    "pocf": 9.06059,
-    "pctile": 0.0359,
-    "median": 20.0521,
-    "weeks": 195,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 6175,
-    "on": "earnings",
-    "multiple": 13.2227,
-    "earnings": 6175,
-    "cash": 6175
-   },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 11.83149460836715,
-    "recurringVsFloor": 0.09259517290624553,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
-   },
-   "forward": {
-    "lens": "pb_roe",
-    "r": 0.1,
-    "limit": 5699,
-    "vsLimit": 0.0001174,
-    "assumes": 0.2047,
-    "assumesIs": "return on equity",
-    "evidence": {
-     "roe": 0.2046,
-     "years": 3
-    }
-   },
-   "valueTrap": {
-    "why": "0% above its forward limit (pb_roe): the price assumes more than the filings show",
-    "vsLimit": 0.0001174
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "BKG.L",
-   "where": "watchlist",
-   "pe": 8.755287009063444,
-   "pctile": 0.113,
-   "window": "5y",
-   "weeks": 177,
-   "floor": 7.97259,
-   "floorDate": "2026-04-03",
-   "p5": 8.58664,
-   "median": 9.95675,
-   "vsFloor": 0.0981734930635394,
-   "cheapOn": "cash",
-   "cash": {
-    "pocf": 10.7029,
-    "pctile": 0,
-    "median": 15.9812,
-    "weeks": 177,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 3456,
-    "on": "cash",
-    "multiple": 12.7637,
-    "earnings": 2881.99,
-    "cash": 3456
-   },
-   "oneOff": {
-    "why": "trailing EPS is 100.0x the last filed year (2026)",
-    "epsJump": 99.96979764421626
-   },
-   "forward": {
-    "lens": "pb_roe",
-    "r": 0.1,
-    "limit": 3902,
-    "vsLimit": -0.2574,
-    "assumes": 0.08357,
-    "assumesIs": "return on equity",
-    "evidence": {
-     "roe": 0.1021,
-     "years": 3
-    }
+    "vsLimit": 0.4072
    }
   },
   {
@@ -1813,21 +1829,73 @@
   },
   {
    "rule": "6.1 valuation",
+   "ticker": "BBCA.JK",
+   "where": "watchlist",
+   "pe": 11.853002070393375,
+   "pctile": 0.0359,
+   "window": "5y",
+   "weeks": 195,
+   "floor": 10.6638,
+   "floorDate": "2026-10-30",
+   "p5": 12.5268,
+   "median": 23.3042,
+   "vsFloor": 0.11151766447170552,
+   "cheapOn": "both",
+   "cash": {
+    "pocf": 9.06059,
+    "pctile": 0.0359,
+    "median": 20.0521,
+    "weeks": 195,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 6175,
+    "on": "earnings",
+    "multiple": 13.2227,
+    "earnings": 6175,
+    "cash": 6175
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 12.036414094693466,
+    "recurringVsFloor": 0.11151873658147404,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "pb_roe",
+    "r": 0.1,
+    "limit": 5699,
+    "vsLimit": 0.004504,
+    "assumes": 0.2054,
+    "assumesIs": "return on equity",
+    "evidence": {
+     "roe": 0.2046,
+     "years": 3
+    }
+   },
+   "valueTrap": {
+    "why": "0% above its forward limit (pb_roe): the price assumes more than the filings show",
+    "vsLimit": 0.004504
+   }
+  },
+  {
+   "rule": "6.1 valuation",
    "ticker": "7532.T",
    "where": "HELD",
-   "pe": 20.508940852819805,
-   "pctile": 0.02262,
+   "pe": 20.47592847317744,
+   "pctile": 0.0181,
    "window": "5y",
    "weeks": 221,
    "floor": 18.4066,
    "floorDate": "2026-10-09",
    "p5": 22.1064,
    "median": 29.0267,
-   "vsFloor": 0.11421668601587487,
+   "vsFloor": 0.11242317827178505,
    "cheapOn": "both",
    "cash": {
-    "pocf": 13.8423,
-    "pctile": 0.07692,
+    "pocf": 13.82,
+    "pctile": 0.07101,
     "median": 16.9997,
     "weeks": 169,
     "window": "5y"
@@ -1841,8 +1909,8 @@
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 18.740054950717802,
-    "recurringVsFloor": 0.10635858846520052,
+    "recurringPe": 18.709889872326304,
+    "recurringVsFloor": 0.10457772957028677,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    },
@@ -1851,82 +1919,25 @@
     "r": 0.1,
     "limit": 698.6,
     "limitOn": "earnings",
-    "vsLimit": 0.06716,
+    "vsLimit": 0.06544,
     "cash": {
      "on": "free cash flow (no stock pay on file)",
      "base": 32.49,
-     "assumes": 0.1524,
+     "assumes": 0.1519,
      "evidence": 0.07402,
      "limit": 562.1
     },
     "earnings": {
      "on": "trailing vendor recurring EPS",
      "base": 39.78,
-     "assumes": 0.096,
+     "assumes": 0.09556,
      "evidence": 0.07812,
      "limit": 698.6
     }
    },
    "valueTrap": {
     "why": "7% above its forward limit (pe_growth): the price assumes more than the filings show",
-    "vsLimit": 0.06716
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "BYDDY",
-   "where": "HELD",
-   "pe": 14.5,
-   "pctile": 0.01026,
-   "window": "5y",
-   "weeks": 195,
-   "floor": 13.0038,
-   "floorDate": "2026-12-04",
-   "p5": 17.3954,
-   "median": 23.0006,
-   "vsFloor": 0.11505867515649282,
-   "cheapOn": "earnings",
-   "cash": {
-    "pocf": 7.49325,
-    "pctile": 0.7692,
-    "median": 5.10135,
-    "weeks": 195,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 9.73197,
-    "on": "earnings",
-    "multiple": 18.2352,
-    "earnings": 9.73197,
-    "cash": 3.40806
-   },
-   "denominatorDrift": {
-    "why": "P/E is in the cheapest decile but P/OCF is at the 77th percentile",
-    "pePctile": 0.01026,
-    "pocfPctile": 0.7692
-   },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 13.569028925426489,
-    "recurringVsFloor": 0.11505796953105762,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
-   },
-   "forward": {
-    "lens": "epv_midcycle",
-    "r": 0.1,
-    "limit": 5.044,
-    "vsLimit": 0.4374,
-    "assumes": 0.3043,
-    "assumesIs": "share of the price paying for growth",
-    "evidence": {
-     "rev": 0.2202,
-     "years": 3
-    }
-   },
-   "valueTrap": {
-    "why": "44% above its forward limit (epv_midcycle): the price assumes more than the filings show",
-    "vsLimit": 0.4374
+    "vsLimit": 0.06544
    }
   },
   {
@@ -1981,99 +1992,95 @@
   },
   {
    "rule": "6.1 valuation",
-   "ticker": "WALMEX.MX",
-   "where": "watchlist",
-   "pe": 17.731182795698924,
-   "pctile": 0.07692,
+   "ticker": "BYDDY",
+   "where": "HELD",
+   "pe": 14.795918367346939,
+   "pctile": 0.01026,
    "window": "5y",
    "weeks": 195,
-   "floor": 15.8336,
-   "floorDate": "2026-09-11",
-   "p5": 16.6274,
-   "median": 19.7826,
-   "vsFloor": 0.11984531601776749,
-   "cheapOn": "both",
+   "floor": 13.0026,
+   "floorDate": "2026-12-04",
+   "p5": 17.3939,
+   "median": 22.9986,
+   "vsFloor": 0.13791998272245087,
+   "cheapOn": "earnings",
    "cash": {
-    "pocf": 10.5008,
-    "pctile": 0.07179,
-    "median": 13.4337,
+    "pocf": 7.49258,
+    "pctile": 0.7692,
+    "median": 5.10089,
     "weeks": 195,
     "window": "5y"
    },
    "ceiling": {
-    "price": 50.58,
-    "on": "cash",
-    "multiple": 10.6546,
-    "earnings": 50.13,
-    "cash": 50.58
+    "price": 9.73197,
+    "on": "earnings",
+    "multiple": 18.2336,
+    "earnings": 9.73197,
+    "cash": 3.40806
+   },
+   "denominatorDrift": {
+    "why": "P/E is in the cheapest decile but P/OCF is at the 77th percentile",
+    "pePctile": 0.01026,
+    "pocfPctile": 0.7692
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 17.44764296345412,
-    "recurringVsFloor": 0.10471469585876236,
+    "recurringPe": 13.845945238809136,
+    "recurringVsFloor": 0.13791689860197698,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    },
    "forward": {
-    "lens": "pe_growth",
+    "lens": "epv_midcycle",
     "r": 0.1,
-    "limit": 38.63,
-    "limitOn": "earnings",
-    "vsLimit": 0.2807,
-    "cash": {
-     "on": "free cash flow less stock pay",
-     "base": 2.485,
-     "assumes": 0.1127,
-     "evidence": 0.004687,
-     "limit": 33.28
-    },
-    "earnings": {
-     "on": "trailing vendor recurring EPS",
-     "base": 2.835,
-     "assumes": 0.07635,
-     "evidence": 0.009266,
-     "limit": 38.63
+    "limit": 5.044,
+    "vsLimit": 0.4373,
+    "assumes": 0.3043,
+    "assumesIs": "share of the price paying for growth",
+    "evidence": {
+     "rev": 0.2202,
+     "years": 3
     }
    },
    "valueTrap": {
-    "why": "28% above its forward limit (pe_growth): the price assumes more than the filings show",
-    "vsLimit": 0.2807
+    "why": "44% above its forward limit (epv_midcycle): the price assumes more than the filings show",
+    "vsLimit": 0.4373
    }
   },
   {
    "rule": "6.1 valuation",
    "ticker": "KWHIY",
    "where": "HELD",
-   "pe": 11.972420976360837,
+   "pe": 11.978286170601379,
    "pctile": 0.1648,
    "window": "5y",
    "weeks": 182,
-   "floor": 10.5175,
+   "floor": 10.5226,
    "floorDate": "2023-12-15",
-   "p5": 11.4748,
-   "median": 21.5593,
-   "vsFloor": 0.13833334693233534,
+   "p5": 11.4804,
+   "median": 21.5698,
+   "vsFloor": 0.13833901988114894,
    "cheapOn": "cash",
    "cash": {
-    "pocf": 9.61147,
+    "pocf": 9.61616,
     "pctile": 0.01099,
-    "median": 26.1665,
+    "median": 26.1793,
     "weeks": 182,
     "window": "5y"
    },
    "ceiling": {
     "price": 5.334,
     "on": "cash",
-    "multiple": 12.12,
+    "multiple": 12.1259,
     "earnings": 3.96902,
     "cash": 5.334
    },
    "forward": {
     "lens": "epv_midcycle",
     "r": 0.1,
-    "limit": 2.026,
-    "vsLimit": 1.088,
-    "assumes": 0.5211,
+    "limit": 2.025,
+    "vsLimit": 1.089,
+    "assumes": 0.5213,
     "assumesIs": "share of the price paying for growth",
     "evidence": {
      "rev": 0.103,
@@ -2082,7 +2089,7 @@
    },
    "valueTrap": {
     "why": "109% above its forward limit (epv_midcycle): the price assumes more than the filings show",
-    "vsLimit": 1.088
+    "vsLimit": 1.089
    }
   },
   {
@@ -2093,30 +2100,30 @@
    "pctile": 0.06667,
    "window": "5y",
    "weeks": 195,
-   "floor": 10.3679,
+   "floor": 10.3669,
    "floorDate": "2026-09-25",
-   "p5": 11.1272,
-   "median": 16.0686,
-   "vsFloor": 0.14380188171295671,
+   "p5": 11.1262,
+   "median": 16.0672,
+   "vsFloor": 0.14391221381625807,
    "cheapOn": "earnings",
    "cash": {
-    "pocf": 8.22113,
+    "pocf": 8.22856,
     "pctile": 0.2718,
-    "median": 9.19264,
+    "median": 9.19182,
     "weeks": 195,
     "window": "5y"
    },
    "ceiling": {
     "price": 11.0103,
     "on": "earnings",
-    "multiple": 12.572,
+    "multiple": 12.5709,
     "earnings": 11.0103,
     "cash": 9.22999
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
     "recurringPe": 13.062747842313973,
-    "recurringVsFloor": 0.14380825910773454,
+    "recurringVsFloor": 0.1439084227116989,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    },
@@ -2128,10 +2135,10 @@
     "vsLimit": -0.3685,
     "cash": {
      "on": "free cash flow less stock pay",
-     "base": 0.8341,
-     "assumes": -0.0227,
+     "base": 0.8342,
+     "assumes": -0.02272,
      "evidence": -0.09535,
-     "limit": 7.643
+     "limit": 7.644
     },
     "earnings": {
      "on": "trailing vendor recurring EPS",
@@ -2139,54 +2146,6 @@
      "assumes": -0.001975,
      "evidence": 0.1234,
      "limit": 15.96
-    }
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "PRU.L",
-   "where": "watchlist",
-   "pe": 8.418691588785046,
-   "pctile": 0.01408,
-   "window": "5y",
-   "weeks": 142,
-   "floor": 7.35396,
-   "floorDate": "2026-10-23",
-   "p5": 7.70296,
-   "median": 12.9974,
-   "vsFloor": 0.14478343488202916,
-   "cheapOn": "earnings",
-   "cash": {
-    "pocf": 12.2116,
-    "pctile": 0.2769,
-    "median": 24.5863,
-    "weeks": 195,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 978.799,
-    "on": "earnings",
-    "multiple": 8.17218,
-    "earnings": 978.799,
-    "cash": 662.294
-   },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 10.447655598507545,
-    "recurringVsFloor": 0.007167979187678419,
-    "epsBasis": "research",
-    "floorBasis": "vendor recurring"
-   },
-   "forward": {
-    "lens": "pb_roe",
-    "r": 0.09839,
-    "limit": 985.5,
-    "vsLimit": -0.08592,
-    "assumes": 0.1317,
-    "assumesIs": "return on equity",
-    "evidence": {
-     "roe": 0.1413,
-     "years": 3
     }
    }
   },
@@ -2258,59 +2217,50 @@
   },
   {
    "rule": "6.1 valuation",
-   "ticker": "PLTR",
+   "ticker": "PRU.L",
    "where": "watchlist",
-   "pe": 117.07894736842105,
-   "pctile": 0.03049,
+   "pe": 8.498113207547169,
+   "pctile": 0.01408,
    "window": "5y",
-   "weeks": 164,
-   "floor": 100.343,
-   "floorDate": "2026-11-20",
-   "p5": 138.112,
-   "median": 255.941,
-   "vsFloor": 0.1667873929264727,
+   "weeks": 142,
+   "floor": 7.35167,
+   "floorDate": "2026-10-23",
+   "p5": 7.70055,
+   "median": 12.9934,
+   "vsFloor": 0.1559432356930015,
    "cheapOn": "earnings",
    "cash": {
-    "pocf": 215.057,
-    "pctile": 0.7024,
-    "median": 173.162,
-    "weeks": 252,
+    "pocf": 12.2077,
+    "pctile": 0.2769,
+    "median": 24.5786,
+    "weeks": 195,
     "window": "5y"
    },
    "ceiling": {
-    "price": 212.715,
+    "price": 978.799,
     "on": "earnings",
-    "multiple": 148.752,
-    "earnings": 212.715,
-    "cash": 53.3217
+    "multiple": 8.16963,
+    "earnings": 978.799,
+    "cash": 662.294
    },
-   "denominatorDrift": {
-    "why": "P/E is in the cheapest decile but P/OCF is at the 70th percentile",
-    "pePctile": 0.03049,
-    "pocfPctile": 0.7024
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 10.444384925673036,
+    "recurringVsFloor": 0.00716337602077477,
+    "epsBasis": "research",
+    "floorBasis": "vendor recurring"
    },
    "forward": {
-    "lens": "pe_growth",
+    "lens": "pb_roe",
     "r": 0.09839,
-    "limit": null,
-    "vsLimit": null,
-    "cash": {
-     "on": "free cash flow less stock pay",
-     "base": 0.5492,
-     "assumes": null,
-     "evidence": null,
-     "why": "no free cash flow less stock pay per share at least three filed years apart",
-     "limit": null
-    },
-    "earnings": {
-     "on": "trailing vendor recurring EPS",
-     "base": 1.43,
-     "assumes": 0.6631,
-     "evidence": null,
-     "why": "no EPS per share at least three filed years apart",
-     "limit": null
-    },
-    "limitWhy": "no free cash flow less stock pay per share at least three filed years apart; no EPS per share at least three filed years apart"
+    "limit": 985.8,
+    "vsLimit": -0.0862,
+    "assumes": 0.1317,
+    "assumesIs": "return on equity",
+    "evidence": {
+     "roe": 0.1413,
+     "years": 3
+    }
    }
   },
   {
@@ -2425,19 +2375,19 @@
    "rule": "6.1 valuation",
    "ticker": "034230.KS",
    "where": "watchlist",
-   "pe": 10.349887133182845,
+   "pe": 10.383747178329571,
    "pctile": 0,
    "window": "5y",
    "weeks": 195,
-   "floor": 8.63465,
+   "floor": 8.6629,
    "floorDate": "2026-12-18",
    "p5": 9.08663,
    "median": 19.7326,
-   "vsFloor": 0.19864582040764178,
+   "vsFloor": 0.19864562425164434,
    "cheapOn": "earnings",
    "cash": {
-    "pocf": 3.63941,
-    "pctile": 0.1692,
+    "pocf": 3.65131,
+    "pctile": 0.1744,
     "median": 6.23502,
     "weeks": 195,
     "window": "5y"
@@ -2451,8 +2401,8 @@
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 10.316933496844165,
-    "recurringVsFloor": 0.19864548780830882,
+    "recurringPe": 10.350685732929806,
+    "recurringVsFloor": 0.19864530010813808,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    },
@@ -2460,8 +2410,8 @@
     "lens": "epv_midcycle",
     "r": 0.1,
     "limit": 7180,
-    "vsLimit": 0.2772,
-    "assumes": 0.217,
+    "vsLimit": 0.2813,
+    "assumes": 0.2196,
     "assumesIs": "share of the price paying for growth",
     "evidence": {
      "rev": 0.3342,
@@ -2470,7 +2420,64 @@
    },
    "valueTrap": {
     "why": "28% above its forward limit (epv_midcycle): the price assumes more than the filings show",
-    "vsLimit": 0.2772
+    "vsLimit": 0.2813
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "PLTR",
+   "where": "watchlist",
+   "pe": 121.06122448979593,
+   "pctile": 0.03049,
+   "window": "5y",
+   "weeks": 164,
+   "floor": 100.343,
+   "floorDate": "2026-11-20",
+   "p5": 138.112,
+   "median": 255.941,
+   "vsFloor": 0.20647403894438,
+   "cheapOn": "earnings",
+   "cash": {
+    "pocf": 215.057,
+    "pctile": 0.7024,
+    "median": 173.162,
+    "weeks": 252,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 212.715,
+    "on": "earnings",
+    "multiple": 148.752,
+    "earnings": 212.715,
+    "cash": 53.3217
+   },
+   "denominatorDrift": {
+    "why": "P/E is in the cheapest decile but P/OCF is at the 70th percentile",
+    "pePctile": 0.03049,
+    "pocfPctile": 0.7024
+   },
+   "forward": {
+    "lens": "pe_growth",
+    "r": 0.09839,
+    "limit": null,
+    "vsLimit": null,
+    "cash": {
+     "on": "free cash flow less stock pay",
+     "base": 0.5492,
+     "assumes": null,
+     "evidence": null,
+     "why": "no free cash flow less stock pay per share at least three filed years apart",
+     "limit": null
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 1.43,
+     "assumes": 0.6631,
+     "evidence": null,
+     "why": "no EPS per share at least three filed years apart",
+     "limit": null
+    },
+    "limitWhy": "no free cash flow less stock pay per share at least three filed years apart; no EPS per share at least three filed years apart"
    }
   },
   {
@@ -2596,30 +2603,30 @@
    "pctile": 0.09829,
    "window": "5y",
    "weeks": 234,
-   "floor": 19.2711,
+   "floor": 19.265,
    "floorDate": "2026-10-02",
-   "p5": 22.0711,
-   "median": 34.3595,
-   "vsFloor": 0.25656473244312017,
+   "p5": 22.0642,
+   "median": 34.3488,
+   "vsFloor": 0.25696260656032255,
    "cheapOn": "earnings",
    "cash": {
-    "pocf": 16.5635,
+    "pocf": 16.5583,
     "pctile": 0.2418,
-    "median": 21.8392,
+    "median": 21.8324,
     "weeks": 182,
     "window": "5y"
    },
    "ceiling": {
     "price": 3173,
     "on": "earnings",
-    "multiple": 24.8869,
+    "multiple": 24.8791,
     "earnings": 3173,
     "cash": 2868.26
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
     "recurringPe": 24.227871287509718,
-    "recurringVsFloor": 0.2565671535454448,
+    "recurringVsFloor": 0.2569583028539413,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    },
@@ -2631,10 +2638,10 @@
     "vsLimit": 0.3123,
     "cash": {
      "on": "free cash flow less stock pay",
-     "base": 116.7,
-     "assumes": 0.1911,
+     "base": 116.8,
+     "assumes": 0.191,
      "evidence": 0.0853,
-     "limit": 2155
+     "limit": 2156
     },
     "earnings": {
      "on": "trailing vendor recurring EPS",
@@ -2814,6 +2821,51 @@
   },
   {
    "rule": "6.1 valuation",
+   "ticker": "BKG.L",
+   "where": "watchlist",
+   "pe": 10.204225352112676,
+   "pctile": 0.113,
+   "window": "5y",
+   "weeks": 177,
+   "floor": 7.97259,
+   "floorDate": "2026-04-03",
+   "p5": 8.58664,
+   "median": 9.95675,
+   "vsFloor": 0.2799134725494068,
+   "cheapOn": "cash",
+   "cash": {
+    "pocf": 10.7029,
+    "pctile": 0,
+    "median": 15.9812,
+    "weeks": 177,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 3456,
+    "on": "cash",
+    "multiple": 12.7637,
+    "earnings": 2881.99,
+    "cash": 3456
+   },
+   "oneOff": {
+    "why": "trailing EPS is 85.8x the last filed year (2026)",
+    "epsJump": 85.77469042585322
+   },
+   "forward": {
+    "lens": "pb_roe",
+    "r": 0.1,
+    "limit": 3902,
+    "vsLimit": -0.2574,
+    "assumes": 0.08357,
+    "assumesIs": "return on equity",
+    "evidence": {
+     "roe": 0.1021,
+     "years": 3
+    }
+   }
+  },
+  {
+   "rule": "6.1 valuation",
    "ticker": "KWS.DE",
    "where": "watchlist",
    "pe": 15.49367088607595,
@@ -2875,60 +2927,9 @@
   },
   {
    "rule": "6.1 valuation",
-   "ticker": "WRT1V.HE",
-   "where": "watchlist",
-   "pe": 22.89189189189189,
-   "pctile": 0.1268,
-   "window": "5y",
-   "weeks": 142,
-   "floor": 17.4,
-   "floorDate": "2025-04-11",
-   "p5": 20.6992,
-   "median": 34.381,
-   "vsFloor": 0.3156259707983846,
-   "cheapOn": "cash",
-   "cash": {
-    "pocf": 9.39067,
-    "pctile": 0.09155,
-    "median": 12.8018,
-    "weeks": 142,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 25.5971,
-    "on": "cash",
-    "multiple": 9.45981,
-    "earnings": 24.511,
-    "cash": 25.5971
-   },
-   "oneOff": {
-    "why": "recurring earnings put it above its floor",
-    "recurringPe": 23.404255319148934,
-    "recurringVsFloor": 0.30954875330958664,
-    "epsBasis": "vendor",
-    "floorBasis": "vendor recurring"
-   },
-   "forward": {
-    "lens": "epv_midcycle",
-    "r": 0.1,
-    "limit": 5.6,
-    "vsLimit": 3.537,
-    "assumes": 0.7796,
-    "assumesIs": "share of the price paying for growth",
-    "evidence": {
-     "rev": null
-    }
-   },
-   "valueTrap": {
-    "why": "354% above its forward limit (epv_midcycle): the price assumes more than the filings show",
-    "vsLimit": 3.537
-   }
-  },
-  {
-   "rule": "6.1 valuation",
    "ticker": "GBF.DE",
    "where": "watchlist",
-   "pe": 11.263157894736842,
+   "pe": 11.310782241014799,
    "pctile": 0.241,
    "window": "5y",
    "weeks": 195,
@@ -2936,7 +2937,7 @@
    "floorDate": "2024-04-19",
    "p5": 9.24307,
    "median": 18.766,
-   "vsFloor": 0.32022054099059627,
+   "vsFloor": 0.32580286885947807,
    "cheapOn": "cash",
    "cash": {
     "pocf": 5.18479,
@@ -2984,30 +2985,30 @@
    "pctile": 0.04065,
    "window": "5y",
    "weeks": 123,
-   "floor": 11.8938,
+   "floor": 11.8927,
    "floorDate": "2026-06-26",
-   "p5": 13.5278,
-   "median": 36.4995,
-   "vsFloor": 0.34639867002987934,
+   "p5": 13.5266,
+   "median": 36.4962,
+   "vsFloor": 0.3465232034442456,
    "cheapOn": "earnings",
    "cash": {
-    "pocf": 16.3635,
+    "pocf": 16.362,
     "pctile": 0.1707,
-    "median": 20.5772,
+    "median": 20.5754,
     "weeks": 123,
     "window": "5y"
    },
    "ceiling": {
     "price": 16.7099,
     "on": "earnings",
-    "multiple": 14.3706,
+    "multiple": 14.3693,
     "earnings": 16.7099,
     "cash": 14.4173
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
     "recurringPe": 21.865797267616333,
-    "recurringVsFloor": 0.34639950663269725,
+    "recurringVsFloor": 0.346515584132838,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    },
@@ -3089,19 +3090,19 @@
    "rule": "6.1 valuation",
    "ticker": "2681.T",
    "where": "watchlist",
-   "pe": 7.354135251130959,
-   "pctile": 0.3022,
+   "pe": 7.346402196187604,
+   "pctile": 0.2967,
    "window": "5y",
    "weeks": 182,
    "floor": 5.19209,
    "floorDate": "2024-11-08",
    "p5": 5.6744,
    "median": 13.3224,
-   "vsFloor": 0.41641135864959167,
+   "vsFloor": 0.4149219671052704,
    "cheapOn": "cash",
    "cash": {
-    "pocf": 3.89034,
-    "pctile": 0.01648,
+    "pocf": 3.88625,
+    "pctile": 0.01099,
     "median": 8.31285,
     "weeks": 182,
     "window": "5y"
@@ -3115,8 +3116,8 @@
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 5.942264433891528,
-    "recurringVsFloor": 0.24037239446585756,
+    "recurringPe": 5.936015996001,
+    "recurringVsFloor": 0.2390681122424443,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    },
@@ -3124,8 +3125,8 @@
     "lens": "epv_midcycle",
     "r": 0.1,
     "limit": 1856,
-    "vsLimit": 0.02483,
-    "assumes": 0.02422,
+    "vsLimit": 0.02375,
+    "assumes": 0.0232,
     "assumesIs": "share of the price paying for growth",
     "evidence": {
      "rev": 0.1035,
@@ -3134,7 +3135,58 @@
    },
    "valueTrap": {
     "why": "2% above its forward limit (epv_midcycle): the price assumes more than the filings show",
-    "vsLimit": 0.02483
+    "vsLimit": 0.02375
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "WRT1V.HE",
+   "where": "watchlist",
+   "pe": 24.66990291262136,
+   "pctile": 0.1268,
+   "window": "5y",
+   "weeks": 142,
+   "floor": 17.4,
+   "floorDate": "2025-04-11",
+   "p5": 20.6992,
+   "median": 34.381,
+   "vsFloor": 0.4178105122196185,
+   "cheapOn": "cash",
+   "cash": {
+    "pocf": 9.39067,
+    "pctile": 0.09155,
+    "median": 12.8018,
+    "weeks": 142,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 25.5971,
+    "on": "cash",
+    "multiple": 9.45981,
+    "earnings": 24.511,
+    "cash": 25.5971
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 23.404255319148934,
+    "recurringVsFloor": 0.30954875330958664,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "lens": "epv_midcycle",
+    "r": 0.1,
+    "limit": 5.6,
+    "vsLimit": 3.537,
+    "assumes": 0.7796,
+    "assumesIs": "share of the price paying for growth",
+    "evidence": {
+     "rev": null
+    }
+   },
+   "valueTrap": {
+    "why": "354% above its forward limit (epv_midcycle): the price assumes more than the filings show",
+    "vsLimit": 3.537
    }
   },
   {
@@ -3199,12 +3251,12 @@
    "weeks": 90,
    "floor": 1.91571,
    "floorDate": "2026-12-04",
-   "p5": 2.05094,
+   "p5": 2.05469,
    "median": 5.14776,
    "vsFloor": 0.8591769295020846,
    "cheapOn": "both",
    "cash": {
-    "pocf": 0.839317,
+    "pocf": 0.840854,
     "pctile": 0.02817,
     "median": 1.88021,
     "weeks": 142,
@@ -3241,34 +3293,34 @@
    "rule": "6.1 valuation",
    "ticker": "1378.HK",
    "where": "watchlist",
-   "pe": 5.7382550335570475,
+   "pe": 5.755033557046979,
    "pctile": 0.3644,
    "window": "5y",
    "weeks": 247,
-   "floor": 2.91145,
+   "floor": 2.91119,
    "floorDate": "2022-10-28",
-   "p5": 3.64682,
-   "median": 7.04496,
-   "vsFloor": 0.9709268692771806,
+   "p5": 3.64649,
+   "median": 7.04433,
+   "vsFloor": 0.976866352607346,
    "cheapOn": "cash",
    "cash": {
-    "pocf": 3.57164,
+    "pocf": 3.5734,
     "pctile": 0.08718,
-    "median": 5.52947,
+    "median": 5.52897,
     "weeks": 195,
     "window": "5y"
    },
    "ceiling": {
     "price": 17.29,
     "on": "cash",
-    "multiple": 3.605,
+    "multiple": 3.60467,
     "earnings": 11.1974,
     "cash": 17.29
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 4.956004590825306,
-    "recurringVsFloor": 0.19480241921356867,
+    "recurringPe": 4.970495832318946,
+    "recurringVsFloor": 0.19840289138753642,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    },
@@ -3276,8 +3328,8 @@
     "lens": "epv_midcycle",
     "r": 0.1,
     "limit": 18.18,
-    "vsLimit": -0.05933,
-    "assumes": -0.06308,
+    "vsLimit": -0.05667,
+    "assumes": -0.06007,
     "assumesIs": "share of the price paying for growth",
     "evidence": {
      "rev": 0.06482,
@@ -3391,18 +3443,18 @@
    "rule": "6.1 valuation",
    "ticker": "7011.T",
    "where": "watchlist",
-   "pe": 25.596492707191636,
-   "pctile": 0.7033,
+   "pe": 25.714526599780793,
+   "pctile": 0.7088,
    "window": "5y",
    "weeks": 182,
    "floor": 12.0632,
    "floorDate": "2023-07-14",
    "p5": 14.692,
    "median": 26.9391,
-   "vsFloor": 1.121865898533692,
+   "vsFloor": 1.1316505238892494,
    "cheapOn": "cash",
    "cash": {
-    "pocf": 14.2267,
+    "pocf": 14.2782,
     "pctile": 0.07143,
     "median": 19.4547,
     "weeks": 182,
@@ -3417,8 +3469,8 @@
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 27.421263220643624,
-    "recurringVsFloor": 1.2731334323101353,
+    "recurringPe": 27.547711733518792,
+    "recurringVsFloor": 1.28361560228785,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    },
@@ -3426,8 +3478,8 @@
     "lens": "epv_midcycle",
     "r": 0.1,
     "limit": 756.4,
-    "vsLimit": 3.014,
-    "assumes": 0.7509,
+    "vsLimit": 3.032,
+    "assumes": 0.752,
     "assumesIs": "share of the price paying for growth",
     "evidence": {
      "rev": 0.1197,
@@ -3435,8 +3487,8 @@
     }
    },
    "valueTrap": {
-    "why": "301% above its forward limit (epv_midcycle): the price assumes more than the filings show",
-    "vsLimit": 3.014
+    "why": "303% above its forward limit (epv_midcycle): the price assumes more than the filings show",
+    "vsLimit": 3.032
    }
   },
   {
@@ -3491,58 +3543,58 @@
    "rule": "6.1 valuation",
    "ticker": "9961.HK",
    "where": "HELD",
-   "pe": 21.38716897393877,
-   "pctile": 0.07692,
+   "pe": 21.436131549751973,
+   "pctile": 0.08205,
    "window": "5y",
    "weeks": 195,
-   "floor": 5.43252,
+   "floor": 5.43204,
    "floorDate": "2026-10-02",
-   "p5": 5.66247,
-   "median": 22.3253,
-   "vsFloor": 2.9368780922921167,
+   "p5": 5.66196,
+   "median": 22.3233,
+   "vsFloor": 2.946239635524034,
    "cheapOn": "earnings",
    "cash": {
-    "pocf": 13.9598,
-    "pctile": 0.3487,
-    "median": 14.9034,
+    "pocf": 13.9835,
+    "pctile": 0.3538,
+    "median": 14.9021,
     "weeks": 195,
     "window": "5y"
    },
    "ceiling": {
     "price": 348.799,
     "on": "earnings",
-    "multiple": 6.26608,
+    "multiple": 6.26552,
     "earnings": 348.799,
     "cash": 260.735
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 43.8015687073444,
-    "recurringVsFloor": 2.9368657835110916,
+    "recurringPe": 43.901859365185906,
+    "recurringVsFloor": 2.946234549679632,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    },
    "forward": {
     "lens": "reverse_dcf",
     "r": 0.1,
-    "limit": 610.4,
+    "limit": 610.5,
     "limitOn": "cash",
-    "vsLimit": -0.4505,
+    "vsLimit": -0.4493,
     "cash": {
      "on": "free cash flow less stock pay",
      "base": 18.91,
-     "assumes": 0.08082,
+     "assumes": 0.08145,
      "evidence": 0.4298,
      "credited": 0.25,
-     "limit": 610.4
+     "limit": 610.5
     },
     "earnings": {
      "on": "trailing vendor recurring EPS",
-     "base": 7.657,
-     "assumes": 0.3403,
+     "base": 7.658,
+     "assumes": 0.341,
      "evidence": 0.4298,
      "credited": 0.25,
-     "limit": 247.1
+     "limit": 247.2
     }
    }
   },
@@ -4129,7 +4181,9 @@
   "015760.KS": "2027-02-25",
   "ADYEN.AS": "2027-02-11",
   "SSE.L": "2027-05-26",
-  "2618.HK": "2027-03-04"
+  "2618.HK": "2027-03-04",
+  "STAN.L": "2027-02-19",
+  "SE": "2027-03-02"
  },
  "shadow": [
   {
@@ -7619,11 +7673,11 @@
    },
    {
     "name": "GOOG",
-    "weight": 0.0892
+    "weight": 0.0891
    },
    {
     "name": "MSFT",
-    "weight": 0.082
+    "weight": 0.0819
    },
    {
     "name": "VOO",
@@ -7639,7 +7693,7 @@
    },
    {
     "name": "1113.HK",
-    "weight": 0.0394
+    "weight": 0.0393
    },
    {
     "name": "META",
@@ -7651,7 +7705,7 @@
    },
    {
     "name": "000660.KS",
-    "weight": 0.0273
+    "weight": 0.0275
    },
    {
     "name": "DIS",
@@ -7671,7 +7725,7 @@
    },
    {
     "name": "5332.T",
-    "weight": 0.0201
+    "weight": 0.02
    },
    {
     "name": "BLK",
@@ -7719,23 +7773,23 @@
    },
    {
     "name": "2638.HK",
-    "weight": 0.01
+    "weight": 0.0099
    },
    {
     "name": "QCOM",
     "weight": 0.0091
    },
    {
+    "name": "2800.HK",
+    "weight": 0.0089
+   },
+   {
     "name": "NTDOY",
     "weight": 0.0089
    },
    {
-    "name": "2800.HK",
-    "weight": 0.0088
-   },
-   {
     "name": "8001.T",
-    "weight": 0.0084
+    "weight": 0.0085
    },
    {
     "name": "RMS.PA",
@@ -7759,7 +7813,7 @@
    },
    {
     "name": "3067.HK",
-    "weight": 0.0059
+    "weight": 0.006
    },
    {
     "name": "SPOL.L",
@@ -7782,11 +7836,11 @@
    },
    {
     "name": "Google",
-    "weight": 0.0892
+    "weight": 0.0891
    },
    {
     "name": "Microsoft",
-    "weight": 0.082
+    "weight": 0.0819
    },
    {
     "name": "S&P 500",
@@ -7802,7 +7856,7 @@
    },
    {
     "name": "CKA",
-    "weight": 0.0394
+    "weight": 0.0393
    },
    {
     "name": "Meta",
@@ -7814,7 +7868,7 @@
    },
    {
     "name": "SK Hynix",
-    "weight": 0.0273
+    "weight": 0.0275
    },
    {
     "name": "Disney",
@@ -7830,7 +7884,7 @@
    },
    {
     "name": "Toto",
-    "weight": 0.0201
+    "weight": 0.02
    },
    {
     "name": "Blackrock",
@@ -7882,7 +7936,7 @@
    },
    {
     "name": "HKELECTRIC-SS UNT",
-    "weight": 0.01
+    "weight": 0.0099
    },
    {
     "name": "Nintendo",
@@ -7894,11 +7948,11 @@
    },
    {
     "name": "HSI",
-    "weight": 0.0088
+    "weight": 0.0089
    },
    {
     "name": "ITOCHU Corporation",
-    "weight": 0.0084
+    "weight": 0.0085
    },
    {
     "name": "Hermes",
@@ -7914,7 +7968,7 @@
    },
    {
     "name": "iShs Hang Seng TECH ETF",
-    "weight": 0.0059
+    "weight": 0.006
    },
    {
     "name": "iShs MSCI Poland ETF A",
@@ -7933,7 +7987,7 @@
   "byGeography": [
    {
     "name": "US",
-    "weight": 0.6244
+    "weight": 0.6243
    },
    {
     "name": "Old Hongkong",
@@ -7941,19 +7995,19 @@
    },
    {
     "name": "Japan",
-    "weight": 0.0863
+    "weight": 0.0862
    },
    {
     "name": "Europe",
-    "weight": 0.0831
+    "weight": 0.083
    },
    {
     "name": "China",
-    "weight": 0.0681
+    "weight": 0.0682
    },
    {
     "name": "Korea",
-    "weight": 0.0273
+    "weight": 0.0275
    },
    {
     "name": "Alternative",
@@ -7968,7 +8022,7 @@
   "bySector": [
    {
     "name": "Technology",
-    "weight": 0.3668
+    "weight": 0.367
    },
    {
     "name": "Communication Services",
@@ -7976,7 +8030,7 @@
    },
    {
     "name": "Consumer Cyclical",
-    "weight": 0.1453
+    "weight": 0.1454
    },
    {
     "name": "Financial Services",
@@ -7992,7 +8046,7 @@
    },
    {
     "name": "Consumer Defensive",
-    "weight": 0.0358
+    "weight": 0.0357
    },
    {
     "name": "Unclassified",
@@ -8081,7 +8135,7 @@
   "says": "0 of 43 country markets are within 5% of their own all-time high and 14 still need 50% or more to regain theirs; the median market must rise 32%"
  },
  "forward": {
-  "updated": "2026-12-16T06:22:57.150Z",
+  "updated": "2026-12-16T06:54:14.509Z",
   "usdRate": {
    "r": 0.09839,
    "basis": "US 10-year 4.839% on 2026-12-15 + 5",
@@ -8131,10 +8185,10 @@
    ],
    "price": 10490,
    "currency": "GBp",
-   "limit": 5004,
+   "limit": 5040,
    "limitOn": "earnings",
    "lens": "reverse_dcf",
-   "vsLimit": 1.096,
+   "vsLimit": 1.081,
    "hit": false
   },
   {
@@ -8158,6 +8212,15 @@
    "lens": "pe_growth",
    "vsLimit": 5.406,
    "hit": false
+  },
+  {
+   "ticker": "SE",
+   "theses": [
+    "T1"
+   ],
+   "price": 73.23,
+   "currency": "USD",
+   "why": "no free cash flow less stock pay per share at least three filed years apart; no EPS per share at least three filed years apart"
   }
  ],
  "lenses": {
@@ -8208,7 +8271,7 @@
    "cooling": -0.0872,
    "says": "1% over a year but -9% over three months — cooling",
    "mixed": true,
-   "inGBP": 0.0591
+   "inGBP": 0.059399999999999994
   },
   {
    "sym": "^N225",
@@ -8217,14 +8280,14 @@
    "cooling": -0.0952,
    "says": "17% over a year but -10% over three months — cooling",
    "mixed": true,
-   "inGBP": 0.1709
+   "inGBP": 0.17079999999999998
   },
   {
    "sym": "^FTSE",
    "name": "FTSE 100",
    "group": "Equity",
    "mixed": true,
-   "inGBP": 0.1404
+   "inGBP": 0.1407
   },
   {
    "sym": "^STOXX50E",
@@ -8249,23 +8312,23 @@
    "sym": "GC=F",
    "name": "Gold",
    "group": "Commodity",
-   "real": -0.23120000000000002,
+   "real": -0.2324,
    "says": "-23% net of the dollar — a real move, not currency"
   },
   {
    "sym": "CL=F",
    "name": "Crude (WTI)",
    "group": "Commodity",
-   "real": 0.2881,
+   "real": 0.28859999999999997,
    "says": "37% over a year but -25% over three months — cooling",
-   "cooling": -0.2502,
+   "cooling": -0.2498,
    "mixed": true
   },
   {
    "sym": "BTC-USD",
    "name": "Bitcoin",
    "group": "Commodity",
-   "real": -0.5605,
+   "real": -0.5635,
    "says": "-56% net of the dollar — a real move, not currency"
   }
  ],
