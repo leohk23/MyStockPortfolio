@@ -1,5 +1,13 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Deep dive additions, 16 December 2026, 07:06 UTC
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2026-12-16 | Sea credit cohorts and funding | Compare [Sea’s quarterly disclosure](https://www.sec.gov/Archives/edgar/data/1703399/000119312526455420/d17880dex991.htm) of arrears, provisions, lending cash and deposits each quarter. Seek charge-offs by origination period and the split between on-book and channel loans. Group OCF excludes new lending. |
+| 2026-12-16 | HKXCY dealing eligibility and actual depositary charges | Check the broker instrument and depositary fee notice before entry and when charges change. The [HKEX lot](https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2026/EQD_23_26_e.pdf#page=6) is too large. [IBKR’s US minimum](https://www.interactivebrokers.co.uk/support/faq/content/much-charge-us-stocks-28238472) alone cannot establish the OTC receipt’s first-year cost. |
+| 2026-12-16 | Non-comparable histories | Check [Adyen’s](https://investors.adyen.com/) comparable net revenue and settlement cash annually before using 2022 as a base. Seek [Nielsen’s](https://www.nielsen.com/news-center/2026/media-distributor-gauge-sep-oct-2026/) September and October 2025 Netflix shares recalculated on the new method by 31 December. The new 2026 release resets the trend. |
+
 ## Deep dive additions, 15 December 2026, 01:19 UTC
 
 | Date | Data wanted | Source, workaround and cadence |

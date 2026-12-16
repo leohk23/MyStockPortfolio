@@ -2,6 +2,34 @@
   "_README": "Source-backed earnings research. `normalizedEps` stores direct company-reported adjusted EPS by period, which is preferred when twelve contiguous months exist: quarters, half-years (\"months\": 6) or a mix, with \"derived\" naming the subtraction for a quarter the issuer never states alone; \"ccy\" is the issuer currency and is converted to the quote's (D70). Under `adjustments`, a directly stated `amountPerShare` may drive arithmetic. An absolute `amount` may do so only with `basis: after-tax attributable`; gross or pre-tax amounts stay as evidence with `arithmetic:false`.",
   "updated": "2026-11-29",
   "normalizedEps": {
+    "MDT": {
+      "basis": "company-adjusted non-GAAP diluted EPS",
+      "ccy": "USD",
+      "note": "Fiscal dates as published. The local annual and quarterly series use month ends. The October quarter removes the MiniMed separation and also adds back acquired intangible amortisation. Do not deduct the separate transaction gain again.",
+      "annual": [
+        { "end": "2026-04-24", "eps": 5.53, "source": "https://www.sec.gov/Archives/edgar/data/1613103/000162828026040034/exhibit991-fy26q4earningsr.htm" }
+      ],
+      "quarters": [
+        { "end": "2026-01-23", "eps": 1.36, "source": "https://www.sec.gov/Archives/edgar/data/1613103/000162828026008300/exhibit991-fy26q3earningsr.htm" },
+        { "end": "2026-04-24", "eps": 1.55, "source": "https://www.sec.gov/Archives/edgar/data/1613103/000162828026040034/exhibit991-fy26q4earningsr.htm" },
+        { "end": "2026-07-31", "eps": 1.45, "source": "https://www.sec.gov/Archives/edgar/data/1613103/000162828026059697/exhibit991-fy27q1earningsr.htm" },
+        { "end": "2026-10-30", "eps": 1.34, "source": "https://www.sec.gov/Archives/edgar/data/1613103/000162828026075604/exhibit991-fy27q2earningsr.htm" }
+      ]
+    },
+    "QCOM": {
+      "basis": "company-adjusted non-GAAP diluted EPS",
+      "ccy": "USD",
+      "note": "Issuer fiscal dates. The annual EPS differs from the sum of the rounded quarterly releases. The company also excludes stock pay. The tax reversal is already removed on this basis.",
+      "annual": [
+        { "end": "2026-09-27", "eps": 10.54, "source": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000127/qcom092726erex991.htm" }
+      ],
+      "quarters": [
+        { "end": "2025-12-28", "eps": 3.50, "source": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000016/qcom122825erex991.htm" },
+        { "end": "2026-03-29", "eps": 2.65, "source": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000060/qcom032926erex991.htm" },
+        { "end": "2026-06-28", "eps": 2.21, "source": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000085/qcom062826erex991.htm" },
+        { "end": "2026-09-27", "eps": 2.17, "source": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000127/qcom092726erex991.htm" }
+      ]
+    },
     "NEM.DE": {
       "basis": "company-adjusted EPS before PPA amortisation, attributable to the parent",
       "ccy": "EUR",
@@ -26,9 +54,13 @@
       "basis": "company-adjusted income from operations per diluted share",
       "ccy": "USD",
       "note": "Added 13 December 2026 from the Q3 release. Consolidated after-tax measure excludes investment results, acquired-intangible amortisation and special items; not owner earnings. These three observations do not establish twelve contiguous months, a research TTM or an adjusted historical percentile. No guidance is stored as actual earnings.",
-      "annual": [],
+      "annual": [
+        { "end": "2025-12-31", "eps": 29.84, "source": "https://www.sec.gov/Archives/edgar/data/1739940/000114036126003768/ef20064751_ex99-1.htm" }
+      ],
       "quarters": [
         { "end": "2025-09-30", "eps": 7.83, "source": "https://www.sec.gov/Archives/edgar/data/1739940/000114036126042030/ef20084818_ex99-1.htm" },
+        { "end": "2025-12-31", "eps": 8.08, "source": "https://www.sec.gov/Archives/edgar/data/1739940/000114036126003768/ef20064751_ex99-1.htm" },
+        { "end": "2026-03-31", "eps": 7.79, "source": "https://www.sec.gov/Archives/edgar/data/1739940/000114036126017971/ef20071317_ex99-1.htm" },
         { "end": "2026-06-30", "eps": 7.78, "source": "https://www.sec.gov/Archives/edgar/data/1739940/000114036126042030/ef20084818_ex99-1.htm" },
         { "end": "2026-09-30", "eps": 7.98, "source": "https://www.sec.gov/Archives/edgar/data/1739940/000114036126042030/ef20084818_ex99-1.htm" }
       ]
@@ -996,6 +1028,77 @@
     }
   },
   "adjustments": {
+    "1276.HK": [
+      {
+        "fy": "2026-12-31",
+        "amount": 680241913.62,
+        "ccy": "CNY",
+        "basis": "after-tax attributable",
+        "arithmetic": false,
+        "what": "Nine-month non-recurring profit after tax and minority interests, Q3 report section II. Includes the Q3 net loss of CNY55,608,485.78. The local Q4 2025 to Q3 2026 series is in CNY while the listing is in HKD. Keep as evidence pending a common share and currency bridge.",
+        "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102700272.pdf",
+        "found": "2026-12-16"
+      }
+    ],
+    "SE": [
+      {
+        "fy": "2026-12-31",
+        "amount": 65200000,
+        "ccy": "USD",
+        "arithmetic": false,
+        "what": "Q3 investment gain in non-operating income, rounded as disclosed. No separate after-tax amount attributable to ordinary shareholders. Do not annualise.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1703399/000119312526455420/d17880dex991.htm",
+        "found": "2026-12-16"
+      }
+    ],
+    "MDT": [
+      {
+        "fy": "2027-04-30",
+        "amount": 1983000000,
+        "ccy": "USD",
+        "arithmetic": false,
+        "what": "Q2 FY2027 MiniMed separation gain before tax. Included in the net acquisition and divestiture adjustment below, never additive.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1613103/000162828026075604/exhibit991-fy27q2earningsr.htm",
+        "found": "2026-12-16"
+      },
+      {
+        "fy": "2027-04-30",
+        "amountPerShare": 1.48,
+        "ccy": "USD",
+        "what": "Q2 FY2027 net acquisition and divestiture benefit per diluted share in the GAAP reconciliation, including MiniMed and offsetting costs. Remove once from reported earnings only.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1613103/000162828026075604/exhibit991-fy27q2earningsr.htm",
+        "found": "2026-12-16"
+      },
+      {
+        "fy": "2027-04-30",
+        "amountPerShare": 0.03,
+        "ccy": "USD",
+        "what": "Q2 FY2027 net gain on minority investments per diluted share, separately reconciled from the MiniMed transaction.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1613103/000162828026075604/exhibit991-fy27q2earningsr.htm",
+        "found": "2026-12-16"
+      }
+    ],
+    "GOOG": [
+      {
+        "fy": "2026-12-31",
+        "amount": 127282000000,
+        "ccy": "USD",
+        "arithmetic": false,
+        "what": "Nine-month net gain on equity securities through September, including the Q3 loss. Pre-tax, outside operating profit. Includes earlier quarters and must not be added to their gains.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+        "found": "2026-12-16"
+      }
+    ],
+    "QCOM": [
+      {
+        "fy": "2026-09-30",
+        "amountPerShare": 5.32,
+        "ccy": "USD",
+        "what": "FY2026 release of the tax valuation allowance established in Q4 FY2025. Issuer year ended 27 September, keyed to the local September month end. Remove from reported earnings only.",
+        "source": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000127/qcom092726erex991.htm",
+        "found": "2026-12-16"
+      }
+    ],
     "NEM.DE": [
       {
         "fy": "2026-12-31",
@@ -1029,6 +1132,15 @@
         "source": "https://www.sec.gov/Archives/edgar/data/1739940/000114036126042030/ef20084818_ex99-1.htm",
         "found": "2026-12-13",
         "note": "Evidence only: current fiscal year is not filed annually and the full trailing bridge has not been reconciled. Do not deduct again from company-adjusted income per share, which already removes the gain."
+      },
+      {
+        "fy": "2025-12-31",
+        "amount": 404000000,
+        "ccy": "USD",
+        "basis": "after-tax attributable",
+        "what": "Full-year after-tax gain on sale of businesses in the reconciliation from shareholders' net income. Includes the USD356m nine-month evidence above and USD48m in Q4. Apply only once to the filed year.",
+        "source": "https://www.sec.gov/Archives/edgar/data/1739940/000114036126003768/ef20064751_ex99-1.htm",
+        "found": "2026-12-16"
       }
     ],
     "WLY": [
@@ -1040,6 +1152,14 @@
         "what": "H1 FY2027 net gain on sale of businesses and assets, direct diluted-EPS contribution in the issuer reconciliation. Evidence only: the current local earnings quarters stop at July 2026, so the full H1 income is not yet reconciled to that store. Do not subtract from company-adjusted EPS. FY2027 is the current unfiled April year-end.",
         "source": "https://www.sec.gov/Archives/edgar/data/107140/000162828026077832/ex991earningsrelease.htm",
         "found": "2026-12-12"
+      },
+      {
+        "fy": "2026-04-30",
+        "amountPerShare": 1.16,
+        "ccy": "USD",
+        "what": "FY2026 income tax adjustments in Wiley's diluted EPS bridge, chiefly the valuation allowance. This annual figure includes the Q4 benefit of USD1.13 per diluted share. Do not subtract both or apply the annual amount to the current trailing window.",
+        "source": "https://www.sec.gov/Archives/edgar/data/107140/000162828026043447/ex991fy26q4.htm",
+        "found": "2026-12-16"
       }
     ],
     "MRVL": [
