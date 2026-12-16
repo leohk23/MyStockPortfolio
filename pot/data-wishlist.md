@@ -1,5 +1,15 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 16 December 2026, 11:18 UTC
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2026-12-16 | UK CPI by component, and Bank Rate. | Sweep 2026-12-16-1118. Read the [ONS November bulletin](https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/november2026). `prices.json` carries US CPI and the Fed futures path, but nothing for the UK, where the pot is funded. Wanted monthly, and on BoE meeting days. |
+| 2026-12-16 | ECB and BoE expected rate paths, the counterpart of `fed`. | Press only: Reuters says both are expected to hike on 17 December. Wanted weekly while three central banks are tightening. |
+| 2026-12-16 | EWY's −14.45% close on 15 December (139.47 to 119.32). | `history.json`; Samsung moved −2.2% and +1.3% on the days either side. Probably an unadjusted mid-December distribution or a bad print; no 2026 iShares notice was found. Check once now, so the Scan does not read it as a move; then consider a `halfSplit`-style guard for an ETF's distribution ex-date. |
+| 2026-12-16 | Primary filings for off-universe names: the Prosus HY2027 PDF (would not decode) and lycorp.co.jp (HTTP 403). | No workaround; both names were left without figures. Case by case. A PDF text reader available to the lane would have closed both. |
+| 2026-12-16 | AAF.L quote and fundamentals. | Yahoo chart endpoint by script, provisional. Added to watchlist.json, so needed only until the pipeline fetches it. |
+
 ## Deep dive additions, 16 December 2026, 07:06 UTC
 
 | Date | Data wanted | Source, workaround and cadence |
