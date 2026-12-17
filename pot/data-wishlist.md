@@ -1003,3 +1003,7 @@ every report run. Do not hand-edit between the markers.
 | 2026-08-29 | US inflation, payroll revisions and the goods/services spending split. | Fetched from the Federal Reserve, Bureau of Labor Statistics and Bureau of Economic Analysis. Wanted monthly; this was the second sweep to need the labour and spending set, and the inflation context determined whether weak employment could safely be read as imminent rate relief. |
 | 2026-08-29 | US payrolls, real earnings and real consumer spending. | Fetched from the Bureau of Labor Statistics and the Bureau of Economic Analysis. Wanted monthly, with the latest release carried into each weekly Sweep. Drove the value-retail read. |
 <!-- entries:end -->
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2026-12-17 | NKE quarterly cash dividend cover and the period it covers. | The [November results](https://investors.nike.com/sec-filings/all-sec-filings/content/0000320187-26-000222/q2fy27exhibit991er.htm) give dividends paid but omit operating cash flow and capital spending. The [examination](proposals/2026-12-17-2125-ranking.md#second-reader) reconciles through August only. At each 10-Q or 10-K, match trailing operating cash less cash capital spending to dividends paid. Keep November blank until the filing supplies the flows. |
