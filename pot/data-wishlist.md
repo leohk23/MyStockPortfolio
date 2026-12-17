@@ -1,6 +1,12 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
-## Sweep additions, 16 December 2026, 11:18 UTC
+## Deep dive additions, 17 December 2026, 06:54 UTC
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2026-12-17 | Text of issuer PDFs: Cigna's 2026 Investor Day deck and its Q3 2026 call transcript. | Deep dive 2026-12-17-0654-CI. Both are on Cigna's IR host ([deck](https://s202.q4cdn.com/757723766/files/content_files/the-cigna-group-2026-investor-day-presentation.pdf), [transcript](https://s202.q4cdn.com/757723766/files/doc_earnings/2026/q3/transcript/3Q26-transcript.pdf)). Neither WebFetch nor the filing scout could extract text, and the lane's PDF reader needs `pdftoppm`, which is not installed. Any management figure for the rebate-free model's effect on Pharmacy Benefit Services in 2027–28 went unread. Wanted whenever a lane needs an issuer PDF: a text extractor the lane can call. |
+| 2026-12-17 | Hong Kong board lots for 1276.HK, 2618.HK, 6862.HK and 1378.HK. | Deep dive 2026-12-17-0654. Not sourced, so each was excluded on an assumed 100-share minimum against £277.65 of cash. Wanted once per name, and again when HKEX changes a lot: a `lot` field on the quote. |
+| 2026-12-17 | Net debt for US filers, beside `capital`. | Deep dive 2026-12-17-0654-CI. Without it, market value cannot be set against Cigna's $92.1bn of invested capital, and the §6.7 `epv_midcycle` lens already says "debt is not fetched". Wanted on every refresh; it is in the same 10-Q balance sheets EDGAR already serves. |
 
 | Date | Data wanted | Source, workaround and cadence |
 |---|---|---|
