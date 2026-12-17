@@ -382,14 +382,14 @@ it is approximate and deliberately conservative — a near-miss phrasing is unde
 | margin | 78 | **earns a feed** |
 | cash conversion | 54 | **earns a feed** |
 | return on capital | 38 | **earns a feed** |
-| leverage / net debt | 30 | **earns a feed** |
+| leverage / net debt | 31 | **earns a feed** |
 | inventory | 28 | **earns a feed** |
 | capital returns | 27 | **earns a feed** |
-| backlog / order intake | 24 | **earns a feed** |
+| backlog / order intake | 25 | **earns a feed** |
 | same-store / comparable sales | 14 | **earns a feed** |
 | pricing / realisation | 2 | – |
 
-747 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
+755 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
 <!-- tally:end -->
 
 ## Entries
@@ -400,6 +400,11 @@ every report run. Do not hand-edit between the markers.
 <!-- entries:start -->
 | date | wanted | detail |
 |---|---|---|
+| 2026-12-17 | Aurubis recurring earnings bridge, project cash returns and Richmond ramp-up. | [Issuer FY2025/26 release](https://www.aurubis.com/en/medien/pressemitteilungen/pressemitteilungen-2026/aurubis-beendet-geschaeftsjahr-mit-deutlichem-Ergebnisplus-hoechster-dividendenvorschlag), [annual overview](https://annualreport2025-26.aurubis.com/aurubis-at-a-glance/5-year-overview) and [reconciliation](https://annualreport2025-26.aurubis.com/annual-report/combined-management-report/economic-report/economic-development-within-the-aurubis-group). Wanted at results and material project updates while NDA.DE is tracked; reported EPS contains metal-price effects and should not stand in for cycle earnings. |
+| 2026-12-17 | China industrial activity, retail consumption and property investment together, repeated reach. | [NBS November release](https://www.stats.gov.cn/english/PressRelease/202612/t20261215_1966085.html), also used by the 16 December first sweep. Wanted monthly, with latest values available to the weekly Sweep; repeated use argues for one official feed rather than repeated manual retrieval. |
+| 2026-12-17 | Ebara Jitsugyo backlog conversion, completion costs, cash flow and returns on capital. | [Nine-month filing](https://fs2.magicalir.net/tdnet/2026/6328/20261104563489.pdf) and [supplement](https://fs2.magicalir.net/tdnet/2026/6328/20261104563495.pdf). Wanted at results, especially FY2026, to test the promised Q4 catch-up and separate repeat water-renewal work from the large aquaculture order. Not weekly. |
+| 2026-12-17 | European electronic-scrap feedstock, processing charges and recycling capacity utilisation. | [Commission proposals](https://commission.europa.eu/news-and-media/news/stronger-circular-economy-more-resource-independent-europe-2026-12-15_en) and Aurubis filings establish the policy and business, not a realised feedstock advantage. Wanted quarterly and at policy milestones; weekly only if a consistent free operating series exists. |
+| 2026-12-17 | NDA.DE and 6328.T quotes, split-adjusted histories and independent valuation coverage. | Yahoo indexed pages confirm symbols; NDA.DE's 16 December close is provisional and 6328.T's indexed quote is stale. Direct chart requests could not connect and escalation failed. Both names added to watchlist.json; wanted only until the existing pipeline covers them. Ebara Jitsugyo's filing records a 2-for-1 split effective 1 January 2026. |
 | 2026-12-16 | Bank-sector index and incident log for cyber disruptions. | Sweep 2026-12-16-0630. The bank sell-off was measured from local quotes of six watched banks rather than an index. Standard Chartered's 5 December suspension was found only in syndicated press. Wanted weekly while the cyber story runs: a bank index level (KBW or Stoxx Banks) and the issuers' own statements. |
 | 2026-12-16 | China's imports by commodity (chips, crude, copper, iron ore). | Sweep 2026-12-16-0630. November imports rose 41.8%, but the customs breakdown reached this lane only through press summaries, and the customs site was not read. Not cited. Wanted monthly from the General Administration of Customs; it separates price from volume, which the headline does not. |
 | 2026-12-16 | China's November activity: industry, retail sales, fixed-asset and property investment. | Sweep 2026-12-16-0630. Read the [NBS release of 15 December](https://www.stats.gov.cn/english/PressRelease/202612/t20261215_1966085.html), which the 14 and 15 December sweeps could not yet find. Wanted monthly; third reach in a week for NBS series. |
@@ -998,13 +1003,3 @@ every report run. Do not hand-edit between the markers.
 | 2026-08-29 | US inflation, payroll revisions and the goods/services spending split. | Fetched from the Federal Reserve, Bureau of Labor Statistics and Bureau of Economic Analysis. Wanted monthly; this was the second sweep to need the labour and spending set, and the inflation context determined whether weak employment could safely be read as imminent rate relief. |
 | 2026-08-29 | US payrolls, real earnings and real consumer spending. | Fetched from the Bureau of Labor Statistics and the Bureau of Economic Analysis. Wanted monthly, with the latest release carried into each weekly Sweep. Drove the value-retail read. |
 <!-- entries:end -->
-
-## Sweep additions, 17 December 2026, 06:35 UTC
-
-| Date | Data wanted | Source, workaround and cadence |
-|---|---|---|
-| 2026-12-17 | European electronic-scrap feedstock, processing charges and recycling capacity utilisation. | [Commission proposals](https://commission.europa.eu/news-and-media/news/stronger-circular-economy-more-resource-independent-europe-2026-12-15_en) and Aurubis filings establish the policy and business, not a realised feedstock advantage. Wanted quarterly and at policy milestones; weekly only if a consistent free operating series exists. |
-| 2026-12-17 | Aurubis recurring earnings bridge, project cash returns and Richmond ramp-up. | [Issuer FY2025/26 release](https://www.aurubis.com/en/medien/pressemitteilungen/pressemitteilungen-2026/aurubis-beendet-geschaeftsjahr-mit-deutlichem-Ergebnisplus-hoechster-dividendenvorschlag), [annual overview](https://annualreport2025-26.aurubis.com/aurubis-at-a-glance/5-year-overview) and [reconciliation](https://annualreport2025-26.aurubis.com/annual-report/combined-management-report/economic-report/economic-development-within-the-aurubis-group). Wanted at results and material project updates while NDA.DE is tracked; reported EPS contains metal-price effects and should not stand in for cycle earnings. |
-| 2026-12-17 | Ebara Jitsugyo backlog conversion, completion costs, cash flow and returns on capital. | [Nine-month filing](https://fs2.magicalir.net/tdnet/2026/6328/20261104563489.pdf) and [supplement](https://fs2.magicalir.net/tdnet/2026/6328/20261104563495.pdf). Wanted at results, especially FY2026, to test the promised Q4 catch-up and separate repeat water-renewal work from the large aquaculture order. Not weekly. |
-| 2026-12-17 | NDA.DE and 6328.T quotes, split-adjusted histories and independent valuation coverage. | Yahoo indexed pages confirm symbols; NDA.DE's 16 December close is provisional and 6328.T's indexed quote is stale. Direct chart requests could not connect and escalation failed. Both names added to watchlist.json; wanted only until the existing pipeline covers them. Ebara Jitsugyo's filing records a 2-for-1 split effective 1 January 2026. |
-| 2026-12-17 | China industrial activity, retail consumption and property investment together, repeated reach. | [NBS November release](https://www.stats.gov.cn/english/PressRelease/202612/t20261215_1966085.html), also used by the 16 December first sweep. Wanted monthly, with latest values available to the weekly Sweep; repeated use argues for one official feed rather than repeated manual retrieval. |
