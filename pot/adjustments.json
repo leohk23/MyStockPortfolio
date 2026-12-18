@@ -2,6 +2,44 @@
   "_README": "Source-backed earnings research. `normalizedEps` stores direct company-reported adjusted EPS by period, which is preferred when twelve contiguous months exist: quarters, half-years (\"months\": 6) or a mix, with \"derived\" naming the subtraction for a quarter the issuer never states alone; \"ccy\" is the issuer currency and is converted to the quote's (D70). Under `adjustments`, a directly stated `amountPerShare` may drive arithmetic. An absolute `amount` may do so only with `basis: after-tax attributable`; gross or pre-tax amounts stay as evidence with `arithmetic:false`.",
   "updated": "2026-11-29",
   "normalizedEps": {
+    "CFR.SW": {
+      "basis": "Company-reported diluted headline EPS (JSE HEPS) per A share, including tariff benefits",
+      "ccy": "EUR",
+      "note": "Interim note 9.3. This is a headline earnings measure, not tariff-adjusted earnings. The derived half is approximate because diluted share counts differ and the interim is rounded.",
+      "annual": [
+        {
+          "end": "2025-03-31",
+          "eps": 6.327,
+          "source": "https://www.richemont.com/media/045hlucv/richemont-fy26-annual-report-and-accounts.pdf"
+        },
+        {
+          "end": "2026-03-31",
+          "eps": 6.114,
+          "source": "https://www.richemont.com/media/045hlucv/richemont-fy26-annual-report-and-accounts.pdf"
+        }
+      ],
+      "quarters": [
+        {
+          "end": "2025-09-30",
+          "eps": 3,
+          "months": 6,
+          "source": "https://www.richemont.com/media/w0abjnh4/richemont-fy27-interim-report-en.pdf"
+        },
+        {
+          "end": "2026-03-31",
+          "eps": 3.114,
+          "months": 6,
+          "derived": "FY2026 diluted HEPS EUR6.114 less H1 EUR3.00",
+          "source": "https://www.richemont.com/media/045hlucv/richemont-fy26-annual-report-and-accounts.pdf and https://www.richemont.com/media/w0abjnh4/richemont-fy27-interim-report-en.pdf"
+        },
+        {
+          "end": "2026-09-30",
+          "eps": 4.26,
+          "months": 6,
+          "source": "https://www.richemont.com/media/w0abjnh4/richemont-fy27-interim-report-en.pdf"
+        }
+      ]
+    },
     "MDT": {
       "basis": "company-adjusted non-GAAP diluted EPS",
       "ccy": "USD",
@@ -1028,6 +1066,82 @@
     }
   },
   "adjustments": {
+    "CFR.SW": [
+      {
+        "fy": "2027-03-31",
+        "amount": 229000000,
+        "ccy": "EUR",
+        "arithmetic": false,
+        "what": "H1 FY2027 positive tariff items in gross profit. No after-tax attributable figure. Diluted headline earnings retain the benefit. March 2027 is the current unfiled year.",
+        "source": "https://www.richemont.com/media/w0abjnh4/richemont-fy27-interim-report-en.pdf",
+        "found": "2026-12-18"
+      },
+      {
+        "fy": "2027-03-31",
+        "amount": 17000000,
+        "ccy": "EUR",
+        "arithmetic": false,
+        "what": "H1 gain on disposal of an associate in note 9.3. Tax effects disclosed only in aggregate. Already removed from headline earnings.",
+        "source": "https://www.richemont.com/media/w0abjnh4/richemont-fy27-interim-report-en.pdf",
+        "found": "2026-12-18"
+      },
+      {
+        "fy": "2027-03-31",
+        "amount": 1000000,
+        "ccy": "EUR",
+        "arithmetic": false,
+        "what": "H1 bargain purchase gain in note 9.3, already removed from headline earnings.",
+        "source": "https://www.richemont.com/media/w0abjnh4/richemont-fy27-interim-report-en.pdf",
+        "found": "2026-12-18"
+      },
+      {
+        "fy": "2027-03-31",
+        "amount": 1000000,
+        "ccy": "EUR",
+        "arithmetic": false,
+        "what": "H1 compensation for non-current assets in note 9.3, already removed from headline earnings.",
+        "source": "https://www.richemont.com/media/w0abjnh4/richemont-fy27-interim-report-en.pdf",
+        "found": "2026-12-18"
+      }
+    ],
+    "INFY": [
+      {
+        "fy": "2026-03-31",
+        "amount": 41000000,
+        "ccy": "USD",
+        "arithmetic": false,
+        "what": "March quarter interest income before tax from tax orders under sections 250 and 254, note b. Included once in FY2026.",
+        "source": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/ifrs-usd-press-release.pdf",
+        "found": "2026-12-18"
+      },
+      {
+        "fy": "2026-03-31",
+        "amount": 83000000,
+        "ccy": "USD",
+        "arithmetic": false,
+        "what": "March quarter reversal of tax provisions under the same orders, note b. No separate allocation to parent shareholders.",
+        "source": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/ifrs-usd-press-release.pdf",
+        "found": "2026-12-18"
+      },
+      {
+        "fy": "2025-03-31",
+        "amount": 38000000,
+        "ccy": "USD",
+        "arithmetic": false,
+        "what": "Comparative March quarter interest income before tax from tax orders, note b. Included once in FY2025.",
+        "source": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/ifrs-usd-press-release.pdf",
+        "found": "2026-12-18"
+      },
+      {
+        "fy": "2025-03-31",
+        "amount": 12000000,
+        "ccy": "USD",
+        "arithmetic": false,
+        "what": "Comparative March quarter reversal of tax provisions, note b. No separate allocation to parent shareholders.",
+        "source": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/ifrs-usd-press-release.pdf",
+        "found": "2026-12-18"
+      }
+    ],
     "1276.HK": [
       {
         "fy": "2026-12-31",
