@@ -1,5 +1,15 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 18 December 2026, 11:18 UTC
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2026-12-18 | European natural gas (TTF front month) and Henry Hub in the macro block, at least the third reach. | Sweep 2026-12-18-1118. Fetched by hand from Yahoo (`TTF=F` €70.36/MWh, +149.8% over a year; `NG=F` $3.596, −9.7%; both provisional). This was the whole Yara case, as it was BASF's on 27 Nov. Already asked for on 11 Sep, 25 Oct and 27 Nov. Wanted every week: two symbols on the existing chart call, and the ECB cites energy as the reason it raised rates on 17 Dec. |
+| 2026-12-18 | ECB and BoE policy rates and decisions, the counterpart of `fed`, second reach. | Read the [ECB press release](https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html) (deposit rate up 25bp to 2.75%) and the [BoE summary](https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026) (held at 4%, 5–4). Wanted on each meeting date; the pot is funded in sterling. |
+| 2026-12-18 | Memory prices and the big memory makers' margins (Micron, SK Hynix, Samsung). | Read [Micron's FQ1 2027 release](https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm). Hynix is held at 2.76% of the book, and memory is an input cost for AAPL, DELL, XIACY and NTDOY. Wanted at each Micron result (it reports first) plus a monthly contract-price series if a free one exists. |
+| 2026-12-18 | Global nitrogen supply out of the Middle East (urea and ammonia exports through Hormuz). | Only Yara's own words, "reduced supply from the Middle East"; no figure found. Wanted monthly while the conflict lasts. IFA or a customs series would do. |
+| 2026-12-18 | MELI and YAR.OL quotes, trailing P/E and trough. | MELI's EPS was summed from EDGAR XBRL, and both prices came from Yahoo's chart endpoint, provisional. Added to watchlist.json, so needed only until the pipeline fetches them. |
+
 ## Deep dive additions, 17 December 2026, 06:54 UTC
 
 | Date | Data wanted | Source, workaround and cadence |
