@@ -1,5 +1,15 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 18 December 2026, 16:29 UTC
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2026-12-18 | Bank of Japan policy rate and decisions, beside `fed` and the ECB and BoE asked for at 11:18. | Sweep 2026-12-18-1629. The BoJ's [18 December statement](https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/index.htm) PDF would not decode, so the rate (around 1.5%, from 1.25%), the 7–2 vote and the 21 December start date came from the press, unverified. Wanted on each meeting date: the yen is the book's third currency, and the BoJ's path now moves every Japanese name. |
+| 2026-12-18 | Japan real GDP. | Cabinet Office second estimate for July to September (−0.8% annualised, revised from −0.1%), read through [Jiji](https://jen.jiji.com/business/economy/2026120800224/). Wanted quarterly: the BoJ is raising into a contraction, which is the case against Resona. |
+| 2026-12-18 | US real yields (10-year TIPS), beside `^TNX`. | Not fetched. The sweep's inference that real yields drive gold (−16.6% over three months) rests on the nominal ten-year and the Fed path. Wanted weekly: one series, and it would show whether the IAU and Newmont fall is rates or something else. |
+| 2026-12-18 | A way for a lane to read a company's filing PDF when WebFetch cannot render it. | Laopu Gold's interim report (HKEXnews and the company's IR site) and Resona's highlights (HTTP 403) both fell back to a scout's reading, marked unverified. Not a feed but a tooling gap. `fetch-hk-board.js` already carries a text extractor, but requiring it starts its main run, so a lane cannot borrow it safely. |
+| 2026-12-18 | CFR.SW, 8308.T and 6181.HK quotes, P/E and trough. | Yahoo chart endpoint, provisional. All three added to watchlist.json, so needed only until the pipeline fetches them. |
+
 ## Sweep additions, 18 December 2026, 11:18 UTC
 
 | Date | Data wanted | Source, workaround and cadence |
