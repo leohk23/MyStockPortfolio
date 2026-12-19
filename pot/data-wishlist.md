@@ -1,5 +1,14 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 19 December 2026, 11:46 UTC
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2026-12-19 | Uranium spot and long-term contract prices. | Sweep 2026-12-19-1146. Only end-of-quarter figures from [Cameco's Q3 MD&A](https://www.sec.gov/Archives/edgar/data/0001009001/000119312526439858/d106072dex992.htm) (spot US$89.63, long-term US$96.50 at 30 September). Yahoo's uranium futures symbol returned a single print. Wanted monthly: it is the one figure that says whether Cameco's realised price (US$65.78) can catch up. |
+| 2026-12-19 | US CPI: all items, core and energy, year on year. | Read the [BLS November release](https://www.bls.gov/news.release/cpi.nr0.htm) by hand (3.7%, core 2.9%, energy 13.9%). Wanted monthly: the energy line is how the Hormuz shock reaches US rates, and the Fed's 9 December rise moved rate-sensitive names such as Cameco. Earlier reaches for CPI on 12 and 20 November. |
+| 2026-12-19 | Hormuz transits and Gulf crude exports. | Shipping trade press only ([Cyprus Shipping News](https://cyprusshippingnews.com/2026/12/17/middle-east-conflict-weekly-update-100-vlccs-shuttling-middle-eastern-crude/): about 45 transits a day against 125 before the conflict, exports at about 90%). Wanted weekly while the conflict lasts; it repeats the oil-flow reaches of 29 and 31 August. |
+| 2026-12-19 | CCO.TO quote, P/E and trough. | Yahoo chart endpoint, provisional. Added to watchlist.json, so needed only until the pipeline fetches it. |
+
 ## Sweep additions, 18 December 2026, 16:29 UTC
 
 | Date | Data wanted | Source, workaround and cadence |
