@@ -1,5 +1,16 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 21 December 2026, 11:25 UTC
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2026-12-21 | A weekly drawdown screen over a fixed global large-cap list, outside holdings and watchlist: price against its 1-year and 2-year high, 13/26/52-week moves. | Sweep 2026-12-21-1125. Written by hand as a throwaway script over about 180 Yahoo symbols (chart endpoint, the same route `fetch-prices.js` uses). It found all three of today's candidates. Wanted weekly: it is the cheapest way to find "loud, then quiet" stories, and it runs on data CI can already fetch with no LLM. Every sweep that does this by hand repeats the work. |
+| 2026-12-21 | BYD monthly production, sales and export volumes. | BYD's [November HKEX announcement](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103291.pdf), found through the HKEXnews title search `fetch-hk-board.js` already uses, then read as a PDF. Wanted monthly: BYD is 4.3% of the book, and the split between exports and the home market now carries the investment case. The machinery to find the filing exists in the repo. |
+| 2026-12-21 | China retail sales by category, the motor-vehicle line in particular. | The [NBS January–November retail release](https://www.stats.gov.cn/english/PressRelease/202612/t20261217_1966110.html), read by hand: motor vehicles −20.5% in November and −16.0% year to date. Wanted monthly. This repeats the 29 August reach for China retail, now for the car line. |
+| 2026-12-21 | Product-line sales from the 10-Q for tracked US medtech and animal-health names (BSX electrophysiology and Watchman, ZTS dermatology). | Read from the EDGAR 10-Qs by hand. Wanted on results dates while the two are tracked: the investment case for each rests on one product line, not on group revenue. |
+| 2026-12-21 | ZTS, BSX and BEI.DE quotes, P/E and trough. | Yahoo chart endpoint, provisional. Added to watchlist.json, so needed only until the pipeline fetches them. |
+| 2026-12-21 | `pot/reading/` in the cloud checkout. | The folder is gitignored (`.gitignore` line 33), so a Sweep running on GitHub cannot read Leo's saved articles, only the list. The 16 December cloud sweep hit the same gap. Not a data feed. It is a question for Leo: whether the cloud lanes need the saved text, given that it is paywalled material kept out of a public repository on purpose. |
+
 ## Sweep additions, 19 December 2026, 11:46 UTC
 
 | Date | Data wanted | Source, workaround and cadence |
