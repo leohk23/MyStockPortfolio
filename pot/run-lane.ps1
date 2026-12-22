@@ -108,6 +108,10 @@ try { [Console]::InputEncoding = $OutputEncoding } catch { }
 if ($Agent -eq 'codex') {
     $modelArgs = if ($Model) { @('--model', $Model) } else { @() }
     if ($Effort) { $modelArgs += @('-c', "model_reasoning_effort=""$Effort""") }
+    # No Codex memory in a lane (D151): it put notes from Leo's own Codex chats into every run, from
+    # outside the repo. For this call only, so those chats keep theirs. The first setting stops the
+    # lane reading memory, the second stops its run being summarised into it.
+    $modelArgs += @('-c', 'memories.use_memories=false', '-c', 'memories.generate_memories=false')
     # `-`: the prompt is read from stdin.
     $message | codex exec --cd $Repo --sandbox workspace-write @modelArgs `
         --output-last-message pot\last-message.txt - 2>&1 |
