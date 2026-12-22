@@ -245,7 +245,7 @@ $LANE_MODEL = @{
 $LANE_EFFORT = @{
     'gpt-6-astra'     = 'high'
     'gpt-6.3-astra'   = 'high'
-    'claude-opus-5-5' = 'high'
+    'claude-opus-5-6' = 'high'
     'gpt-5.6-sol'     = 'high'
     'gpt-6.1-sol'     = 'high'
 }
@@ -354,7 +354,9 @@ function Test-Allowance($lanes) {
 # The exact model ID, never the `opus` alias. On 11 Sep `claude --model opus` resolved to
 # claude-opus-4-8, not Opus 5, so the first Claude cycle ran on a different model than the one
 # asked for and nothing in the run said so until the ledger row was read.
-$CLAUDE_MODEL = 'claude-opus-5-5'
+# D150: 5.5 to 5.6 on 22 Dec 2026. It needs Claude Code 2.1.354 or newer, on the laptop and in
+# pot-lane.yml: an older one runs it without an error, 2.1.280 with a 200k context instead of 1M.
+$CLAUDE_MODEL = 'claude-opus-5-6'
 # Extra Deep dives on landed reopenings, at most this many a cycle, on top of the day's own (D127).
 $REOPEN_PER_CYCLE = 2
 
