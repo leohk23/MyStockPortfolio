@@ -418,18 +418,18 @@ it is approximate and deliberately conservative — a near-miss phrasing is unde
 <!-- tally:start -->
 | reached for | sweeps | |
 |---|---:|---|
-| volume / units | 88 | **earns a feed** |
+| volume / units | 89 | **earns a feed** |
 | margin | 79 | **earns a feed** |
-| cash conversion | 54 | **earns a feed** |
+| cash conversion | 55 | **earns a feed** |
 | return on capital | 38 | **earns a feed** |
 | leverage / net debt | 31 | **earns a feed** |
 | inventory | 28 | **earns a feed** |
 | capital returns | 28 | **earns a feed** |
 | backlog / order intake | 25 | **earns a feed** |
-| same-store / comparable sales | 14 | **earns a feed** |
+| same-store / comparable sales | 15 | **earns a feed** |
 | pricing / realisation | 2 | – |
 
-780 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
+785 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
 <!-- tally:end -->
 
 ## Entries
@@ -440,6 +440,11 @@ every report run. Do not hand-edit between the markers.
 <!-- entries:start -->
 | date | wanted | detail |
 |---|---|---|
+| 2026-12-22 | AD.AS and KGX.DE independent quotes and comparable valuation histories. | Added to watchlist.json for the existing fetch. Yahoo search results identify the listing symbols, but direct quote-page opens failed; no external price or multiple adopted. Normal pipeline cadence wanted. Coverage and dashboard visibility remain pending the next fetch. |
+| 2026-12-22 | Full text of Burry's newer Hong Kong and Trading Post arguments. | [Public archive](https://michaeljburry.substack.com/archive) lists 14 and 21 December pieces, neither saved locally. Metadata establishes publication, not the argument or ranking. Wanted when Leo saves a piece, not as a weekly scraping feed. All five existing saved articles were available locally and are listed in reading.md; this run did not encounter the cloud checkout gap. |
+| 2026-12-22 | Grocery comparable sales and volumes, customer recovery after cyber disruption, and cash/remediation costs. | [Ahold Q3 interim report](https://media.aholddelhaize.com/media/voehurnq/ahold-delhaize-q3-2026-interim-report.pdf) and [company release](https://newsroom.aholddelhaize.com/ahold-delhaize-reports-resilient-q3-2026-results-and-updates-2026-guidance-to-reflect-business-disruption-caused-by-recent-cybersecurity-incident). Wanted at results and material incident updates, not weekly. Separates reversible operational disruption from lasting customer loss and price-led sales. |
+| 2026-12-22 | US consumer confidence, present situation, expectations and revised prior month. | Sweep [2026-12-22-1918](sweeps/2026-12-22-1918.md). Read the [Conference Board's own December release](https://www.conference-board.org/topics/consumer-confidence/); search initially surfaced stale November content. Wanted monthly, carried into weekly sweeps, with release vintage and survey dates. Repeats the broader need for consumer-demand context, but sentiment is not actual spending. |
+| 2026-12-22 | Warehouse automation versus industrial-truck orders, reported/adjusted earnings, cash conversion and lease financing. | KION [automation statement](https://reports.kiongroup.com/2026/ir/3/business-performance/financial-position-and-financial-performance/business-situation-and-financial-performance-of-the-segments/intelligent-automation-solutions-segment.html), [outlook](https://reports.kiongroup.com/2026/ir/3/business-performance/outlook.html) and [cash discussion](https://reports.kiongroup.com/2026/ir/3/business-performance/financial-position-and-financial-performance/financial-position-of-the-group.html). Wanted on results, not weekly; replenishing orders and lease accounting can change the interpretation of earnings growth. |
 | 2026-12-19 | BKG.L EPS jump in like units | Deep dive 12:13 UTC. The Scan compares trailing 284p with FY26 £3.311 as though both were pence. Compare 284p with 331.1p before flagging a jump. Check all GBp quotes each Scan against the reporting units in earnings.json. |
 | 2026-12-19 | H.B. Fuller fiscal dates for current-year adjustments | [Q3 reconciliation](https://investors.hbfuller.com/news/news-details/2026/H-B--Fuller-Reports-Third-Quarter-2026-Results/default.aspx) gives a $19.713m unrealised forward gain and a $2.075m discrete tax benefit. The latter is inside the nine-month $1.621m net benefit. Once the November FY26 key exists, record Q3 against that exact end, evidence only. The FY25 local month end differs by a day from the issuer. Check each annual refresh for 52-week filers. |
 | 2026-12-18 | Reconcile results with trailing EPS at each release | NKE has a November result but local quarters stop in August. MELI's September quarter agrees with its filing but the four EPS figures sum to $37.28 against $37.59 on the quote. Flag both differences until the next reconciliation. |
@@ -1047,9 +1052,4 @@ every report run. Do not hand-edit between the markers.
 | 2026-08-29 | specialty-insurance pricing cycle and underwriting margin. | Fetched from Lancashire and Beazley results, an imperfect substitute for a consistent market series. Wanted quarterly rather than weekly; it decided whether Lancashire’s low multiple was a bargain or peak-cycle earnings. |
 | 2026-08-29 | US inflation, payroll revisions and the goods/services spending split. | Fetched from the Federal Reserve, Bureau of Labor Statistics and Bureau of Economic Analysis. Wanted monthly; this was the second sweep to need the labour and spending set, and the inflation context determined whether weak employment could safely be read as imminent rate relief. |
 | 2026-08-29 | US payrolls, real earnings and real consumer spending. | Fetched from the Bureau of Labor Statistics and the Bureau of Economic Analysis. Wanted monthly, with the latest release carried into each weekly Sweep. Drove the value-retail read. |
-| 2026-12-22 | US consumer confidence, present situation, expectations and revised prior month. | Sweep [2026-12-22-1918](sweeps/2026-12-22-1918.md). Read the [Conference Board's own December release](https://www.conference-board.org/topics/consumer-confidence/); search initially surfaced stale November content. Wanted monthly, carried into weekly sweeps, with release vintage and survey dates. Repeats the broader need for consumer-demand context, but sentiment is not actual spending. |
-| 2026-12-22 | Grocery comparable sales and volumes, customer recovery after cyber disruption, and cash/remediation costs. | [Ahold Q3 interim report](https://media.aholddelhaize.com/media/voehurnq/ahold-delhaize-q3-2026-interim-report.pdf) and [company release](https://newsroom.aholddelhaize.com/ahold-delhaize-reports-resilient-q3-2026-results-and-updates-2026-guidance-to-reflect-business-disruption-caused-by-recent-cybersecurity-incident). Wanted at results and material incident updates, not weekly. Separates reversible operational disruption from lasting customer loss and price-led sales. |
-| 2026-12-22 | Warehouse automation versus industrial-truck orders, reported/adjusted earnings, cash conversion and lease financing. | KION [automation statement](https://reports.kiongroup.com/2026/ir/3/business-performance/financial-position-and-financial-performance/business-situation-and-financial-performance-of-the-segments/intelligent-automation-solutions-segment.html), [outlook](https://reports.kiongroup.com/2026/ir/3/business-performance/outlook.html) and [cash discussion](https://reports.kiongroup.com/2026/ir/3/business-performance/financial-position-and-financial-performance/financial-position-of-the-group.html). Wanted on results, not weekly; replenishing orders and lease accounting can change the interpretation of earnings growth. |
-| 2026-12-22 | AD.AS and KGX.DE independent quotes and comparable valuation histories. | Added to watchlist.json for the existing fetch. Yahoo search results identify the listing symbols, but direct quote-page opens failed; no external price or multiple adopted. Normal pipeline cadence wanted. Coverage and dashboard visibility remain pending the next fetch. |
-| 2026-12-22 | Full text of Burry's newer Hong Kong and Trading Post arguments. | [Public archive](https://michaeljburry.substack.com/archive) lists 14 and 21 December pieces, neither saved locally. Metadata establishes publication, not the argument or ranking. Wanted when Leo saves a piece, not as a weekly scraping feed. All five existing saved articles were available locally and are listed in reading.md; this run did not encounter the cloud checkout gap. |
 <!-- entries:end -->
