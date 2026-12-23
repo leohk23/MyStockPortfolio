@@ -430,7 +430,7 @@ it is approximate and deliberately conservative — a near-miss phrasing is unde
 <!-- tally:start -->
 | reached for | sweeps | |
 |---|---:|---|
-| volume / units | 89 | **earns a feed** |
+| volume / units | 90 | **earns a feed** |
 | margin | 79 | **earns a feed** |
 | cash conversion | 55 | **earns a feed** |
 | return on capital | 38 | **earns a feed** |
@@ -441,7 +441,7 @@ it is approximate and deliberately conservative — a near-miss phrasing is unde
 | same-store / comparable sales | 15 | **earns a feed** |
 | pricing / realisation | 2 | – |
 
-785 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
+795 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
 <!-- tally:end -->
 
 ## Entries
@@ -453,8 +453,8 @@ every report run. Do not hand-edit between the markers.
 | date | wanted | detail |
 |---|---|---|
 | 2026-12-23 | Compare EPS in the same units and verify the ceiling before signalling. | GAW.L at 08:51 UTC. The Scan compares 622p with £6.225, flags a 99.9× jump and signals despite 14,856.643p exceeding its 14,849.7p ceiling. BKG.L also compares pence with pounds. Check each refresh. |
-| 2026-12-23 | Reconcile ADUS annual diluted EPS and retain issuer precision. | [Addus FY2025](https://www.sec.gov/Archives/edgar/data/1468328/000143774926005106/ex_923710.htm) reports $5.22 and $4.23 for 2025 and 2024 against $5.179285 and $4.055433 locally. Net income agrees. Check the share denominator on each annual refresh. |
 | 2026-12-23 | Matched operating cash history for loss-makers. | 1137.HK and ALO.PA have low P/OCF ranks and negative EPS but no §6.1 signal. Surface the reason for omission on every Scan so a cash-only case can be distinguished from an invalid series. |
+| 2026-12-23 | Reconcile ADUS annual diluted EPS and retain issuer precision. | [Addus FY2025](https://www.sec.gov/Archives/edgar/data/1468328/000143774926005106/ex_923710.htm) reports $5.22 and $4.23 for 2025 and 2024 against $5.179285 and $4.055433 locally. Net income agrees. Check the share denominator on each annual refresh. |
 | 2026-12-22 | AD.AS and KGX.DE independent quotes and comparable valuation histories. | Added to watchlist.json for the existing fetch. Yahoo search results identify the listing symbols, but direct quote-page opens failed; no external price or multiple adopted. Normal pipeline cadence wanted. Coverage and dashboard visibility remain pending the next fetch. |
 | 2026-12-22 | Full text of Burry's newer Hong Kong and Trading Post arguments. | [Public archive](https://michaeljburry.substack.com/archive) lists 14 and 21 December pieces, neither saved locally. Metadata establishes publication, not the argument or ranking. Wanted when Leo saves a piece, not as a weekly scraping feed. All five existing saved articles were available locally and are listed in reading.md; this run did not encounter the cloud checkout gap. |
 | 2026-12-22 | Grocery comparable sales and volumes, customer recovery after cyber disruption, and cash/remediation costs. | [Ahold Q3 interim report](https://media.aholddelhaize.com/media/voehurnq/ahold-delhaize-q3-2026-interim-report.pdf) and [company release](https://newsroom.aholddelhaize.com/ahold-delhaize-reports-resilient-q3-2026-results-and-updates-2026-guidance-to-reflect-business-disruption-caused-by-recent-cybersecurity-incident). Wanted at results and material incident updates, not weekly. Separates reversible operational disruption from lasting customer loss and price-led sales. |
