@@ -1,5 +1,17 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 23 December 2026, morning run
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2026-12-23 | A guard on a one-day price spike that reverses at once. | `history.json` holds HICL.L at 158.38p and GRID.L at 131.3p for 21 and 22 December, against 142p and 104p before and 144p and 104.35p after. `prices.json` therefore shows false one-day falls of 9.1% and 20.5%. Yahoo's daily series has the same 21 December prints and no close for 22 December. HICL is held, so its false closes feed the value line. This is a pipeline fix, not a feed. A move over about 8% that is undone at the next print, with no split, could be flagged. |
+| 2026-12-23 | The weekly drawdown screen, second request. | Rebuilt by hand over 305 Yahoo symbols, almost all different from the first list (weekly closes, two years). It found both of today's candidates, as it found all three on 21 December. Wanted weekly. |
+| 2026-12-23 | China's share of sales for the held chip names (ASML first, then NVDA, AMD, SK Hynix). | Not in ASML's Q3 release, which does not mention China. Only press reports of the call were found, so no figure was used. Wanted on results dates: the export-control bill makes it the figure that matters. |
+| 2026-12-23 | Status of US export-control law and the US-China trade truce. | [S. 6088 text](https://www.govinfo.gov/content/pkg/BILLS-119s6088es/html/BILLS-119s6088es.htm) on GovInfo, press for the signing. Wanted as an event, not weekly: signature or veto, then the 150-day equipment rules. |
+| 2026-12-23 | Cocoa price. | Yahoo `CC=F`, provisional. Its monthly history has gaps from June to November 2026. Wanted monthly while chocolate makers are being considered. |
+| 2026-12-23 | GAW.L and WEIR.L quotes, P/E and trough. | Yahoo chart endpoint, provisional. Added to `watchlist.json`, so needed only until the pipeline fetches them. |
+| 2026-12-23 | A way to read a filing PDF, second request (first on 18 December). | WebFetch could not read the Lindt, Games Workshop or Weir PDFs. Lindt's opened with the Read tool, Weir's needed a hand-written decoder, and Games Workshop's was replaced by the FCA's HTML copy. A small text extractor in the repo would end this. |
+
 ## Sweep additions, 21 December 2026, 11:25 UTC
 
 | Date | Data wanted | Source, workaround and cadence |
