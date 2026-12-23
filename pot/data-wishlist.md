@@ -1,5 +1,17 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 23 December 2026, 12:24 UTC
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2026-12-23 | Current company guidance in `guidance.json`. | The NVDA entry is the Q2 FY2027 forecast issued on 20 May (US$91.0B). The current one is Q4 FY2027, US$130.0B ±3%, gross margin 71.0% to 72.0%, from the [17 November release](https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027); that quarter has an extra week, which matters to `runRatePe`. No entry in the file was issued after 16 July 2026, so the others need checking too. This is a hand-maintained file, so it is a fix on results dates, not a feed. A flag when an entry's period has already been reported would catch it. |
+| 2026-12-23 | The weekly drawdown screen, third request. | Rebuilt by hand over 668 Yahoo symbols (weekly closes, five years). It found GNS.L. Wanted weekly. |
+| 2026-12-23 | Full text of UK regulatory announcements. | The London Stock Exchange page returned only the header of Reckitt's RNS 2259I. Copies on 6ix.com were used for it and for Genus's AGM update; the FCA's National Storage Mechanism had Genus's full-year results in HTML. A tool, not a feed. |
+| 2026-12-23 | Pork and milk prices, and North American PRRS (pig disease) incidence. | Not fetched; Genus's own comments were used. Wanted monthly, only if GNS.L advances to a Deep dive. |
+| 2026-12-23 | China's restrictions on social-commerce content for consumer health brands. | Only Reckitt's description of them on 22 December. Wanted as an event: it may also bear on L'Oréal, which is held. |
+| 2026-12-23 | A way to read a filing PDF, third request. | WebFetch could not read Reckitt's 2025 results PDF, and the Read tool lacks `pdftoppm` on this runner. A throwaway script that inflates the streams and applies the font maps worked. |
+| 2026-12-23 | GNS.L and RKT.L quotes, P/E and trough. | Yahoo chart endpoint, provisional. Added to `watchlist.json`, so needed only until the pipeline fetches them. |
+
 ## Sweep additions, 23 December 2026, morning run
 
 | Date | Data wanted | Source, workaround and cadence |
