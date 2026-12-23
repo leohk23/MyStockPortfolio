@@ -112,7 +112,9 @@ async function fetchTicker(ticker, attempts = 3) {
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const r = (await res.json()).chart?.result?.[0];
             if (!r?.meta?.regularMarketPrice) throw new Error('no price in response');
-            return shape(r);
+            const q = shape(r);
+            for (const [day, c] of q.series.dropped) console.log(`drop ${ticker} ${day}: close ${c} ignored, zero volume and reversed at once`);
+            return q;
         } catch (e) {
             lastErr = e;
             if (a < attempts - 1) await new Promise(r => setTimeout(r, 600 * (a + 1)));
@@ -127,7 +129,9 @@ function shape(r, declared = DECLARED_SPLITS[r.meta.symbol], now = Date.now()) {
     const timestamps = r.timestamp || [];
     const splits = mergeSplits(yahooSplits(r.events?.splits), declared);
     const applied = [];
-    const closes = unsplit(timestamps, r.indicators?.quote?.[0]?.close || [], splits, applied);
+    const dropped = [];
+    const bars = r.indicators?.quote?.[0] || {};
+    const closes = unsplit(timestamps, dropBadCloses(timestamps, bars.close || [], bars.volume, price, dropped), splits, applied);
     const divTTM = Object.values(r.events?.dividends || {}).reduce((sum, d) => sum + (d.amount || 0), 0);
     // Yahoo's previousClose lags a split the same way: for a day or two the live price is per new
     // share and previousClose per old, and 1D reads the ratio as a move (TKOMY: -93%, 8 Oct 2026).
@@ -162,8 +166,35 @@ function shape(r, declared = DECLARED_SPLITS[r.meta.symbol], now = Date.now()) {
         ...(halfSplit(moves['1d'], splits, now) ? Object.fromEntries(Object.keys(moves).map(k => [k, null])) : moves),
         // Stripped before writing; only used to build NAV history, and the year's dividends for
         // total return when the weekly call fails.
-        series: { timestamps, closes, divs: perShareOnBasis(r.events?.dividends, applied) },
+        series: { timestamps, closes, divs: perShareOnBasis(r.events?.dividends, applied), dropped },
     };
+}
+
+// A daily close that never traded. Yahoo gave HKDU.SW 132.97 on 21 Dec 2026 between 16.88 and
+// 17.21: the Hong Kong dollar figure labelled as US dollars, on zero volume. 1D read -87%, alerts
+// were logged and the Performance line spiked. All three must hold: no volume, at least 3x away
+// from the close before AND from the next one, both in the same direction. The day then counts as
+// missing, like a holiday. The live price stands in as "the next one" for the newest bar, so the
+// fault is caught as soon as trading resumes; until then nothing shows that it was not a real move.
+// Daily bars only: a weekly bar carries the whole week's volume, so this test cannot see it there.
+// `dropped`, when given, collects [day, close] for the log.
+function dropBadCloses(timestamps, closes, volumes, price, dropped = []) {
+    if (!volumes) return closes;
+    const far = (a, b) => Math.abs(Math.log(a / b)) > Math.log(3);
+    const out = closes.slice();
+    let prev = null;
+    for (let i = 0; i < closes.length; i++) {
+        const c = closes[i];
+        if (!(c > 0)) continue;
+        const next = closes.slice(i + 1).find(v => v > 0) ?? price;
+        if (volumes[i] === 0 && prev > 0 && next > 0 && far(c, prev) && far(c, next) && (c > prev) === (c > next)) {
+            out[i] = null;
+            dropped.push([isoDay(timestamps[i]), c]);
+            continue;
+        }
+        prev = c;
+    }
+    return out;
 }
 
 // Splits as [{ date, ratio }]: Yahoo's own events, plus any declared in meta.json (`splits`). A
@@ -4503,6 +4534,19 @@ function selftest() {
         [10, 10, 10, null, null, 5, 5], 'a fall far from any split is a fall');
     assert.strictEqual(mergeSplits([{ date: '2026-10-07', ratio: 15 }], sp15).length, 1, 'declared and listed: kept once');
     assert.strictEqual(mergeSplits([], sp15).length, 1);
+    // HKDU.SW, 21 Dec 2026: the HKD figure as a USD close, on zero volume.
+    const hkTs = ['2026-12-16', '2026-12-17', '2026-12-21', '2026-12-22', '2026-12-23'].map(d => Date.parse(d + 'T08:00:00Z') / 1000);
+    const hkC = [16.762, 16.88, 132.973, 17.206, 17.472], hkV = [16562, 29260, 0, 35580, 2377], hkDrop = [];
+    assert.deepStrictEqual(dropBadCloses(hkTs, hkC, hkV, 17.472, hkDrop), [16.762, 16.88, null, 17.206, 17.472]);
+    assert.deepStrictEqual(hkDrop, [['2026-12-21', 132.973]]);
+    assert.deepStrictEqual(dropBadCloses(hkTs, [16.762, 16.88, 132.973, null, null], hkV, 17.206), [16.762, 16.88, null, null, null], 'newest bar: judged against the live price');
+    assert.deepStrictEqual(dropBadCloses(hkTs.slice(0, 3), hkC.slice(0, 3), hkV, 132.973), hkC.slice(0, 3), 'nothing has reversed yet');
+    assert.deepStrictEqual(dropBadCloses(hkTs, hkC, [1, 1, 5, 1, 1], 17.472), hkC, 'it traded: a real spike (GME) stays');
+    assert.deepStrictEqual(dropBadCloses(hkTs, [50, 50, 3.33, 3.34, 3.3], [1, 1, 0, 0, 1], 3.3), [50, 50, 3.33, 3.34, 3.3], 'a split does not reverse');
+    assert.deepStrictEqual(dropBadCloses(hkTs, [10, 10, 14, 10, 10], [0, 0, 0, 0, 0], 10), [10, 10, 14, 10, 10], 'an index has no volume; an ordinary move stays');
+    const hkq = shape({ meta: { symbol: 'HKDU.SW', regularMarketPrice: 17.206, regularMarketTime: hkTs[3] + 3600, gmtoffset: 3600, currency: 'USD' },
+        timestamp: hkTs.slice(0, 4), indicators: { quote: [{ close: [16.762, 16.88, 132.973, null], volume: hkV.slice(0, 4) }] }, events: {} }, undefined, (hkTs[4]) * 1000);
+    assert.strictEqual(hkq['1d'], Math.round((17.206 / 16.88 - 1) * 1e4) / 1e4, '1D from the last real close, not -87%');
     // TKOMY on 8 Oct 2026: Yahoo's split withdrawn, the raw history back, previousClose per old share.
     const tkNow = Date.parse('2026-10-08T20:00:00Z');
     const tkq = shape({ meta: { symbol: 'TKOMY', regularMarketPrice: 3.33, previousClose: 49.93, currency: 'USD' },
