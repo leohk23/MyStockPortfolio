@@ -2,6 +2,37 @@
   "_README": "Source-backed earnings research. `normalizedEps` stores direct company-reported adjusted EPS by period, which is preferred when twelve contiguous months exist: quarters, half-years (\"months\": 6) or a mix, with \"derived\" naming the subtraction for a quarter the issuer never states alone; \"ccy\" is the issuer currency and is converted to the quote's (D70). Under `adjustments`, a directly stated `amountPerShare` may drive arithmetic. An absolute `amount` may do so only with `basis: after-tax attributable`; gross or pre-tax amounts stay as evidence with `arithmetic:false`.",
   "updated": "2026-11-29",
   "normalizedEps": {
+    "NOW": {
+      "basis": "company non-GAAP diluted EPS",
+      "ccy": "USD",
+      "note": "Added 24 December 2026. Excludes stock-based compensation, amortisation of purchased intangibles, acquisition and severance costs, so it is not owner earnings. One quarter does not establish a research TTM or an adjusted percentile.",
+      "annual": [],
+      "quarters": [
+        {
+          "end": "2026-09-30",
+          "eps": 1.0,
+          "source": "https://www.sec.gov/Archives/edgar/data/0001373715/000137371526000095/erq3fy262.htm"
+        }
+      ]
+    },
+    "GNS.L": {
+      "basis": "company-adjusted diluted EPS",
+      "ccy": "GBP",
+      "note": "Added 24 December 2026. Issuer pence stored as GBP per share. Excludes the PIC China disposal gain. FY2026 still includes the final BCA milestone and other items the company removes to reach its GBP90.3m normalised pre-tax profit. Annual figures only: no research TTM or adjusted percentile.",
+      "annual": [
+        {
+          "end": "2025-06-30",
+          "eps": 0.806,
+          "source": "https://data.fca.org.uk/artefacts/NSM/RNS/0ee26f4c-b94b-40cc-b00c-b205b2a5d2d1.html"
+        },
+        {
+          "end": "2026-06-30",
+          "eps": 1.086,
+          "source": "https://data.fca.org.uk/artefacts/NSM/RNS/0ee26f4c-b94b-40cc-b00c-b205b2a5d2d1.html"
+        }
+      ],
+      "quarters": []
+    },
     "CFR.SW": {
       "basis": "Company-reported diluted headline EPS (JSE HEPS) per A share, including tariff benefits",
       "ccy": "EUR",
@@ -1180,6 +1211,17 @@
     }
   },
   "adjustments": {
+    "GNS.L": [
+      {
+        "fy": "2026-06-30",
+        "amount": 204100000,
+        "ccy": "GBP",
+        "arithmetic": false,
+        "what": "Gain before tax on selling 51% of PIC China to a joint venture with BCA, note 20, after GBP6.6m of transaction costs. Withholding tax was GBP12.1m. No after-tax attributable figure is stated, so evidence only. It is most of the 425p trailing EPS in prices.json.",
+        "source": "https://data.fca.org.uk/artefacts/NSM/RNS/0ee26f4c-b94b-40cc-b00c-b205b2a5d2d1.html",
+        "found": "2026-12-24"
+      }
+    ],
     "CFR.SW": [
       {
         "fy": "2027-03-31",
