@@ -442,18 +442,18 @@ it is approximate and deliberately conservative — a near-miss phrasing is unde
 <!-- tally:start -->
 | reached for | sweeps | |
 |---|---:|---|
-| volume / units | 90 | **earns a feed** |
-| margin | 80 | **earns a feed** |
-| cash conversion | 55 | **earns a feed** |
+| volume / units | 91 | **earns a feed** |
+| margin | 81 | **earns a feed** |
+| cash conversion | 56 | **earns a feed** |
 | return on capital | 38 | **earns a feed** |
 | leverage / net debt | 31 | **earns a feed** |
-| inventory | 28 | **earns a feed** |
+| inventory | 29 | **earns a feed** |
 | capital returns | 28 | **earns a feed** |
-| backlog / order intake | 25 | **earns a feed** |
+| backlog / order intake | 26 | **earns a feed** |
 | same-store / comparable sales | 15 | **earns a feed** |
 | pricing / realisation | 2 | – |
 
-802 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
+811 entries. Three or more meets the bar in "How an entry earns a feed" and makes the series a candidate for the Scan — it still has to be free to fetch and actually decisive.
 <!-- tally:end -->
 
 ## Entries
@@ -464,6 +464,15 @@ every report run. Do not hand-edit between the markers.
 <!-- entries:start -->
 | date | wanted | detail |
 |---|---|---|
+| 2026-12-24 | A buy ceiling that ignores a disposal gain in trailing EPS. | GNS.L's Scan ceiling is GBp 14,461.8 against a price of GBp 2,100, because the 425p trailing EPS includes the £204.1m gain on PIC China. The cash ceiling of GBp 2,392 is the usable one. A fix, not a feed: where `oneOff` fires and the earnings ceiling is several times the price, publish the cash ceiling or none. RKT.L passes §6.1 on a similar basis. |
+| 2026-12-24 | Insurance renewal pricing, normal-loss combined ratios and reserve development. | Read [Munich Re's 2027 outlook](https://www.munichre.com/en/company/media-relations/media-information-and-corporate-news/media-information/2026/media-release-2026-12-10.html) and [Swiss Re's December targets](https://www.swissre.com/dam/jcr:378cbd85-fe1d-416b-a4a8-7eea9c1890f2/2026-12-sr-pr-swiss-re-2027-targets-en.pdf). Wanted on renewal dates and quarterly results, not weekly. Company outlooks show margin pressure, but a common risk-adjusted pricing series was not established. Repeats the earlier specialty-insurance-cycle request. |
+| 2026-12-24 | Japanese employment shortages by industry and company size. | Read the [BoJ December Tankan](https://www.boj.or.jp/en/statistics/tk/gaiyo/2026/tka2612.pdf), page 6. Wanted quarterly, carried into weekly sweeps; the manufacturing shortage led to conventional factory automation rather than a broad robotics narrative. |
+| 2026-12-24 | P/OCF percentile after stock pay, and growth without acquisitions. | Both were worked out by hand for NOW. The percentile needs no new data: `capital.json` carries `sbc` and `history.json` the weekly closes, and it would answer the open 2 December question for every US name. The Armis contribution came from slide 9 of the [Q3 2026 presentation](https://s205.q4cdn.com/916135447/files/content_files/ServiceNow-3Q26-Investor-Presentation.pdf). Wanted on results dates. |
+| 2026-12-24 | Text from issuer PDFs. | The fetch tool cannot read slide decks or PDF filings. A short script that inflates the streams and applies the font maps read ServiceNow's deck. This repeats earlier requests for the same tool. |
+| 2026-12-24 | US real consumption, real disposable income and core PCE inflation. | Read the [BEA November release](https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026). Wanted monthly and carried into weekly sweeps. This repeats the earlier consumer-spending and inflation requests; the series should be held together so nominal spending is not mistaken for volume. |
+| 2026-12-24 | Water investment delivery, protected maintenance funding and supplier procurement awards. | Read the government's [17 December technical note](https://www.gov.uk/government/publications/10-year-plan-for-britain-water-background-technical-note/10-year-plan-for-britain-water-background-technical-note). Ofwat's delivery-report open failed; no company-specific awards were established. Wanted quarterly for actual delivery and on award dates for suppliers, not weekly policy headlines. Planned infrastructure spending is not yet supplier revenue. |
+| 2026-12-24 | Yushin orders and backlog by product, currency bridge, inventory, operating cash flow and returns on capital. | Read the issuer's [interim results](https://data.swcms.net/file/yushincompany-ir/en/PressRelease/auto_20261112574970/pdfFile.pdf) and [presentation](https://ir.yushincompany.jp/en/PressRelease/news20261113_01/main/0/link/FY2027q2_presentation.pdf). Wanted on results dates while 6482.T is tracked. The short English release has no cash-flow statement, so cash conversion remains unestablished and the full statutory report is needed. This distinguishes a backlog recovery from currency translation and inventory accumulation. |
+| 2026-12-24 | Yushin quote and point-in-time valuation history. | Yahoo symbol 6482.T checked; no quote exists in the local snapshot and no external price was used. Added to watchlist.json for the existing scheduled fetch. Needed only until that pipeline carries it, not as a new feed. |
 | 2026-12-23 | Compare EPS in the same units and verify the ceiling before signalling. | GAW.L at 08:51 UTC. The Scan compares 622p with £6.225, flags a 99.9× jump and signals despite 14,856.643p exceeding its 14,849.7p ceiling. BKG.L also compares pence with pounds. Check each refresh. |
 | 2026-12-23 | Matched operating cash history for loss-makers. | 1137.HK and ALO.PA have low P/OCF ranks and negative EPS but no §6.1 signal. Surface the reason for omission on every Scan so a cash-only case can be distinguished from an invalid series. |
 | 2026-12-23 | Reconcile ADUS annual diluted EPS and retain issuer precision. | [Addus FY2025](https://www.sec.gov/Archives/edgar/data/1468328/000143774926005106/ex_923710.htm) reports $5.22 and $4.23 for 2025 and 2024 against $5.179285 and $4.055433 locally. Net income agrees. Check the share denominator on each annual refresh. |
@@ -1079,18 +1088,4 @@ every report run. Do not hand-edit between the markers.
 | 2026-08-29 | specialty-insurance pricing cycle and underwriting margin. | Fetched from Lancashire and Beazley results, an imperfect substitute for a consistent market series. Wanted quarterly rather than weekly; it decided whether Lancashire’s low multiple was a bargain or peak-cycle earnings. |
 | 2026-08-29 | US inflation, payroll revisions and the goods/services spending split. | Fetched from the Federal Reserve, Bureau of Labor Statistics and Bureau of Economic Analysis. Wanted monthly; this was the second sweep to need the labour and spending set, and the inflation context determined whether weak employment could safely be read as imminent rate relief. |
 | 2026-08-29 | US payrolls, real earnings and real consumer spending. | Fetched from the Bureau of Labor Statistics and the Bureau of Economic Analysis. Wanted monthly, with the latest release carried into each weekly Sweep. Drove the value-retail read. |
-## Sweep additions, 24 December 2026, 06:39 UTC
-
-| Date | Data wanted | Source, workaround and cadence |
-|---|---|---|
-| 2026-12-24 | US real consumption, real disposable income and core PCE inflation. | Read the [BEA November release](https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026). Wanted monthly and carried into weekly sweeps. This repeats the earlier consumer-spending and inflation requests; the series should be held together so nominal spending is not mistaken for volume. |
-| 2026-12-24 | Japanese employment shortages by industry and company size. | Read the [BoJ December Tankan](https://www.boj.or.jp/en/statistics/tk/gaiyo/2026/tka2612.pdf), page 6. Wanted quarterly, carried into weekly sweeps; the manufacturing shortage led to conventional factory automation rather than a broad robotics narrative. |
-| 2026-12-24 | Water investment delivery, protected maintenance funding and supplier procurement awards. | Read the government's [17 December technical note](https://www.gov.uk/government/publications/10-year-plan-for-britain-water-background-technical-note/10-year-plan-for-britain-water-background-technical-note). Ofwat's delivery-report open failed; no company-specific awards were established. Wanted quarterly for actual delivery and on award dates for suppliers, not weekly policy headlines. Planned infrastructure spending is not yet supplier revenue. |
-| 2026-12-24 | Yushin orders and backlog by product, currency bridge, inventory, operating cash flow and returns on capital. | Read the issuer's [interim results](https://data.swcms.net/file/yushincompany-ir/en/PressRelease/auto_20261112574970/pdfFile.pdf) and [presentation](https://ir.yushincompany.jp/en/PressRelease/news20261113_01/main/0/link/FY2027q2_presentation.pdf). Wanted on results dates while 6482.T is tracked. The short English release has no cash-flow statement, so cash conversion remains unestablished and the full statutory report is needed. This distinguishes a backlog recovery from currency translation and inventory accumulation. |
-| 2026-12-24 | Insurance renewal pricing, normal-loss combined ratios and reserve development. | Read [Munich Re's 2027 outlook](https://www.munichre.com/en/company/media-relations/media-information-and-corporate-news/media-information/2026/media-release-2026-12-10.html) and [Swiss Re's December targets](https://www.swissre.com/dam/jcr:378cbd85-fe1d-416b-a4a8-7eea9c1890f2/2026-12-sr-pr-swiss-re-2027-targets-en.pdf). Wanted on renewal dates and quarterly results, not weekly. Company outlooks show margin pressure, but a common risk-adjusted pricing series was not established. Repeats the earlier specialty-insurance-cycle request. |
-| 2026-12-24 | Yushin quote and point-in-time valuation history. | Yahoo symbol 6482.T checked; no quote exists in the local snapshot and no external price was used. Added to watchlist.json for the existing scheduled fetch. Needed only until that pipeline carries it, not as a new feed. |
-| 2026-12-24 | A buy ceiling that ignores a disposal gain in trailing EPS. | GNS.L's Scan ceiling is GBp 14,461.8 against a price of GBp 2,100, because the 425p trailing EPS includes the £204.1m gain on PIC China. The cash ceiling of GBp 2,392 is the usable one. A fix, not a feed: where `oneOff` fires and the earnings ceiling is several times the price, publish the cash ceiling or none. RKT.L passes §6.1 on a similar basis. |
-| 2026-12-24 | P/OCF percentile after stock pay, and growth without acquisitions. | Both were worked out by hand for NOW. The percentile needs no new data: `capital.json` carries `sbc` and `history.json` the weekly closes, and it would answer the open 2 December question for every US name. The Armis contribution came from slide 9 of the [Q3 2026 presentation](https://s205.q4cdn.com/916135447/files/content_files/ServiceNow-3Q26-Investor-Presentation.pdf). Wanted on results dates. |
-| 2026-12-24 | Text from issuer PDFs. | The fetch tool cannot read slide decks or PDF filings. A short script that inflates the streams and applies the font maps read ServiceNow's deck. This repeats earlier requests for the same tool. |
-
 <!-- entries:end -->
