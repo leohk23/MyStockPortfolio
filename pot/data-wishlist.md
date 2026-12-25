@@ -1,5 +1,16 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 25 December 2026, 11:23 UTC
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2026-12-25 | The weekly drawdown screen, fifth request. | Sweep 2026-12-25-1123. Rebuilt by hand over 270 Yahoo symbols we do not track (weekly closes, two and five years). Both candidates came from it. Wanted weekly. |
+| 2026-12-25 | SK Hynix (000660.KS) exchange filings. | The ₩13.4 trillion fund commitment was read only through the press; the DART filing was not opened. Wanted as events while it is held: the fund's manager, mandate and drawdowns, then results estimated for 27 January 2027. |
+| 2026-12-25 | Fielmann's 2025 annual report and 2026 half-year report in full. | Only search extracts were read, and finanzen.net returned HTTP 403. Wanted on results dates while FIE.DE is tracked: same-store sales, units sold, US margin, EPS. |
+| 2026-12-25 | Cooper's organic growth by region, and free cash flow after litigation payments. | From the [Q4 release](https://www.sec.gov/Archives/edgar/data/711404/000162828026077124/cooperq42026pressrelease.htm); the company's own free cash flow leaves the payments out. Wanted quarterly while COO is tracked. |
+| 2026-12-25 | Shin-Etsu's (4063.T) dependence on Chinese gallium. | Not found, and no company statement on the fine was found. Wanted once, if it advances to a Deep dive. |
+| 2026-12-25 | COO and FIE.DE quotes, P/E and trough. | Yahoo chart endpoint, provisional. Added to `watchlist.json`, so needed only until the pipeline fetches them. |
+
 ## Deep dive, 25 December 2026, 07:03 UTC
 
 | Date | Data wanted | Source, workaround and cadence |
