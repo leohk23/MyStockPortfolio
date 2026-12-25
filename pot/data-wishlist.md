@@ -1,5 +1,14 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Deep dive, 25 December 2026, 07:03 UTC
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2026-12-25 | ADUS purchase accounting and standalone profit for AccentCare personal care. | Check the closing 8-K and each of the first two quarterly filings for final consideration, operating profit, goodwill and acquired revenue. The [November update](https://www.sec.gov/Archives/edgar/data/1468328/000143774926038499/ex_1052005.htm) still described it as pending. Also separate organic hours and price from the reported segment split if disclosed. |
+| 2026-12-25 | ADUS earnings and cash bases at the screen date. | Show the actual denominator and through-date behind each ceiling on every hit. ADUS implies $6.01 against quoted $5.95 and $6.00 from rounded quarters. Q3 cash is available in the [10-Q](https://www.sec.gov/Archives/edgar/data/1468328/000143774926034965/adus20260930_10q.htm). |
+| 2026-12-25 | TCEHY coverage and current depositary costs, and a broker-supported smaller line for 3038.T if one exists. | Check on entry to the valuation band. [Trading 212](https://www.trading212.com/trading-instruments/invest/TCEHY.US) lists the receipt, but it lacks a local quote and ceiling. Ordinary lots of both companies exceed available cash. |
+| 2026-12-25 | Cash-only matches with negative EPS. | On each Scan, explain why ALO.PA and 1137.HK have a low P/OCF in prices.json but no valuation hit. Neither passed the business test today. |
+
 ## Sweep additions, 25 December 2026, 06:34 UTC
 
 | Date | Data wanted | Source, workaround and cadence |
