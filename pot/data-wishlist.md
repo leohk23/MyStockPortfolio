@@ -1,5 +1,16 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 25 December 2026, 06:34 UTC
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2026-12-25 | Don Quijote (7532.T) monthly same-store sales, with tax-free sales. | Sweep 2026-12-25-0634. Read through [Ryutsuu News](https://www.ryutsuu.biz/sales/s121777.html); the company's monthly page listed nothing and a guessed PDF address returned 404. Tax-free sales for November were not found. Wanted monthly while it is held: the tax-free refund system that began on 1 November is the open question before results on 9 February. |
+| 2026-12-25 | The weekly drawdown screen, fourth request. | Rebuilt by hand over about 465 Yahoo symbols (weekly closes, two years). Both of today's candidates appeared in it. Wanted weekly. |
+| 2026-12-25 | RD Saúde's quarterly release in full. | The investor site returned HTTP 403, so only search extracts were read. Wanted on results dates while RADL3.SA is tracked: adjusted against accounting profit, free cash flow, and the GLP-1 share of sales. |
+| 2026-12-25 | Kobe Bussan's monthly same-store shipments. | The company's [November update](https://www.kobebussan.co.jp/upload/ir/IRNews/1041/1041_20261222.pdf), a PDF the Read tool opened. Wanted monthly, only if 3038.T advances to a Deep dive; December's is due on 18 January 2027. |
+| 2026-12-25 | Status of US export-control law and China's response, second request. | Press only. Wanted as an event: the signature, then any Chinese countermeasure. The truce part is settled to 10 July 2027. |
+| 2026-12-25 | 3038.T and RADL3.SA quotes, P/E and trough. | Yahoo chart endpoint, provisional. Added to `watchlist.json`, so needed only until the pipeline fetches them. |
+
 ## Sweep additions, 23 December 2026, 12:24 UTC
 
 | Date | Data wanted | Source, workaround and cadence |
