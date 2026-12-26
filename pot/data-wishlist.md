@@ -1,5 +1,13 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Deep dive, 26 December 2026, 09:16 UTC
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2026-12-26 | FIE.DE operating profit after lease depreciation and a reconciliation of trailing EPS. | [Annual report](https://www.fielmann-group.com/fileadmin/fielmann/Dokumente/Publikationen/Geschaeftsberichte/EN/Fielmann_Annual_Report_2025.pdf#page=148) implies €329.346m operating profit against local €417.463m. Annual less prior nine months plus current nine months gives €2.54 EPS against €2.60 quoted. Check each release, including leases and cash interest each half. Seek comparable German units and price per pair. |
+| 2026-12-26 | Order increments for FIE.DE and other Xetra shares, plus current HKXCY depositary fees. | Check the instrument liquidity band against [the EU tick table](https://eur-lex.europa.eu/eli/reg_del/2017/588/2023-06-05/eng/pdf#page=8) at order time. Check the ADR notice before any HKXCY order. The quoted ceiling for FIE.DE falls between ticks. |
+| 2026-12-26 | Reconcile 9858.HK's loss-year P/E screen and cash ceiling. | [Scan](../signals.json) flagged earnings with 53 priced weeks from 2023-03-31, yet the only ceiling is HK$1.65222 on cash versus HK$3.58. Cross-check the denominator, currency and latest profitable period on refresh. Lot still unverified. |
+
 ## Sweep additions, 26 December 2026, 01:28 UTC
 
 | Date | Data wanted | Source, workaround and cadence |
