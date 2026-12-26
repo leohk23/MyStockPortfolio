@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T01:41:54.007Z",
+ "updated": "2026-12-26T02:17:03.738Z",
  "note": "What each price assumes, by the lens valuation-lenses.json gives it, against what its filings show. Per share, in the quote currency. limit is the price at which the two meet; vsLimit is the price against it. strategy.md §6.7.",
  "settings": {
   "fadeYears": 10,
@@ -11043,37 +11043,82 @@
    "lens": "reverse_dcf",
    "r": 0.1003,
    "rate": "US 10-year 5.028% on 2026-12-24 + 5",
+   "cash": {
+    "base": {
+     "on": "free cash flow less stock pay",
+     "fy": "2026-10-31",
+     "value": 1.948,
+     "beforeStockPay": 2.288,
+     "stockPay": 0.3399,
+     "mean": 1.666,
+     "years": 6
+    },
+    "assumes": 0.2333,
+    "evidence": {
+     "g": -0.04182,
+     "on": "fcfNet",
+     "years": 5,
+     "fcfNet": -0.04182,
+     "rev": 0.08342,
+     "from": "2021-10-31",
+     "to": "2026-10-31",
+     "limitedBy": "fcfNet"
+    },
+    "limit": 21.81,
+    "vsLimit": 1.708
+   },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
      "fy": null,
      "value": 3.124,
-     "mean": 2.098,
-     "years": 4
+     "mean": 4.186,
+     "years": 6
     },
     "assumes": 0.09974,
     "evidence": {
-     "g": 0.2767,
+     "g": -0.2693,
      "on": "eps",
-     "years": 3,
-     "eps": 0.2767,
-     "rev": null,
-     "from": "2023-10-31",
+     "years": 5,
+     "eps": -0.2693,
+     "rev": 0.08342,
+     "from": "2021-10-31",
      "to": "2026-10-31",
-     "limitedBy": "eps",
-     "credited": 0.25
+     "limitedBy": "eps"
     },
-    "limit": 100.3,
-    "vsLimit": -0.4113
+    "limit": 14.36,
+    "vsLimit": 3.112
    },
-   "limit": 100.3,
-   "limitOn": "earnings",
-   "vsLimit": -0.4113
+   "limit": 21.81,
+   "limitOn": "cash",
+   "vsLimit": 1.708
   },
   "FIE.DE": {
    "lens": "reverse_dcf",
    "r": 0.1,
    "rate": "fixed 10% for EUR",
+   "cash": {
+    "base": {
+     "on": "free cash flow (no stock pay on file)",
+     "fy": "2025-12-31",
+     "value": 4.535,
+     "mean": 3.164,
+     "years": 4
+    },
+    "assumes": -0.103,
+    "evidence": {
+     "g": 0.1164,
+     "on": "fcf",
+     "years": 3,
+     "fcf": 0.3378,
+     "rev": 0.1164,
+     "from": "2022-12-31",
+     "to": "2025-12-31",
+     "limitedBy": "revenue"
+    },
+    "limit": 91.48,
+    "vsLimit": -0.5589
+   },
    "earnings": {
     "base": {
      "on": "trailing vendor recurring EPS",
@@ -11096,9 +11141,9 @@
     "limit": 51.24,
     "vsLimit": -0.2125
    },
-   "limit": 51.24,
-   "limitOn": "earnings",
-   "vsLimit": -0.2125
+   "limit": 91.48,
+   "limitOn": "cash",
+   "vsLimit": -0.5589
   }
  },
  "noLens": [
