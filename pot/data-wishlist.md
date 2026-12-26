@@ -1,5 +1,17 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 26 December 2026, 01:28 UTC
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2026-12-26 | Brent crude and European gas (TTF) in the macro block, beside WTI. | Sweep 2026-12-26-0128. Yahoo `BZ=F` and `TTF=F`, provisional. On 24 December WTI was up 43% over a year, Brent 50% and TTF 127%, so WTI alone understates what Europe and Asia pay. Gas has been asked for in several earlier sweeps. Wanted weekly. |
+| 2026-12-26 | The weekly drawdown screen, sixth request. | Rebuilt by hand over about 190 Yahoo symbols we do not track (weekly closes, two and five years). It found VIS.MC and showed the gap between dairy farms and milk buyers. Wanted weekly. |
+| 2026-12-26 | China's raw milk price, dairy herd and feed costs. | Press reports of the agriculture ministry's monthly figures, and a UBS note reported by Longbridge. The ministry's own release was not opened. Wanted monthly while 9858.HK is tracked: the herd shows whether the price rise can last. |
+| 2026-12-26 | EU gas storage. | Press only (55.7% on 20 December). The operators' association publishes it daily. Wanted weekly until spring, because the ban on long-term Russian LNG contracts starts on 1 January 2027. |
+| 2026-12-26 | A way to read a filing PDF, fourth request. | WebFetch returned nothing readable for Youran's and Viscofan's PDFs. An inline Node script that inflates the streams and applies the font maps read both. A tool, not a feed. |
+| 2026-12-26 | Viscofan's 2026 volumes, 2025 annual report, EPS and dividend. | The nine-month presentation gives no volume figure; EPS, the dividend and the original 2026 guidance came from press extracts. Wanted on results dates while VIS.MC is tracked. |
+| 2026-12-26 | 9858.HK and VIS.MC quotes, P/E and trough, and 9858.HK's board lot. | Yahoo chart endpoint, provisional. Added to `watchlist.json`, so prices are needed only until the pipeline fetches them. |
+
 ## Sweep additions, 25 December 2026, 11:23 UTC
 
 | Date | Data wanted | Source, workaround and cadence |
