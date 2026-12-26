@@ -1,12 +1,49 @@
 {
- "generated": "2026-12-26T01:53:31.269Z",
- "pricesAt": "2026-12-26T01:53:23.347Z",
+ "generated": "2026-12-26T01:56:11.221Z",
+ "pricesAt": "2026-12-26T01:41:54.047Z",
  "vix": {
   "close": 14.82,
   "day": -0.0548
  },
  "spxDay": 0,
  "fired": [
+  {
+   "rule": "6.1 valuation",
+   "ticker": "COO",
+   "where": "watchlist",
+   "pe": 19.178571428571427,
+   "pctile": 0.03922,
+   "window": "5y",
+   "weeks": 204,
+   "floor": 28.8289,
+   "floorDate": "2026-09-11",
+   "p5": 31.877,
+   "median": 43.5389,
+   "vsFloor": -0.3347449459198434,
+   "cheapOn": "earnings",
+   "cash": "no operating cash flow history",
+   "ceiling": {
+    "price": 63.7224,
+    "on": "earnings",
+    "multiple": 34.0762,
+    "earnings": 63.7224
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1003,
+    "limit": 100.3,
+    "limitOn": "earnings",
+    "vsLimit": -0.4113,
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 3.124,
+     "assumes": 0.09974,
+     "evidence": 0.2767,
+     "credited": 0.25,
+     "limit": 100.3
+    }
+   }
+  },
   {
    "rule": "6.1 valuation",
    "ticker": "NW0.DE",
@@ -450,19 +487,12 @@
    "median": 18.2526,
    "vsFloor": 0.004855881367843651,
    "cheapOn": "earnings",
-   "cash": {
-    "pocf": 12.4886,
-    "pctile": 0.2602,
-    "median": 18.783,
-    "weeks": 196,
-    "window": "5y"
-   },
+   "cash": "no operating cash flow history",
    "ceiling": {
     "price": 54.5892,
     "on": "earnings",
     "multiple": 15.5969,
-    "earnings": 54.5892,
-    "cash": 47.7192
+    "earnings": 54.5892
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
@@ -661,20 +691,13 @@
    "p5": 16.214,
    "median": 28.7901,
    "vsFloor": 0.01648801501429631,
-   "cheapOn": "both",
-   "cash": {
-    "pocf": 6.82064,
-    "pctile": 0.06633,
-    "median": 12.1558,
-    "weeks": 196,
-    "window": "5y"
-   },
+   "cheapOn": "earnings",
+   "cash": "no operating cash flow history",
    "ceiling": {
     "price": 42.0999,
     "on": "earnings",
     "multiple": 17.3251,
-    "earnings": 42.0999,
-    "cash": 42.0999
+    "earnings": 42.0999
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
@@ -686,16 +709,9 @@
    "forward": {
     "lens": "reverse_dcf",
     "r": 0.1,
-    "limit": 91.48,
-    "limitOn": "cash",
-    "vsLimit": -0.5589,
-    "cash": {
-     "on": "free cash flow (no stock pay on file)",
-     "base": 4.535,
-     "assumes": -0.103,
-     "evidence": 0.1164,
-     "limit": 91.48
-    },
+    "limit": 51.24,
+    "limitOn": "earnings",
+    "vsLimit": -0.2125,
     "earnings": {
      "on": "trailing vendor recurring EPS",
      "base": 2.54,
@@ -3910,24 +3926,7 @@
    "median": 11.5296,
    "vsFloor": 1.1599035741818882,
    "cheapOn": "earnings",
-   "cash": {
-    "pocf": 1.93264,
-    "pctile": 0.6276,
-    "median": 1.814,
-    "weeks": 196,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 1.65222,
-    "on": "cash",
-    "multiple": 0.891942,
-    "cash": 1.65222
-   },
-   "denominatorDrift": {
-    "why": "P/E is in the cheapest decile but P/OCF is at the 63rd percentile",
-    "pePctile": 0.03774,
-    "pocfPctile": 0.6276
-   },
+   "cash": "no operating cash flow history",
    "oneOff": {
     "why": "recurring earnings put it above its floor",
     "recurringPe": 20.36127036127036,
@@ -4037,60 +4036,6 @@
      "roe": 0.1415,
      "years": 3
     }
-   }
-  },
-  {
-   "rule": "6.1 valuation",
-   "ticker": "COO",
-   "where": "watchlist",
-   "pe": 19.178571428571427,
-   "pctile": 0.1188,
-   "window": "5y",
-   "weeks": 261,
-   "floor": 6.51116,
-   "floorDate": "2022-01-28",
-   "p5": 16.5404,
-   "median": 44.0481,
-   "vsFloor": 1.9454922669035053,
-   "cheapOn": "cash",
-   "cash": {
-    "pocf": 15.3838,
-    "pctile": 0.0566,
-    "median": 24.025,
-    "weeks": 212,
-    "window": "5y"
-   },
-   "ceiling": {
-    "price": 63.7325,
-    "on": "cash",
-    "multiple": 16.5981,
-    "earnings": 57.3491,
-    "cash": 63.7325
-   },
-   "forward": {
-    "lens": "reverse_dcf",
-    "r": 0.1003,
-    "limit": 21.81,
-    "limitOn": "cash",
-    "vsLimit": 1.708,
-    "cash": {
-     "on": "free cash flow less stock pay",
-     "base": 1.948,
-     "assumes": 0.2333,
-     "evidence": -0.04182,
-     "limit": 21.81
-    },
-    "earnings": {
-     "on": "trailing vendor recurring EPS",
-     "base": 3.124,
-     "assumes": 0.09974,
-     "evidence": -0.2693,
-     "limit": 14.36
-    }
-   },
-   "valueTrap": {
-    "why": "171% above its forward limit (reverse_dcf): the price assumes more than the filings show",
-    "vsLimit": 1.708
    }
   },
   {
@@ -8820,7 +8765,7 @@
   "says": "0 of 43 country markets are within 5% of their own all-time high and 14 still need 50% or more to regain theirs; the median market must rise 28%"
  },
  "forward": {
-  "updated": "2026-12-26T01:53:23.239Z",
+  "updated": "2026-12-26T01:41:54.007Z",
   "usdRate": {
    "r": 0.1003,
    "basis": "US 10-year 5.028% on 2026-12-24 + 5",
@@ -9048,7 +8993,7 @@
    "sym": "BTC-USD",
    "name": "Bitcoin",
    "group": "Commodity",
-   "real": -0.5129,
+   "real": -0.5123,
    "says": "-51% net of the dollar — a real move, not currency"
   },
   {
