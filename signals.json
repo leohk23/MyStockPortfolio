@@ -1,49 +1,12 @@
 {
- "generated": "2026-12-26T01:22:37.658Z",
- "pricesAt": "2026-12-25T23:52:48.839Z",
+ "generated": "2026-12-26T01:53:31.269Z",
+ "pricesAt": "2026-12-26T01:53:23.347Z",
  "vix": {
   "close": 14.82,
   "day": -0.0548
  },
  "spxDay": 0,
  "fired": [
-  {
-   "rule": "6.1 valuation",
-   "ticker": "COO",
-   "where": "watchlist",
-   "pe": 19.178571428571427,
-   "pctile": 0.03922,
-   "window": "5y",
-   "weeks": 204,
-   "floor": 28.8289,
-   "floorDate": "2026-09-11",
-   "p5": 31.877,
-   "median": 43.5389,
-   "vsFloor": -0.3347449459198434,
-   "cheapOn": "earnings",
-   "cash": "no operating cash flow history",
-   "ceiling": {
-    "price": 63.7224,
-    "on": "earnings",
-    "multiple": 34.0762,
-    "earnings": 63.7224
-   },
-   "forward": {
-    "lens": "reverse_dcf",
-    "r": 0.1003,
-    "limit": 100.3,
-    "limitOn": "earnings",
-    "vsLimit": -0.4113,
-    "earnings": {
-     "on": "trailing vendor recurring EPS",
-     "base": 3.124,
-     "assumes": 0.09974,
-     "evidence": 0.2767,
-     "credited": 0.25,
-     "limit": 100.3
-    }
-   }
-  },
   {
    "rule": "6.1 valuation",
    "ticker": "NW0.DE",
@@ -475,6 +438,45 @@
   },
   {
    "rule": "6.1 valuation",
+   "ticker": "VIS.MC",
+   "where": "watchlist",
+   "pe": 14.957983193277311,
+   "pctile": 0.02551,
+   "window": "5y",
+   "weeks": 196,
+   "floor": 14.8857,
+   "floorDate": "2026-12-18",
+   "p5": 15.3641,
+   "median": 18.2526,
+   "vsFloor": 0.004855881367843651,
+   "cheapOn": "earnings",
+   "cash": {
+    "pocf": 12.4886,
+    "pctile": 0.2602,
+    "median": 18.783,
+    "weeks": 196,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 54.5892,
+    "on": "earnings",
+    "multiple": 15.5969,
+    "earnings": 54.5892,
+    "cash": 47.7192
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 14.95919836625384,
+    "recurringVsFloor": 0.003986521044164304,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "why": "no lens for this name"
+   }
+  },
+  {
+   "rule": "6.1 valuation",
    "ticker": "ADYEN.AS",
    "where": "watchlist",
    "pe": 23.788645306351885,
@@ -659,13 +661,20 @@
    "p5": 16.214,
    "median": 28.7901,
    "vsFloor": 0.01648801501429631,
-   "cheapOn": "earnings",
-   "cash": "no operating cash flow history",
+   "cheapOn": "both",
+   "cash": {
+    "pocf": 6.82064,
+    "pctile": 0.06633,
+    "median": 12.1558,
+    "weeks": 196,
+    "window": "5y"
+   },
    "ceiling": {
     "price": 42.0999,
     "on": "earnings",
     "multiple": 17.3251,
-    "earnings": 42.0999
+    "earnings": 42.0999,
+    "cash": 42.0999
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
@@ -677,9 +686,16 @@
    "forward": {
     "lens": "reverse_dcf",
     "r": 0.1,
-    "limit": 51.24,
-    "limitOn": "earnings",
-    "vsLimit": -0.2125,
+    "limit": 91.48,
+    "limitOn": "cash",
+    "vsLimit": -0.5589,
+    "cash": {
+     "on": "free cash flow (no stock pay on file)",
+     "base": 4.535,
+     "assumes": -0.103,
+     "evidence": 0.1164,
+     "limit": 91.48
+    },
     "earnings": {
      "on": "trailing vendor recurring EPS",
      "base": 2.54,
@@ -3836,7 +3852,7 @@
    "rule": "6.1 valuation",
    "ticker": "1378.HK",
    "where": "watchlist",
-   "pe": 5.7407407407407405,
+   "pe": 5.721476510067115,
    "pctile": 0.3629,
    "window": "5y",
    "weeks": 248,
@@ -3844,7 +3860,7 @@
    "floorDate": "2022-10-28",
    "p5": 3.62469,
    "median": 7.00222,
-   "vsFloor": 0.9838138706474002,
+   "vsFloor": 0.9771567771217382,
    "cheapOn": "cash",
    "cash": {
     "pocf": 3.53339,
@@ -3862,8 +3878,8 @@
    },
    "oneOff": {
     "why": "recurring earnings put it above its floor",
-    "recurringPe": 4.958153763834849,
-    "recurringVsFloor": 0.20261806632260826,
+    "recurringPe": 4.9415133493316645,
+    "recurringVsFloor": 0.19858187380703995,
     "epsBasis": "vendor",
     "floorBasis": "vendor recurring"
    },
@@ -3878,6 +3894,49 @@
      "rev": 0.06482,
      "years": 3
     }
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "9858.HK",
+   "where": "watchlist",
+   "pe": 19.88888888888889,
+   "pctile": 0.03774,
+   "window": "5y",
+   "weeks": 53,
+   "floor": 9.20823,
+   "floorDate": "2024-02-02",
+   "p5": 9.44037,
+   "median": 11.5296,
+   "vsFloor": 1.1599035741818882,
+   "cheapOn": "earnings",
+   "cash": {
+    "pocf": 1.93264,
+    "pctile": 0.6276,
+    "median": 1.814,
+    "weeks": 196,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 1.65222,
+    "on": "cash",
+    "multiple": 0.891942,
+    "cash": 1.65222
+   },
+   "denominatorDrift": {
+    "why": "P/E is in the cheapest decile but P/OCF is at the 63rd percentile",
+    "pePctile": 0.03774,
+    "pocfPctile": 0.6276
+   },
+   "oneOff": {
+    "why": "recurring earnings put it above its floor",
+    "recurringPe": 20.36127036127036,
+    "recurringVsFloor": 1.1599024032475396,
+    "epsBasis": "vendor",
+    "floorBasis": "vendor recurring"
+   },
+   "forward": {
+    "why": "no lens for this name"
    }
   },
   {
@@ -3978,6 +4037,60 @@
      "roe": 0.1415,
      "years": 3
     }
+   }
+  },
+  {
+   "rule": "6.1 valuation",
+   "ticker": "COO",
+   "where": "watchlist",
+   "pe": 19.178571428571427,
+   "pctile": 0.1188,
+   "window": "5y",
+   "weeks": 261,
+   "floor": 6.51116,
+   "floorDate": "2022-01-28",
+   "p5": 16.5404,
+   "median": 44.0481,
+   "vsFloor": 1.9454922669035053,
+   "cheapOn": "cash",
+   "cash": {
+    "pocf": 15.3838,
+    "pctile": 0.0566,
+    "median": 24.025,
+    "weeks": 212,
+    "window": "5y"
+   },
+   "ceiling": {
+    "price": 63.7325,
+    "on": "cash",
+    "multiple": 16.5981,
+    "earnings": 57.3491,
+    "cash": 63.7325
+   },
+   "forward": {
+    "lens": "reverse_dcf",
+    "r": 0.1003,
+    "limit": 21.81,
+    "limitOn": "cash",
+    "vsLimit": 1.708,
+    "cash": {
+     "on": "free cash flow less stock pay",
+     "base": 1.948,
+     "assumes": 0.2333,
+     "evidence": -0.04182,
+     "limit": 21.81
+    },
+    "earnings": {
+     "on": "trailing vendor recurring EPS",
+     "base": 3.124,
+     "assumes": 0.09974,
+     "evidence": -0.2693,
+     "limit": 14.36
+    }
+   },
+   "valueTrap": {
+    "why": "171% above its forward limit (reverse_dcf): the price assumes more than the filings show",
+    "vsLimit": 1.708
    }
   },
   {
@@ -4606,7 +4719,8 @@
   "3038.T": "2027-03-12",
   "RADL3.SA": "2027-03-02",
   "COO": "2027-03-11",
-  "FIE.DE": "2027-03-03"
+  "FIE.DE": "2027-03-03",
+  "VIS.MC": "2027-02-25"
  },
  "shadow": [
   {
@@ -8706,7 +8820,7 @@
   "says": "0 of 43 country markets are within 5% of their own all-time high and 14 still need 50% or more to regain theirs; the median market must rise 28%"
  },
  "forward": {
-  "updated": "2026-12-25T23:52:48.766Z",
+  "updated": "2026-12-26T01:53:23.239Z",
   "usdRate": {
    "r": 0.1003,
    "basis": "US 10-year 5.028% on 2026-12-24 + 5",
@@ -8811,6 +8925,14 @@
    {
     "ticker": "CCO.TO",
     "industry": "Uranium"
+   },
+   {
+    "ticker": "9858.HK",
+    "industry": "Farm Products"
+   },
+   {
+    "ticker": "VIS.MC",
+    "industry": "Packaging & Containers"
    }
   ],
   "doubt": [
@@ -8852,8 +8974,8 @@
    "name": "S&P 500",
    "group": "Equity",
    "mixed": true,
-   "inGBP": 0.1251,
-   "says": "7% locally is 13% to a sterling holder"
+   "inGBP": 0.1243,
+   "says": "7% locally is 12% to a sterling holder"
   },
   {
    "sym": "^IXIC",
@@ -8862,13 +8984,13 @@
    "cooling": -0.0609,
    "says": "7% locally is 12% to a sterling holder",
    "mixed": true,
-   "inGBP": 0.1204
+   "inGBP": 0.11959999999999998
   },
   {
    "sym": "^HSI",
    "name": "Hang Seng",
    "group": "Equity",
-   "inGBP": -0.061799999999999994,
+   "inGBP": -0.06259999999999999,
    "says": "-11% locally is -6% to a sterling holder"
   },
   {
@@ -8878,13 +9000,13 @@
    "cooling": -0.0855,
    "says": "19% over a year but -9% over three months — cooling",
    "mixed": true,
-   "inGBP": 0.20329999999999998
+   "inGBP": 0.2102
   },
   {
    "sym": "^FTSE",
    "name": "FTSE 100",
    "group": "Equity",
-   "inGBP": 0.1614,
+   "inGBP": 0.1606,
    "says": "11% locally is 16% to a sterling holder"
   },
   {
@@ -8892,7 +9014,7 @@
    "name": "Euro Stoxx 50",
    "group": "Equity",
    "mixed": true,
-   "inGBP": 0.0489
+   "inGBP": 0.0491
   },
   {
    "sym": "^TNX",
@@ -8926,7 +9048,7 @@
    "sym": "BTC-USD",
    "name": "Bitcoin",
    "group": "Commodity",
-   "real": -0.51,
+   "real": -0.5129,
    "says": "-51% net of the dollar — a real move, not currency"
   },
   {
