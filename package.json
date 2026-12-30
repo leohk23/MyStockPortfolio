@@ -1,0 +1,33 @@
+{
+  "name": "mystockportfolio",
+  "version": "1.0.0",
+  "description": "Static investment portfolio dashboard. Prices refreshed every 15 minutes on weekdays by GitHub Actions.",
+  "scripts": {
+    "extract": "node extract-portfolio.js",
+    "publish": "node publish.js",
+    "dividends": "node ibkr-dividends.js",
+    "fetch": "node fetch-prices.js",
+    "backfill": "node backfill-earnings.js",
+    "backfill-gilts": "node backfill-gilts.js",
+    "test": "node vault.js --selftest && node pot/origins.js --selftest && node pot/report.js --selftest && node pot/reject.js --selftest && node push-alerts.js --selftest && node fetch-fundamentals.js --selftest && node fetch-prices.js --selftest && node forward.js --selftest && node signals.js --selftest && node fetch-filing-dates.js --selftest && node portfolio.js --selftest && node extract-portfolio.js --selftest && node backfill-earnings.js --selftest && node backfill-gilts.js --selftest && node gilt-quote.js --selftest && node fetch-hk-board.js --selftest && node pot/positions.js --selftest && node pot/archive.js --selftest && node pot/review-due.js --selftest && node pot/deepdive-due.js --selftest && node pot/proposal-files.js --selftest && node pot/sell-alert.js --selftest && node pot/proposal-alert.js --selftest &&node ibkr-dividends.js --selftest && node watchlist-added.js --selftest && node publish-on-change.js --selftest",
+    "start": "npx --yes serve .",
+    "promote": "node -e \"require('fs').copyFileSync('preview/index.html','index.html')\" && echo \"promoted preview -> live\"",
+    "preview": "npx --yes serve .",
+    "interim": "node check-interim.js",
+    "hkdates": "node fetch-hk-dates.js",
+    "hkboard": "node fetch-hk-board.js",
+    "signals": "node signals.js",
+    "pot-report": "node pot/positions.js && node pot/report.js && node pot/origins.js && node pot/bundle.js",
+    "filings": "node fetch-filing-dates.js",
+    "pot-book": "node pot/positions.js",
+    "fundamentals": "node fetch-fundamentals.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leohk23/MyStockPortfolio.git"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "xlsx": "^0.18.5"
+  }
+}

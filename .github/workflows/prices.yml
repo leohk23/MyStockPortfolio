@@ -1,0 +1,125 @@
+name: Refresh prices
+
+on:
+  schedule:
+    # Every 15 min on weekdays (UTC). Your holdings span Tokyo/Korea (opens 00:00 UTC),
+    # Hong Kong, London/Europe, and US (+ after-hours to ~00:00) — so on any weekday a market
+    # is live almost continuously 00:00–21:00 UTC. Weekends every exchange is shut (IBIT/GBTC
+    # are US ETFs, not spot crypto), so Mon–Fri only; weekend runs would just re-fetch unchanged
+    # prices. GitHub cron is best-effort and may lag under load, so 15 min is approximate.
+    #
+    # NOT `*/15`, which fires on the hour. GitHub's own docs: "The schedule event can be delayed
+    # during periods of high loads of GitHub Actions workflow runs. High load times include the
+    # start of every hour. If the load is sufficiently high enough, some queued jobs may be
+    # dropped." — and then, explicitly, "To decrease the chance of delay, schedule your workflow
+    # to run at a different time of the hour."
+    #
+    # `*/15` did exactly the wrong thing: a quarter of its firings landed on minute 0, the one
+    # minute GitHub names as worst. Measured over 990 prices commits between 28 Jul (when */15
+    # replaced the original hourly '17 * * * *') and 4 Sep 2026, the schedule fired about SEVEN
+    # times a day, and not once within 20 minutes of the previous run. The original author had
+    # this right with minute 17; the change to */15 discarded it.
+    #
+    # Same 15-minute spacing, shifted 3 minutes off every quarter so none of the four lands on
+    # the hour.
+    #
+    # Hours: 0-21 is the window some market in this book is open — Tokyo from 00:00 UTC through
+    # the US close at 20:00 (summer) or 21:00 (winter). 22:00-23:59 has nothing trading anywhere.
+    #
+    # Hours 2, 3 and 4 are then dropped because Leo is asleep 02:00-06:00 LONDON and will not read
+    # the page. Only those three, not four: cron is UTC with no DST, and London is UTC+1 in summer
+    # but UTC+0 in winter, so 02:00-06:00 London maps to 01:00-05:00 UTC in summer and 02:00-06:00
+    # UTC in winter. Hours 2-4 are the intersection — asleep in BOTH seasons. Cutting hour 1 or 5
+    # as well would, for half the year, leave no refresh at 06:00 London, which is when he first
+    # looks. The same DST trap as capping the top of the range at 20 instead of 21.
+    #
+    # 76 firings a weekday. GitHub says Actions is free on public repos with standard runners, but
+    # the Additional Product Terms also say GitHub may monitor use, so asking for less than the
+    # maximum during hours nobody reads is cheap insurance rather than a saving.
+    #
+    # BUT GitHub does not deliver this. It runs about one firing in six hours (4-5 a weekday),
+    # promptly but on what looks like a cap: a 30-minute test (1-5 Oct) gave 3-4 a weekday, no
+    # better. So this schedule is now only the BACKUP. The 15-minute refresh comes from an outside
+    # scheduler calling workflow_dispatch every 15 minutes with a token scoped to this repo's
+    # Actions (BACKLOG.md, "CI and scheduling"), plus a run on every push.
+    - cron: '3,18,33,48 0,1,5-21 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: Send a test phone alert (push-alerts.js)
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Start from what is on origin RIGHT NOW, not from the SHA that triggered this run.
+      #
+      # actions/checkout pins to `github.sha`, and that goes stale while we fetch 109 tickers.
+      # Worked example, 4 Sep 2026: a pot push at 12:07:18 triggered a run pinned to 47b8414; the
+      # run spent three minutes fetching; a different run pushed be4042d ("prices: 12:10Z") at
+      # 12:10:19; our run then committed its own regeneration on top of the stale 47b8414 and the
+      # rebase had to reconcile two independent WHOLESALE rewrites of the same four derived JSON
+      # files. Every line differs, so it cannot succeed — CONFLICT in all four, and about a
+      # quarter of all runs died this way.
+      #
+      # Resetting first makes that impossible rather than handled: the base is always current, so
+      # there is never a second version to merge with.
+      - name: Start from current origin
+        run: |
+          git fetch --quiet origin main
+          git reset --hard --quiet FETCH_HEAD
+
+      # No devDependencies in CI: these two scripts are dependency-free by design.
+      # extract-portfolio.js needs the workbook and never runs here.
+      - run: node fetch-prices.js --selftest
+      - run: node forward.js --selftest
+      - run: node portfolio.js --selftest
+      # The passphrase seals the value history built from Leo's trades (vault.js, D67). Without it
+      # the quotes still publish and the value series is simply left out.
+      - run: node fetch-prices.js
+        env:
+          HOLDINGS_KEY: ${{ secrets.HOLDINGS_KEY }}
+
+      # Big-move alerts to Leo's phone (push-alerts.js, D86): a holding, book or pot, moving 5% in a
+      # day. After the fetch, so it reads today's moves; before the commit, so its once-per-move
+      # memory (alerts-state.json) goes out with the prices. Never fails the job: missing secrets or
+      # an expired subscription only log.
+      - run: node push-alerts.js --selftest
+      - run: node push-alerts.js
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
+          ALERT_TEST: ${{ github.event.inputs.test_alert == 'true' && '1' || '' }}
+
+      # earnings.json is the stored annual-EPS history: refreshed by fetch-prices only when it
+      # ages out (weekly), not hourly — so most runs leave it untouched and it drops out here.
+      - name: Commit prices.json + history.json + earnings.json + intraday.json
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices.json history.json earnings.json intraday.json world-history.json alerts-state.json fx-history.json forward.json
+          git diff --staged --quiet && echo "no change" && exit 0
+          git commit -m "prices: $(date -u +%Y-%m-%dT%H:%MZ)"
+          # No rebase. These four files are 100% derived, so on any divergence the right answer is
+          # to discard ours and refetch — never to reconcile two full regenerations line by line.
+          # If origin moved while we were fetching, the push is simply rejected and the next run
+          # regenerates from the newer base. Losing that race is not a failure and must not be
+          # reported as one: `git pull --rebase --autostash` reporting it as a merge conflict is
+          # what made a quarter of runs look broken.
+          git push --quiet || echo "push lost the race with a concurrent run - the next run refetches from the new origin"
