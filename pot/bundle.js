@@ -177,7 +177,10 @@ const listDir = (dir, kind) => {
 // without one (SUMMARY.md, runs.md, scan.md, paper.md) fall back to their mtime.
 const runTime = file => {
     const m = file.match(/^(\d{4})-(\d{2})-(\d{2})-(\d{2})(\d{2})/);
-    if (!m) return null;
+    // Date only (four August files): midnight of that date, as listDir sorts them. On mtime an edit to
+    // 2026-08-28-NVDA.md put it in the app as a proposal written on 30 December.
+    const day = file.match(/^(\d{4}-\d{2}-\d{2})(?!-\d{2}-\d{2}\.)/);
+    if (!m) return day ? `${day[1]}T00:00:00.000Z` : null;
     return `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00.000Z`;
 };
 
