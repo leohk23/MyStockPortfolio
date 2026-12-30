@@ -1557,7 +1557,7 @@
             document.getElementById('deep-income').innerHTML = incomeRows
                 .map(([k, v, attrs = '']) => `<div${attrs}><dt>${k}</dt><dd>${v}</dd></div>`).join('');
             document.getElementById('deep-income-note').textContent = paying
-                ? 'Yield is before withholding tax.'
+                ? 'Yield is before withholding tax.' + (q.divVia ? ` Yahoo lists some of these payments only for the home listing, ${q.divVia}, so they are converted from there.` : '')
                 : 'No dividend on Yahoo\u2019s record in the last 12 months. That is not proof of none: its record is incomplete for some over-the-counter receipts.';
             document.getElementById('deep-grid').classList.toggle('solo', notACompany);
 

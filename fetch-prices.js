@@ -241,6 +241,29 @@ const perShareOnBasis = (events, applied) => Object.values(events || {})
         return [d, e.amount / applied.filter(sp => sp.date > d).reduce((f, sp) => f * sp.ratio, 1)]; })
     .sort((a, b) => (a[0] < b[0] ? -1 : 1));
 
+// Dividends Yahoo lists for a receipt's home listing but not for the receipt (30 Dec 2026). KWHIY's
+// record stops in March 2025 while 7012.T has every payment since, so it read a yield of zero beside
+// money received; CCOEY and TKOMY had the same hole. Each missing one is the home amount times the
+// ordinary shares in a receipt, at that day's exchange rate. "Missing" means nothing within 10 days,
+// because a receipt goes ex a day or so after its home line. `own` is Yahoo's rows for the receipt;
+// `rateOn(day)` is receipt currency per home currency, null when unknown, and then the row is left out.
+// The third element names the source, so a filled row gives way if Yahoo ever lists the real one.
+const nearDay = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) <= 10 * DAY * 1000;
+const homeDividends = (own, homeDivs, home, ratio, rateOn) => homeDivs
+    .filter(([d]) => !own.some(([o]) => nearDay(o, d)))
+    .map(([d, a]) => [d, a * ratio * (rateOn(d) ?? NaN), home])
+    .filter(([, a]) => a > 0);
+
+// USD per unit on a day, or the last close in the week before it (a weekend, a holiday).
+function usdOn(store, ccy, day) {
+    if (ccy === 'USD') return 1;
+    for (let i = 0; i < 7; i++) {
+        const v = store[ccy]?.[isoDay(Date.parse(day) / 1000 - i * DAY)];
+        if (v > 0) return v;
+    }
+    return null;
+}
+
 // A split half applied: Yahoo restates the closes before the live price. TKOMY on 6 Oct 2026 read
 // +1,425% (its 15:1 times a real +1.7%) and sent a phone alert. Every move compares that price with
 // those closes, so a 1D matching a split from the past week voids them all: "–", not a fiction.
@@ -3063,14 +3086,45 @@ async function main() {
     let prevDivs = {};
     try { prevDivs = JSON.parse(fs.readFileSync('history.json', 'utf8')).divs || {}; } catch { /* first run */ }
     const divs = {};
+    const receiptOf = Object.fromEntries([...holdings, ...watchlist].map(x => [x.yahoo, x.adrShares || 1]));
+    const homeWeekly = {};
     for (const t of histTickers) {
-        const byDate = new Map(prevDivs[t]?.ex || []);
+        const byDate = new Map((prevDivs[t]?.ex || []).filter(r => !r[2]));
         for (const [d, a] of [...(dailyHistory[t]?.series?.divs || []), ...(weeklyQuotes[t]?.series?.divs || [])]) byDate.set(d, a);
         if (lseOf[t]) for (const [d, a] of giltCoupons(quotes[t]?.bond, Object.keys(withBackfill(quotes[t]?.lseCloses, giltBack[t])).sort()[0] || '9999')) byDate.set(d, a);
+        // Rows from the home listing are rebuilt every run; the last run's stand if that fetch fails.
+        const home = primaryOf[t], own = [...byDate];
+        let filled = (prevDivs[t]?.ex || []).filter(r => r[2] && !own.some(([o]) => nearDay(o, r[0])));
+        if (home) {
+            try {
+                homeWeekly[home] ??= weeklyQuotes[home] || await fetchWeekly(home);
+                const { currency, series } = homeWeekly[home];
+                const last = series.closes.filter(c => c > 0).pop();
+                // One receipt must cost what its ordinary shares do, or the ratio is wrong and so
+                // would every amount be.
+                const parity = quotes[t].price * rateFor(quotes[t].currency, rates) / (last * receiptOf[t] * rateFor(currency, rates));
+                if (Math.abs(parity - 1) < 0.15) {
+                    filled = homeDividends(own, series.divs, home, receiptOf[t], d => {
+                        const from = usdOn(fxStore, currency, d), to = usdOn(fxStore, quotes[t].currency, d);
+                        return from && to ? from / to : null;
+                    });
+                } else console.log(`note ${t}: priced at ${parity.toFixed(2)}x its ${receiptOf[t]} share(s) of ${home} — home dividends not used`);
+            } catch (e) { console.error(`     home dividends ${t}: ${e.message} — keeping the last run's`); }
+            const yearAgo = isoDay(Date.now() / 1000 - 365 * DAY);
+            if (filled.some(([d]) => d >= yearAgo)) {
+                const year = [...own, ...filled].filter(([d]) => d >= yearAgo);
+                const sum = year.reduce((n, [, a]) => n + a, 0), newest = year.map(([d]) => d).sort().pop();
+                Object.assign(quotes[t], { divTTM: Number(sum.toPrecision(6)), divCount: year.length,
+                    divYield: Number((sum / quotes[t].price).toPrecision(6)), divVia: home });
+                if (!(quotes[t].exDiv >= newest)) quotes[t].exDiv = newest;
+                console.log(`ok   ${t} dividends filled from ${home}: ${filled.map(([d]) => d).join(', ')}`);
+            }
+        }
+        const via = new Map(filled.map(([d, a, src]) => { byDate.set(d, a); return [d, src]; }));
         if (!byDate.size) continue;
         const wht = lseOf[t] ? 0 : whtOf(t);
         if (wht == null && priced.some(h => h.yahoo === t)) console.log(`note ${t}: no withholding rate for its market — its dividends count gross`);
-        divs[t] = { wht, ex: [...byDate].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, a]) => [d, Number(a.toPrecision(6))]) };
+        divs[t] = { wht, ex: [...byDate].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, a]) => [d, Number(a.toPrecision(6)), ...(via.has(d) ? [via.get(d)] : [])]) };
     }
     const netDivs = Object.fromEntries(Object.entries(divs).map(([t, v]) => [t, v.ex.map(([d, a]) => [d, a * (1 - (v.wht || 0))])]));
     console.log(`ok   dividends for ${Object.keys(divs).length} series, ${Object.values(divs).reduce((n, v) => n + v.ex.length, 0)} payments`);
@@ -3512,8 +3566,8 @@ async function main() {
             return [h.yahoo, { actual: cents(r.actual), estimated: cents(r.estimated),
                 ttm: { actual: cents(t.actual), estimated: cents(t.estimated) } }];
         }).filter(([, r]) => r.actual || r.estimated));
-        const sum = k => Object.values(received).reduce((a, r) => a + r[k], 0);
-        console.log(`ok   income received for ${Object.keys(received).length} holding(s): ${sum('actual').toFixed(0)} actual (IBKR), ${sum('estimated').toFixed(0)} estimated`);
+        // No totals here: a public repo's run logs are public too (D152).
+        console.log(`ok   income received for ${Object.keys(received).length} holding(s)`);
     }
     for (const q of Object.values(quotes)) delete q.series; // raw closes would 10x the file
 
@@ -4374,6 +4428,13 @@ function selftest() {
     const ev = d => Date.parse(d + 'T12:00:00Z') / 1000;
     assert.deepStrictEqual(perShareOnBasis({ a: { date: ev('2026-09-29'), amount: 1.5 }, b: { date: ev('2026-11-30'), amount: 0.1 } },
         [{ date: '2026-10-07', ratio: 15 }]), [['2026-09-29', 0.1], ['2026-11-30', 0.1]]);
+    // A receipt's missing dividends come from its home listing: one Yahoo has a day later is not
+    // repeated, one it lacks is converted at that day's rate, one with no rate is left out.
+    const jpy = { JPY: { '2026-09-25': 0.00625 } };
+    assert.deepStrictEqual(homeDividends([['2025-03-31', 0.0442]], [['2024-09-27', 14], ['2025-03-28', 16], ['2026-09-29', 20]],
+        '7012.T', 0.4, d => usdOn(jpy, 'JPY', d)), [['2026-09-29', 20 * 0.4 * 0.00625, '7012.T']]);
+    assert.strictEqual(usdOn(jpy, 'JPY', '2026-10-05'), null, 'a rate more than a week old is no rate');
+    assert.strictEqual(usdOn({}, 'USD', '2026-10-05'), 1);
 
     // Gilts: the coupon from the LSE's name, the DMO's yield, and closes that accrete run to run.
     assert.strictEqual(couponOf('0 1/8% TREASURY GILT 31/01/28'), 0.125);
