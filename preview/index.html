@@ -1550,6 +1550,12 @@
                 ['Yield TTM', paying ? plain(q.divYield) : dash],
                 ['Paid, last 12 months', paying
                     ? `${px(q.divTTM)} a share <span class="muted">${q.divCount} payment${q.divCount === 1 ? '' : 's'}</span>` : dash],
+                // An ADR's bank takes a fee out of each dividend, on top of the tax: 20% of Nintendo's.
+                paying && q.adr ? ['Withholding tax', q.adr.wht == null ? dash : plain(q.adr.wht)] : null,
+                paying && q.adr ? ['Depositary bank\u2019s fee', q.adr.fee == null ? `${dash} <span class="muted">not published</span>`
+                    : `${plain(q.adr.fee)} <span class="muted">of the dividend, ${q.adr.bank}</span>`] : null,
+                paying && q.adr?.wht != null ? [q.adr.fee == null ? 'Yield after tax, before fee' : 'Yield after tax and fee',
+                    `<b>${plain(q.divYield * (1 - q.adr.wht - (q.adr.fee || 0)))}</b>`] : null,
                 q.exDiv ? [q.exDiv >= todayISO() ? 'Next ex-dividend' : 'Last ex-dividend', ymd(q.exDiv)] : null,
                 leg.received != null ? ['Received on this holding', money(leg.received),
                     ' title="What this position has paid you since you bought it, net of withholding tax, at today\u2019s exchange rate."'] : null,
@@ -1557,7 +1563,7 @@
             document.getElementById('deep-income').innerHTML = incomeRows
                 .map(([k, v, attrs = '']) => `<div${attrs}><dt>${k}</dt><dd>${v}</dd></div>`).join('');
             document.getElementById('deep-income-note').textContent = paying
-                ? 'Yield is before withholding tax.' + (q.divVia ? ` Yahoo lists some of these payments only for the home listing, ${q.divVia}, so they are converted from there.` : '')
+                ? (q.adr ? 'Yield TTM is before tax and the bank\u2019s fee.' : 'Yield is before withholding tax.') + (q.divVia ? ` Yahoo lists some of these payments only for the home listing, ${q.divVia}, so they are converted from there.` : '')
                 : 'No dividend on Yahoo\u2019s record in the last 12 months. That is not proof of none: its record is incomplete for some over-the-counter receipts.';
             document.getElementById('deep-grid').classList.toggle('solo', notACompany);
 

@@ -38,15 +38,19 @@ jobs:
       # Dependency-free by design, same as the rest of the pipeline.
       - run: node fetch-hk-board.js --selftest
       - run: node fetch-hk-board.js
+      # What the depositary banks kept from each ADR dividend: a few changes a year, so daily is plenty.
+      # A failure here must not cost the board dates.
+      - run: node fetch-adr-fees.js --selftest && node fetch-adr-fees.js
+        continue-on-error: true
 
       # A run that finds nothing new is the common case — every company having already reported is
       # a normal state, not a failure — so an unchanged file exits quietly.
-      - name: Commit hk-board.json
+      - name: Commit hk-board.json and adr-fees.json
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add hk-board.json
+          git add hk-board.json adr-fees.json
           git diff --staged --quiet && echo "no change" && exit 0
-          git commit -m "hk board dates: $(date -u +%Y-%m-%d)"
+          git commit -m "hk board dates, ADR fees: $(date -u +%Y-%m-%d)"
           git pull --rebase --autostash
           git push

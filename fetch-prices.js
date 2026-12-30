@@ -254,6 +254,17 @@ const homeDividends = (own, homeDivs, home, ratio, rateOn) => homeDivs
     .map(([d, a]) => [d, a * ratio * (rateOn(d) ?? NaN), home])
     .filter(([, a]) => a > 0);
 
+// What comes off an ADR's dividend before it reaches the holder, as shares of the gross: the bank's
+// fee over the last year's payments (adr-fees.json, fetch-adr-fees.js) and the tax. A share, not
+// dollars, so a split between the payment and today changes nothing. Tax is the rate IBKR has been
+// seen to deduct, else what the bank states. Either is null when nobody publishes it, never zero.
+function adrCost(rows, wht, now = Date.now()) {
+    const year = (rows || []).filter(r => now - Date.parse(r.record) < 370 * DAY * 1000);
+    const share = (k, rs) => (rs.length ? Number((rs.reduce((n, r) => n + r[k], 0) / rs.reduce((n, r) => n + r.gross, 0)).toPrecision(4)) : null);
+    return { fee: share('fee', year), wht: wht ?? share('tax', year.filter(r => r.tax != null)),
+        ...(year.length ? { bank: year[0].bank, through: year[0].record } : {}) };
+}
+
 // USD per unit on a day, or the last close in the week before it (a weekend, a holiday).
 function usdOn(store, ccy, day) {
     if (ccy === 'USD') return 1;
@@ -3126,6 +3137,9 @@ async function main() {
         if (wht == null && priced.some(h => h.yahoo === t)) console.log(`note ${t}: no withholding rate for its market — its dividends count gross`);
         divs[t] = { wht, ex: [...byDate].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([d, a]) => [d, Number(a.toPrecision(6)), ...(via.has(d) ? [via.get(d)] : [])]) };
     }
+    let adrFees = {};
+    try { adrFees = JSON.parse(fs.readFileSync('adr-fees.json', 'utf8')).payments || {}; } catch { /* no file: no fee shown */ }
+    for (const t of Object.keys(adrFees)) if (quotes[t]?.divYield > 0) quotes[t].adr = adrCost(adrFees[t], WHT_EXCEPTIONS[t]);
     const netDivs = Object.fromEntries(Object.entries(divs).map(([t, v]) => [t, v.ex.map(([d, a]) => [d, a * (1 - (v.wht || 0))])]));
     console.log(`ok   dividends for ${Object.keys(divs).length} series, ${Object.values(divs).reduce((n, v) => n + v.ex.length, 0)} payments`);
     const weeklyTickers = Object.keys(weeklyQuotes);
@@ -4435,6 +4449,12 @@ function selftest() {
         '7012.T', 0.4, d => usdOn(jpy, 'JPY', d)), [['2026-09-29', 20 * 0.4 * 0.00625, '7012.T']]);
     assert.strictEqual(usdOn(jpy, 'JPY', '2026-10-05'), null, 'a rate more than a week old is no rate');
     assert.strictEqual(usdOn({}, 'USD', '2026-10-05'), 1);
+    // The bank's fee is a share of the last year's gross; one nobody publishes stays unknown.
+    const paid = [{ record: '2026-09-30', gross: 0.1, fee: 0.02, tax: 0.027, bank: 'Citi' }, { record: '2026-03-31', gross: 0.3, fee: 0.06, tax: null, bank: 'Citi' },
+        { record: '2025-03-31', gross: 0.1, fee: 0.09, tax: null, bank: 'Citi' }];
+    assert.deepStrictEqual(adrCost(paid, 0.15315, Date.parse('2026-12-30')), { fee: 0.2, wht: 0.15315, bank: 'Citi', through: '2026-09-30' });
+    assert.strictEqual(adrCost(paid, undefined, Date.parse('2026-12-30')).wht, 0.27, 'the bank\u2019s own rate where IBKR has not shown one');
+    assert.deepStrictEqual(adrCost([], undefined), { fee: null, wht: null });
 
     // Gilts: the coupon from the LSE's name, the DMO's yield, and closes that accrete run to run.
     assert.strictEqual(couponOf('0 1/8% TREASURY GILT 31/01/28'), 0.125);
