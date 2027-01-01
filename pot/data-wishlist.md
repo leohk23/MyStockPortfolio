@@ -1,5 +1,19 @@
 # Data wishlist — what the Sweep reached for and we did not have
 
+## Sweep additions, 1 January 2027, 11:22 UTC
+
+| Date | Data wanted | Source, workaround and cadence |
+|---|---|---|
+| 2027-01-01 | The weekly price screen, twelfth request. | Sweep 2027-01-01-1122. Yahoo's screener endpoint over 38 markets and nine non-technology sectors: 5 to 20 times earnings, EPS growth over 3%, revenue growth over 4%, return on equity over 13%, and at least 15% below the one-year high. It found both candidates. Wanted weekly. |
+| 2027-01-01 | Korean exports by product, third request. | [Seoul Economic Daily](https://en.sedaily.com/economy/2027/01/01/koreas-2026-exports-hit-record-119-trillion-on-chip-boom), reporting the trade ministry's release. Wanted monthly, on the 1st: it bears on 000660.KS (held), and on 192820.KS and 003230.KS (watched). |
+| 2027-01-01 | BYD's monthly sales, split between China and abroad. | [CnEVPost](https://cnevpost.com/2027/01/01/byd-sales-dec-2026/), citing a manager's post before the exchange filing. The China figure is my subtraction. Wanted monthly while BYD is held. |
+| 2027-01-01 | How much brass and copper Mueller Water Products buys, and how much is imported. | Its annual report names brass ingot but gives no amount or origin. I worked out a ceiling from raw materials at 10% of cost of sales. Wanted on results dates while MWA is held; the next is 4 February 2027. |
+| 2027-01-01 | The customs message and proclamation on the copper tariff, with the exact alloy codes and exclusions. | A news summary of customs message 70789607. Wanted once, then when the promised list of further copper products appears. |
+| 2027-01-01 | Trailing EPS for Korean shares, second request. | Added up four quarters of net profit by hand. Wanted as a pipeline fix: it would fill the blank P/E for 003230.KS as well as the names listed on 30 December. |
+| 2027-01-01 | Samyang Foods' own quarterly filing: net profit, currency losses, foreign cash and hedging. | Korean press only, which also gave two different figures for Europe. Wanted on results dates while 003230.KS is tracked. |
+| 2027-01-01 | Elopak's insurance recoveries in Q3, and when its US board supplier returns to full output. | Its report mentions the recoveries; I found no amount. Wanted by Q4 results on 9 February 2027. |
+| 2027-01-01 | China's export-control notices, fourth request. | No extension found past 10 January 2027. Wanted weekly until 10 and 27 January pass. |
+
 ## Sweep additions, 30 December 2026, 11:23 UTC
 
 | Date | Data wanted | Source, workaround and cadence |
