@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T11:23:06.120Z",
+ "updated": "2027-01-01T11:38:56.823Z",
  "note": "What each price assumes, by the lens valuation-lenses.json gives it, against what its filings show. Per share, in the quote currency. limit is the price at which the two meet; vsLimit is the price against it. strategy.md §6.7.",
  "settings": {
   "fadeYears": 10,
@@ -11712,6 +11712,37 @@
    "limit": 157.2,
    "limitOn": "cash",
    "vsLimit": 0.8839
+  },
+  "003230.KS": {
+   "lens": "reverse_dcf",
+   "r": 0.1,
+   "rate": "fixed 10% for KRW",
+   "earnings": {
+    "base": {
+     "on": "trailing vendor recurring EPS",
+     "fy": null,
+     "value": 62090,
+     "mean": 29310,
+     "years": 4
+    },
+    "assumes": 0.08304,
+    "evidence": {
+     "g": 0.3736,
+     "on": "norm",
+     "years": 3,
+     "norm": 0.7557,
+     "rev": 0.3736,
+     "from": "2022-12-31",
+     "to": "2025-12-31",
+     "limitedBy": "revenue",
+     "credited": 0.25
+    },
+    "limit": 2004000,
+    "vsLimit": -0.4461
+   },
+   "limit": 2004000,
+   "limitOn": "earnings",
+   "vsLimit": -0.4461
   }
  },
  "noLens": [
@@ -11742,6 +11773,10 @@
   {
    "ticker": "BAKKA.OL",
    "industry": "Farm Products"
+  },
+  {
+   "ticker": "ELO.OL",
+   "industry": "Packaging & Containers"
   }
  ]
 }
